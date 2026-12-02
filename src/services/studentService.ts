@@ -41,17 +41,27 @@ export async function findStudentByCode(studentCode: string): Promise<Student | 
     throw new Error('Supabase client is not configured.');
   }
 
+  const normalizedCode = String(studentCode).trim();
+
   const { data, error } = await supabase
     .from('students')
     .select(
       'id, student_code, full_name, email, career, campus, semester, gpa, credits_earned, total_credits, status, avatar_url',
     )
-    .eq('student_code', studentCode)
+    .eq('student_code', normalizedCode)
     .maybeSingle<StudentRow>();
 
   if (error) {
-    throw new Error(error.message);
+    console.error('[Supabase] Error querying students by student_code:', error);
+    throw error;
   }
 
-  return data ? mapStudentRow(data) : null;
+  if (!data) {
+    console.warn(
+      `[Supabase] La consulta a "students" con student_code="${normalizedCode}" devolvió null. Verifica que el registro exista y que RLS no esté bloqueando la lectura.`,
+    );
+    return null;
+  }
+
+  return mapStudentRow(data);
 }

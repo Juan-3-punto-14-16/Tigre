@@ -10,7 +10,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [student, setStudent] = useState<Student | null>(null);
 
   const login = async (studentCode?: string): Promise<LoginResult> => {
-    const normalizedCode = studentCode?.trim() || '';
+    const normalizedCode = String(studentCode ?? '').trim();
     if (!normalizedCode) {
       return { success: false, error: 'Ingresa tu código de estudiante.' };
     }
@@ -35,7 +35,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setStudent(dbStudent);
       setIsAuthenticated(true);
       return { success: true };
-    } catch {
+    } catch (error) {
+      console.error('[AuthContext] Error real de Supabase al consultar students:', error);
       setStudent(null);
       setIsAuthenticated(false);
       return {
