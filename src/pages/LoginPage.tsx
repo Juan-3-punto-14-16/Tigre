@@ -8,11 +8,23 @@ export function LoginPage() {
   const navigate = useNavigate();
   const [studentCode, setStudentCode] = useState('2275337');
   const [password, setPassword] = useState('123456');
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (event: FormEvent) => {
+  const handleSubmit = async (event: FormEvent) => {
     event.preventDefault();
-    login(studentCode);
-    navigate('/');
+    setErrorMessage(null);
+    setIsSubmitting(true);
+    try {
+      const result = await login(studentCode);
+      if (result.success) {
+        navigate('/');
+      } else {
+        setErrorMessage(result.error ?? 'No se pudo iniciar sesión.');
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -100,12 +112,19 @@ export function LoginPage() {
             </div>
           </div>
 
+          {errorMessage && (
+            <p role="alert" className="text-xs font-semibold text-red-700 text-center">
+              {errorMessage}
+            </p>
+          )}
+
           {/* Submit Button */}
           <button
             type="submit"
+            disabled={isSubmitting}
             className="w-full mt-2 py-3 rounded-xl bg-[#F59E0B] hover:bg-amber-600 active:scale-[0.99] text-gray-950 font-extrabold text-sm sm:text-base shadow-md transition cursor-pointer"
           >
-            Iniciar Sesión
+            {isSubmitting ? 'Iniciando sesión...' : 'Iniciar Sesión'}
           </button>
         </form>
       </div>
