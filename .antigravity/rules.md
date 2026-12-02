@@ -1,4 +1,4 @@
-# Reglas Persistentes del Proyecto — Cuenta 🐯
+# Reglas Persistentes del Proyecto — Tigre 🐯
 
 Sistema Escolar Universitario estilo UdeG / CUCEI.
 

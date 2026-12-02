@@ -1,24 +1,29 @@
-import { createContext, useContext, type ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
+import { mockStudent } from '../data/mockData';
 import type { Student } from '../types';
-
-export interface AuthContextValue {
-  student: Student | null;
-  isAuthenticated: boolean;
-}
-
-const AuthContext = createContext<AuthContextValue>({
-  student: null,
-  isAuthenticated: false,
-});
+import { AuthContext } from './authContextValue';
 
 export function AuthProvider({ children }: { children: ReactNode }) {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [student, setStudent] = useState<Student | null>(null);
+
+  const login = (studentCode?: string) => {
+    const normalizedCode = studentCode?.trim();
+    setStudent({
+      ...mockStudent,
+      studentCode: normalizedCode || mockStudent.studentCode,
+    });
+    setIsAuthenticated(true);
+  };
+
+  const logout = () => {
+    setStudent(null);
+    setIsAuthenticated(false);
+  };
+
   return (
-    <AuthContext.Provider value={{ student: null, isAuthenticated: false }}>
+    <AuthContext.Provider value={{ student, isAuthenticated, login, logout }}>
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth(): AuthContextValue {
-  return useContext(AuthContext);
 }
