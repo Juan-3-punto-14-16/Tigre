@@ -207,12 +207,104 @@ function CycleGradesSection({ group }: { group: CycleGradesGroup }) {
   );
 }
 
-export function GradesPage() {
-  const { student } = useAuth();
-  const studentId = student?.id ?? null;
+function GradesErrorBanner({
+  message,
+  onRetry,
+}: {
+  message: string | null;
+  onRetry: () => void;
+}) {
+  if (!message) {
+    return null;
+  }
 
+  return (
+    <div
+      role="alert"
+      className="bg-red-50 border border-red-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+    >
+      <div className="flex items-center gap-2.5">
+        <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
+        <p className="text-xs sm:text-sm font-semibold text-red-800">{message}</p>
+      </div>
+      <button
+        type="button"
+        onClick={onRetry}
+        className="px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold transition cursor-pointer self-start sm:self-center"
+      >
+        Reintentar
+      </button>
+    </div>
+  );
+}
+
+function GradesStatusCard({
+  variant,
+  title,
+  description,
+}: {
+  variant: 'loading' | 'empty';
+  title: string;
+  description?: string;
+}) {
+  const isLoading = variant === 'loading';
+
+  return (
+    <div
+      className={`bg-white rounded-2xl border border-amber-200 text-center ${
+        isLoading ? 'p-10 flex flex-col items-center justify-center gap-3' : 'p-8 space-y-2'
+      }`}
+    >
+      {isLoading ? (
+        <Loader2 className="w-7 h-7 text-[#F59E0B] animate-spin" />
+      ) : (
+        <GraduationCap className="w-8 h-8 text-[#F59E0B] mx-auto" />
+      )}
+      <p className={`text-sm font-bold ${isLoading ? 'text-gray-700' : 'text-gray-900'}`}>
+        {title}
+      </p>
+      {description && <p className="text-xs text-gray-600">{description}</p>}
+    </div>
+  );
+}
+
+function GradesContent({
+  isLoading,
+  visibleGroups,
+}: {
+  isLoading: boolean;
+  visibleGroups: CycleGradesGroup[];
+}) {
+  if (isLoading) {
+    return (
+      <GradesStatusCard
+        variant="loading"
+        title="Consultando tu historial de calificaciones..."
+      />
+    );
+  }
+
+  if (visibleGroups.length === 0) {
+    return (
+      <GradesStatusCard
+        variant="empty"
+        title="No hay calificaciones registradas para mostrar."
+        description="Cuando inscribas materias o se publiquen tus evaluaciones, aparecerán aquí agrupadas por ciclo."
+      />
+    );
+  }
+
+  return (
+    <div className="space-y-6">
+      {visibleGroups.map((group) => (
+        <CycleGradesSection key={group.cycle} group={group} />
+      ))}
+    </div>
+  );
+}
+
+function useStudentGrades(studentId: string | null) {
   const [allGrades, setAllGrades] = useState<StudentGradeItem[]>([]);
-  const [selectedCycle, setSelectedCycle] = useState('ALL');
   const [isLoading, setIsLoading] = useState(() => Boolean(studentId));
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [reloadToken, setReloadToken] = useState(0);
@@ -222,30 +314,32 @@ export function GradesPage() {
       return;
     }
 
-    let cancelled = false;
+    let active = true;
 
-    getStudentGrades(studentId)
-      .then((records) => {
-        if (!cancelled) {
+    const loadGrades = async () => {
+      try {
+        const records = await getStudentGrades(studentId);
+        if (active) {
           setAllGrades(records);
           setErrorMessage(null);
         }
-      })
-      .catch(() => {
-        if (!cancelled) {
+      } catch {
+        if (active) {
           setErrorMessage(
             'No se pudo cargar tu historial de calificaciones desde la base de datos.',
           );
         }
-      })
-      .finally(() => {
-        if (!cancelled) {
+      } finally {
+        if (active) {
           setIsLoading(false);
         }
-      });
+      }
+    };
+
+    void loadGrades();
 
     return () => {
-      cancelled = true;
+      active = false;
     };
   }, [studentId, reloadToken]);
 
@@ -254,6 +348,16 @@ export function GradesPage() {
     setErrorMessage(null);
     setReloadToken((count) => count + 1);
   };
+
+  return { allGrades, isLoading, errorMessage, handleRetry };
+}
+
+export function GradesPage() {
+  const { student } = useAuth();
+  const studentId = student?.id ?? null;
+
+  const { allGrades, isLoading, errorMessage, handleRetry } = useStudentGrades(studentId);
+  const [selectedCycle, setSelectedCycle] = useState('ALL');
 
   const allCycleGroups = useMemo(() => groupGradesByCycle(allGrades), [allGrades]);
 
@@ -334,24 +438,7 @@ export function GradesPage() {
         </div>
       </div>
 
-      {errorMessage && (
-        <div
-          role="alert"
-          className="bg-red-50 border border-red-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-        >
-          <div className="flex items-center gap-2.5">
-            <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
-            <p className="text-xs sm:text-sm font-semibold text-red-800">{errorMessage}</p>
-          </div>
-          <button
-            type="button"
-            onClick={handleRetry}
-            className="px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold transition cursor-pointer self-start sm:self-center"
-          >
-            Reintentar
-          </button>
-        </div>
-      )}
+      <GradesErrorBanner message={errorMessage} onRetry={handleRetry} />
 
       {/* Summary Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -424,31 +511,7 @@ export function GradesPage() {
         </div>
       </div>
 
-      {isLoading ? (
-        <div className="bg-white rounded-2xl border border-amber-200 p-10 flex flex-col items-center justify-center gap-3 text-center">
-          <Loader2 className="w-7 h-7 text-[#F59E0B] animate-spin" />
-          <p className="text-sm font-bold text-gray-700">
-            Consultando tu historial de calificaciones...
-          </p>
-        </div>
-      ) : visibleGroups.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-amber-200 p-8 text-center space-y-2">
-          <GraduationCap className="w-8 h-8 text-[#F59E0B] mx-auto" />
-          <p className="text-sm font-bold text-gray-900">
-            No hay calificaciones registradas para mostrar.
-          </p>
-          <p className="text-xs text-gray-600">
-            Cuando inscribas materias o se publiquen tus evaluaciones, aparecerán aquí agrupadas
-            por ciclo.
-          </p>
-        </div>
-      ) : (
-        <div className="space-y-6">
-          {visibleGroups.map((group) => (
-            <CycleGradesSection key={group.cycle} group={group} />
-          ))}
-        </div>
-      )}
+      <GradesContent isLoading={isLoading} visibleGroups={visibleGroups} />
     </div>
   );
 }
