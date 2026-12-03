@@ -1,15 +1,19 @@
 import {
-  AlertCircle,
   Award,
   BookCheck,
   Calendar,
   CheckCircle2,
   Clock3,
   GraduationCap,
-  Loader2,
   TrendingUp,
+  type LucideIcon,
 } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import {
+  EmptyStateCard,
+  ErrorRetryBanner,
+  LoadingStateCard,
+} from '../components/PageStatusViews';
 import { useAuth } from '../context/useAuth';
 import {
   CURRENT_CYCLE,
@@ -52,6 +56,37 @@ function GradeStatusBadge({ grade }: { grade: GradeRecord }) {
   );
 }
 
+interface SummaryStatCardProps {
+  icon: LucideIcon;
+  iconWrapperClass: string;
+  label: string;
+  value: ReactNode;
+  subtitle: ReactNode;
+}
+
+function SummaryStatCard({
+  icon: Icon,
+  iconWrapperClass,
+  label,
+  value,
+  subtitle,
+}: SummaryStatCardProps) {
+  return (
+    <div className="bg-white rounded-2xl border border-amber-200 p-4 shadow-sm flex items-center gap-3.5">
+      <div
+        className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${iconWrapperClass}`}
+      >
+        <Icon className="w-6 h-6" />
+      </div>
+      <div>
+        <p className="text-xs font-bold text-gray-500 uppercase">{label}</p>
+        <p className="text-2xl font-black text-gray-950">{value}</p>
+        <p className="text-[11px] font-semibold text-gray-500">{subtitle}</p>
+      </div>
+    </div>
+  );
+}
+
 function formatCycleStatusSummary(group: CycleGradesGroup): string {
   const parts: string[] = [];
   if (group.passedCount > 0) {
@@ -66,6 +101,10 @@ function formatCycleStatusSummary(group: CycleGradesGroup): string {
   return parts.join(' · ');
 }
 
+function getScoreTextTone(passed: boolean | null): string {
+  return passed ? 'text-gray-950' : 'text-red-700';
+}
+
 function CycleGradesSection({ group }: { group: CycleGradesGroup }) {
   const isCurrentCycle = group.cycle === CURRENT_CYCLE;
   const statusSummary = formatCycleStatusSummary(group);
@@ -77,9 +116,7 @@ function CycleGradesSection({ group }: { group: CycleGradesGroup }) {
         <div className="space-y-0.5">
           <div className="flex flex-wrap items-center gap-2">
             <Calendar className="w-4 h-4 text-[#F59E0B]" />
-            <h2 className="text-base sm:text-lg font-black text-gray-950">
-              Ciclo {group.cycle}
-            </h2>
+            <h2 className="text-base sm:text-lg font-black text-gray-950">Ciclo {group.cycle}</h2>
             {isCurrentCycle && (
               <span className="px-2.5 py-0.5 rounded-full text-xs font-extrabold bg-[#F59E0B] text-gray-950">
                 Actual
@@ -87,8 +124,8 @@ function CycleGradesSection({ group }: { group: CycleGradesGroup }) {
             )}
           </div>
           <p className="text-xs text-gray-600 font-semibold">
-            {group.items.length} materia{group.items.length === 1 ? '' : 's'} ·{' '}
-            {group.totalCredits} créditos
+            {group.items.length} materia{group.items.length === 1 ? '' : 's'} · {group.totalCredits}{' '}
+            créditos
             {statusSummary ? ` · ${statusSummary}` : ''}
           </p>
         </div>
@@ -126,9 +163,7 @@ function CycleGradesSection({ group }: { group: CycleGradesGroup }) {
               const inProgress = isGradeInProgress(grade);
               return (
                 <tr key={grade.id} className="hover:bg-amber-50/50 transition">
-                  <td className="py-3.5 px-4 font-extrabold text-amber-900">
-                    {subject.code}
-                  </td>
+                  <td className="py-3.5 px-4 font-extrabold text-amber-900">{subject.code}</td>
                   <td className="py-3.5 px-4">
                     <p className="font-bold text-gray-950">{subject.name}</p>
                     <p className="text-xs text-gray-500">
@@ -147,11 +182,7 @@ function CycleGradesSection({ group }: { group: CycleGradesGroup }) {
                         {inProgress ? '—' : 'AC'}
                       </span>
                     ) : (
-                      <span
-                        className={`text-base font-black ${
-                          grade.passed ? 'text-gray-950' : 'text-red-700'
-                        }`}
-                      >
+                      <span className={`text-base font-black ${getScoreTextTone(grade.passed)}`}>
                         {grade.score}
                       </span>
                     )}
@@ -190,11 +221,7 @@ function CycleGradesSection({ group }: { group: CycleGradesGroup }) {
                   {GRADE_TYPE_LABELS[grade.gradeType]}
                 </span>
                 {!inProgress && (
-                  <span
-                    className={`font-black text-sm shrink-0 ${
-                      grade.passed ? 'text-gray-950' : 'text-red-700'
-                    }`}
-                  >
+                  <span className={`font-black text-sm shrink-0 ${getScoreTextTone(grade.passed)}`}>
                     {grade.score ?? 'AC'}
                   </span>
                 )}
@@ -222,30 +249,32 @@ export function GradesPage() {
       return;
     }
 
-    let cancelled = false;
+    let active = true;
 
-    getStudentGrades(studentId)
-      .then((records) => {
-        if (!cancelled) {
+    const loadGrades = async () => {
+      try {
+        const records = await getStudentGrades(studentId);
+        if (active) {
           setAllGrades(records);
           setErrorMessage(null);
         }
-      })
-      .catch(() => {
-        if (!cancelled) {
+      } catch {
+        if (active) {
           setErrorMessage(
             'No se pudo cargar tu historial de calificaciones desde la base de datos.',
           );
         }
-      })
-      .finally(() => {
-        if (!cancelled) {
+      } finally {
+        if (active) {
           setIsLoading(false);
         }
-      });
+      }
+    };
+
+    void loadGrades();
 
     return () => {
-      cancelled = true;
+      active = false;
     };
   }, [studentId, reloadToken]);
 
@@ -297,6 +326,12 @@ export function GradesPage() {
     return allCycleGroups.find((group) => group.average !== null) ?? null;
   }, [allCycleGroups, effectiveSelectedCycle, visibleGroups]);
 
+  const focusedCycleSubtitle = focusedCycleGroup
+    ? focusedCycleGroup.average !== null
+      ? `${focusedCycleGroup.gradedCount} evaluadas en el ciclo`
+      : 'Ciclo en curso'
+    : 'Sin evaluaciones';
+
   return (
     <div className="space-y-6">
       {/* Header & Cycle Selector */}
@@ -334,114 +369,67 @@ export function GradesPage() {
         </div>
       </div>
 
-      {errorMessage && (
-        <div
-          role="alert"
-          className="bg-red-50 border border-red-200 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
-        >
-          <div className="flex items-center gap-2.5">
-            <AlertCircle className="w-5 h-5 text-red-600 shrink-0" />
-            <p className="text-xs sm:text-sm font-semibold text-red-800">{errorMessage}</p>
-          </div>
-          <button
-            type="button"
-            onClick={handleRetry}
-            className="px-3.5 py-1.5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-extrabold transition cursor-pointer self-start sm:self-center"
-          >
-            Reintentar
-          </button>
-        </div>
-      )}
+      {errorMessage && <ErrorRetryBanner message={errorMessage} onRetry={handleRetry} />}
 
       {/* Summary Stats */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-white rounded-2xl border border-amber-200 p-4 shadow-sm flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-[#F59E0B]/20 flex items-center justify-center text-amber-800 shrink-0">
-            <Award className="w-6 h-6" />
-          </div>
-          <div>
-            <p className="text-xs font-bold text-gray-500 uppercase">Promedio general</p>
-            <p className="text-2xl font-black text-gray-950">{overallAverageLabel}</p>
-            <p className="text-[11px] font-semibold text-gray-500">
-              {overallSummary.gradedCount} evaluadas
-            </p>
-          </div>
-        </div>
+        <SummaryStatCard
+          icon={Award}
+          iconWrapperClass="bg-[#F59E0B]/20 text-amber-800"
+          label="Promedio general"
+          value={overallAverageLabel}
+          subtitle={`${overallSummary.gradedCount} evaluadas`}
+        />
 
-        <div className="bg-white rounded-2xl border border-amber-200 p-4 shadow-sm flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-amber-100 flex items-center justify-center text-amber-800 shrink-0">
-            <TrendingUp className="w-6 h-6" />
-          </div>
-          <div>
-            <p className="text-xs font-bold text-gray-500 uppercase">
-              {focusedCycleGroup ? `Promedio ${focusedCycleGroup.cycle}` : 'Promedio del ciclo'}
-            </p>
-            <p className="text-2xl font-black text-gray-950">
-              {focusedCycleGroup?.average !== null && focusedCycleGroup?.average !== undefined
-                ? focusedCycleGroup.average.toFixed(2)
-                : '—'}
-            </p>
-            <p className="text-[11px] font-semibold text-gray-500">
-              {focusedCycleGroup
-                ? focusedCycleGroup.average !== null
-                  ? `${focusedCycleGroup.gradedCount} evaluadas en el ciclo`
-                  : 'Ciclo en curso'
-                : 'Sin evaluaciones'}
-            </p>
-          </div>
-        </div>
+        <SummaryStatCard
+          icon={TrendingUp}
+          iconWrapperClass="bg-amber-100 text-amber-800"
+          label={focusedCycleGroup ? `Promedio ${focusedCycleGroup.cycle}` : 'Promedio del ciclo'}
+          value={
+            focusedCycleGroup?.average !== null && focusedCycleGroup?.average !== undefined
+              ? focusedCycleGroup.average.toFixed(2)
+              : '—'
+          }
+          subtitle={focusedCycleSubtitle}
+        />
 
-        <div className="bg-white rounded-2xl border border-amber-200 p-4 shadow-sm flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-700 shrink-0">
-            <BookCheck className="w-6 h-6" />
-          </div>
-          <div>
-            <p className="text-xs font-bold text-gray-500 uppercase">Créditos acumulados</p>
-            <p className="text-2xl font-black text-gray-950">
+        <SummaryStatCard
+          icon={BookCheck}
+          iconWrapperClass="bg-emerald-100 text-emerald-700"
+          label="Créditos acumulados"
+          value={
+            <>
               {student?.creditsEarned ?? 0}
               <span className="text-sm font-bold text-gray-500">
                 /{student?.totalCredits ?? 0}
               </span>
-            </p>
-            <p className="text-[11px] font-semibold text-gray-500 flex items-center gap-1">
+            </>
+          }
+          subtitle={
+            <span className="inline-flex items-center gap-1">
               <CheckCircle2 className="w-3 h-3 text-emerald-600" />
               <span>{overallSummary.passedCount} materias aprobadas</span>
-            </p>
-          </div>
-        </div>
+            </span>
+          }
+        />
 
-        <div className="bg-white rounded-2xl border border-amber-200 p-4 shadow-sm flex items-center gap-3.5">
-          <div className="w-11 h-11 rounded-xl bg-amber-100 flex items-center justify-center text-amber-700 shrink-0">
-            <Clock3 className="w-6 h-6" />
-          </div>
-          <div>
-            <p className="text-xs font-bold text-gray-500 uppercase">Materias en curso</p>
-            <p className="text-2xl font-black text-gray-950">
-              {overallSummary.inProgressCount}
-            </p>
-            <p className="text-[11px] font-semibold text-gray-500">Ciclo {CURRENT_CYCLE}</p>
-          </div>
-        </div>
+        <SummaryStatCard
+          icon={Clock3}
+          iconWrapperClass="bg-amber-100 text-amber-700"
+          label="Materias en curso"
+          value={overallSummary.inProgressCount}
+          subtitle={`Ciclo ${CURRENT_CYCLE}`}
+        />
       </div>
 
       {isLoading ? (
-        <div className="bg-white rounded-2xl border border-amber-200 p-10 flex flex-col items-center justify-center gap-3 text-center">
-          <Loader2 className="w-7 h-7 text-[#F59E0B] animate-spin" />
-          <p className="text-sm font-bold text-gray-700">
-            Consultando tu historial de calificaciones...
-          </p>
-        </div>
+        <LoadingStateCard message="Consultando tu historial de calificaciones..." />
       ) : visibleGroups.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-amber-200 p-8 text-center space-y-2">
-          <GraduationCap className="w-8 h-8 text-[#F59E0B] mx-auto" />
-          <p className="text-sm font-bold text-gray-900">
-            No hay calificaciones registradas para mostrar.
-          </p>
-          <p className="text-xs text-gray-600">
-            Cuando inscribas materias o se publiquen tus evaluaciones, aparecerán aquí agrupadas
-            por ciclo.
-          </p>
-        </div>
+        <EmptyStateCard
+          icon={GraduationCap}
+          title="No hay calificaciones registradas para mostrar."
+          description="Cuando inscribas materias o se publiquen tus evaluaciones, aparecerán aquí agrupadas por ciclo."
+        />
       ) : (
         <div className="space-y-6">
           {visibleGroups.map((group) => (
