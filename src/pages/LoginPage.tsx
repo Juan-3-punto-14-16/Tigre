@@ -16,11 +16,11 @@ export function LoginPage() {
     setErrorMessage(null);
     setIsSubmitting(true);
     try {
-      const result = await login(studentCode);
+      const result = await login(studentCode, password);
       if (result.success) {
         navigate('/');
       } else {
-        setErrorMessage(result.error ?? 'No se pudo iniciar sesión.');
+        setErrorMessage(result.error ?? 'Código o contraseña incorrectos');
       }
     } finally {
       setIsSubmitting(false);
