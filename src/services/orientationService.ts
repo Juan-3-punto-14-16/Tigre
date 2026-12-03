@@ -1,20 +1,24 @@
 import type { CampusLocation } from '../types';
 import { supabase } from './supabaseClient';
 
+interface CareerCoordinationJoin {
+  career: string | null;
+}
+
 interface CampusLocationRow {
   id: string;
   campus: string;
-  career: string | null;
   name: string;
   building_code: string;
   category: CampusLocation['category'];
   description: string;
   floor: string | null;
   coordinates: { x?: number | string; y?: number | string } | null;
+  career_coordinations: CareerCoordinationJoin | CareerCoordinationJoin[] | null;
 }
 
 const CAMPUS_LOCATION_COLUMNS =
-  'id, campus, career, name, building_code, category, description, floor, coordinates';
+  'id, campus, name, building_code, category, description, floor, coordinates, career_coordinations(career)';
 
 const DEGREE_PREFIX_REGEX = /^(ingenieria en |ingenieria |licenciatura en |licenciatura )/;
 
@@ -40,8 +44,26 @@ function stripDegreePrefix(normalizedValue: string): string {
   return normalizedValue.replace(DEGREE_PREFIX_REGEX, '').trim();
 }
 
-function isMatchingCareer(locationCareer: string | null, studentCareer: string): boolean {
-  if (!locationCareer || !locationCareer.trim()) {
+/**
+ * Extracts career from a 1:1 PostgREST relation (returned as either an object or an array).
+ */
+function extractCoordinationCareer(
+  relation: CampusLocationRow['career_coordinations'],
+): string | null {
+  if (!relation) {
+    return null;
+  }
+
+  const record = Array.isArray(relation) ? relation[0] : relation;
+  const careerValue = record?.career?.trim();
+  return careerValue ? careerValue : null;
+}
+
+function isMatchingCareer(
+  coordinationCareer: string | null,
+  studentCareer: string,
+): boolean {
+  if (coordinationCareer === null) {
     return true;
   }
 
@@ -50,7 +72,7 @@ function isMatchingCareer(locationCareer: string | null, studentCareer: string):
     return false;
   }
 
-  const normalizedLocation = normalizeText(locationCareer);
+  const normalizedLocation = normalizeText(coordinationCareer);
   if (normalizedLocation === normalizedStudent) {
     return true;
   }
@@ -78,7 +100,6 @@ function mapCampusLocationRow(row: CampusLocationRow): CampusLocation {
   return {
     id: row.id,
     campus: row.campus,
-    career: row.career ?? null,
     name: row.name,
     buildingCode: row.building_code,
     category: row.category,
@@ -89,8 +110,8 @@ function mapCampusLocationRow(row: CampusLocationRow): CampusLocation {
 }
 
 /**
- * Fetches general buildings for the specified campus plus the career coordination
- * matching the authenticated student's career (case- and accent-insensitive).
+ * Fetches general campus spaces (career_coordinations absent) plus the specific career
+ * coordination matching the authenticated student's career (case- and accent-insensitive).
  */
 export async function getCampusLocations(
   campus: string,
@@ -111,17 +132,22 @@ export async function getCampusLocations(
     throw error;
   }
 
-  const filtered = (data ?? [])
-    .filter((row) => isMatchingCareer(row.career, career))
-    .map(mapCampusLocationRow);
+  const matchingRows = (data ?? [])
+    .map((row) => ({
+      row,
+      coordinationCareer: extractCoordinationCareer(row.career_coordinations),
+    }))
+    .filter(({ coordinationCareer }) => isMatchingCareer(coordinationCareer, career));
 
-  // Place the student's specific career coordination first, followed by general buildings
-  return filtered.sort((a, b) => {
-    const aHasCareer = Boolean(a.career);
-    const bHasCareer = Boolean(b.career);
-    if (aHasCareer !== bHasCareer) {
-      return aHasCareer ? -1 : 1;
+  // Place the student's matching career coordination first, followed by general spaces
+  matchingRows.sort((a, b) => {
+    const aIsCoord = a.coordinationCareer !== null;
+    const bIsCoord = b.coordinationCareer !== null;
+    if (aIsCoord !== bIsCoord) {
+      return aIsCoord ? -1 : 1;
     }
-    return a.name.localeCompare(b.name, 'es');
+    return a.row.name.localeCompare(b.row.name, 'es');
   });
+
+  return matchingRows.map(({ row }) => mapCampusLocationRow(row));
 }

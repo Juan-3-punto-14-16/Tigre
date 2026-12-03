@@ -1001,10 +1001,9 @@ export const mockCampusLocations: CampusLocation[] = [
   {
     id: 'loc-coord-info',
     campus: 'CUCEI',
-    career: 'INFORMATICA',
     name: 'Coordinación de Carrera — Ingeniería Informática',
     buildingCode: 'Módulo X',
-    category: 'building',
+    category: 'coordination',
     floor: 'Planta Baja',
     description: 'Atención a trayectorias académicas, validación de créditos, proyectos modulares y trámites de licenciatura.',
     coordinates: { x: 64, y: 38 },
@@ -1012,7 +1011,6 @@ export const mockCampusLocations: CampusLocation[] = [
   {
     id: 'loc-control-escolar',
     campus: 'CUCEI',
-    career: null,
     name: 'Control Escolar CUCEI',
     buildingCode: 'Módulo A',
     category: 'service',
@@ -1023,7 +1021,6 @@ export const mockCampusLocations: CampusLocation[] = [
   {
     id: 'loc-rectoria',
     campus: 'CUCEI',
-    career: null,
     name: 'Rectoría y Secretaría Académica',
     buildingCode: 'Módulo A',
     category: 'building',
@@ -1034,7 +1031,6 @@ export const mockCampusLocations: CampusLocation[] = [
   {
     id: 'loc-vinculacion',
     campus: 'CUCEI',
-    career: null,
     name: 'Unidad de Vinculación',
     buildingCode: 'Módulo P',
     category: 'service',
@@ -1045,7 +1041,6 @@ export const mockCampusLocations: CampusLocation[] = [
   {
     id: 'loc-cta',
     campus: 'CUCEI',
-    career: null,
     name: 'Centro de Tecnología para el Aprendizaje (CTA)',
     buildingCode: 'Módulo W',
     category: 'laboratory',
@@ -1056,7 +1051,6 @@ export const mockCampusLocations: CampusLocation[] = [
   {
     id: 'loc-servicio-social',
     campus: 'CUCEI',
-    career: null,
     name: 'Unidad de Servicio Social',
     buildingCode: 'Módulo B',
     category: 'service',
@@ -1067,7 +1061,6 @@ export const mockCampusLocations: CampusLocation[] = [
   {
     id: 'loc-auditorios',
     campus: 'CUCEI',
-    career: null,
     name: 'Auditorios (Antonio Alatorre y Matute Remus)',
     buildingCode: 'Módulo E / Zona Central',
     category: 'auditorium',
