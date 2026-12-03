@@ -122,18 +122,23 @@ CREATE TABLE IF NOT EXISTS workshops (
 CREATE TABLE IF NOT EXISTS campus_locations (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   campus TEXT NOT NULL DEFAULT 'CUCEI',
-  career TEXT,
   name TEXT NOT NULL,
   building_code TEXT NOT NULL,
-  category TEXT NOT NULL CHECK (category IN ('building', 'laboratory', 'library', 'auditorium', 'service')),
+  category TEXT NOT NULL CHECK (category IN ('building', 'coordination', 'laboratory', 'library', 'auditorium', 'service')),
   description TEXT NOT NULL,
   floor TEXT,
   coordinates JSONB,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS career_coordinations (
+  location_id UUID PRIMARY KEY REFERENCES campus_locations(id) ON DELETE CASCADE,
+  career TEXT NOT NULL,
+  created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
+
 ALTER TABLE campus_locations ADD COLUMN IF NOT EXISTS campus TEXT NOT NULL DEFAULT 'CUCEI';
-ALTER TABLE campus_locations ADD COLUMN IF NOT EXISTS career TEXT;
+ALTER TABLE campus_locations DROP COLUMN IF EXISTS career;
 
 -- Helpful indexes for common queries
 CREATE INDEX IF NOT EXISTS idx_students_student_code ON students(student_code);
@@ -245,6 +250,7 @@ ALTER TABLE reviews DISABLE ROW LEVEL SECURITY;
 ALTER TABLE debts DISABLE ROW LEVEL SECURITY;
 ALTER TABLE workshops DISABLE ROW LEVEL SECURITY;
 ALTER TABLE campus_locations DISABLE ROW LEVEL SECURITY;
+ALTER TABLE career_coordinations DISABLE ROW LEVEL SECURITY;
 
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO anon, authenticated;
@@ -887,15 +893,14 @@ ON CONFLICT (id) DO NOTHING;
 
 -- Campus Locations
 INSERT INTO campus_locations (
-  id, campus, career, name, building_code, category, floor, description, coordinates
+  id, campus, name, building_code, category, floor, description, coordinates
 ) VALUES
   (
     'a0000000-0000-4000-8000-000000000001',
     'CUCEI',
-    'INFORMATICA',
     'Coordinación de Carrera — Ingeniería Informática',
     'Módulo X',
-    'building',
+    'coordination',
     'Planta Baja',
     'Atención a trayectorias académicas, validación de créditos, proyectos modulares y trámites de licenciatura.',
     '{"x":64,"y":38}'::jsonb
@@ -903,7 +908,6 @@ INSERT INTO campus_locations (
   (
     'a0000000-0000-4000-8000-000000000002',
     'CUCEI',
-    NULL,
     'Control Escolar CUCEI',
     'Módulo A',
     'service',
@@ -914,7 +918,6 @@ INSERT INTO campus_locations (
   (
     'a0000000-0000-4000-8000-000000000003',
     'CUCEI',
-    NULL,
     'Rectoría y Secretaría Académica',
     'Módulo A',
     'building',
@@ -925,7 +928,6 @@ INSERT INTO campus_locations (
   (
     'a0000000-0000-4000-8000-000000000004',
     'CUCEI',
-    NULL,
     'Unidad de Vinculación',
     'Módulo P',
     'service',
@@ -936,7 +938,6 @@ INSERT INTO campus_locations (
   (
     'a0000000-0000-4000-8000-000000000005',
     'CUCEI',
-    NULL,
     'Centro de Tecnología para el Aprendizaje (CTA)',
     'Módulo W',
     'laboratory',
@@ -947,7 +948,6 @@ INSERT INTO campus_locations (
   (
     'a0000000-0000-4000-8000-000000000006',
     'CUCEI',
-    NULL,
     'Unidad de Servicio Social',
     'Módulo B',
     'service',
@@ -958,7 +958,6 @@ INSERT INTO campus_locations (
   (
     'a0000000-0000-4000-8000-000000000007',
     'CUCEI',
-    NULL,
     'Auditorios (Antonio Alatorre y Matute Remus)',
     'Módulo E / Zona Central',
     'auditorium',
@@ -967,3 +966,10 @@ INSERT INTO campus_locations (
     '{"x":52,"y":28}'::jsonb
   )
 ON CONFLICT (id) DO NOTHING;
+
+-- Career Coordinations (1:1 child table of campus_locations)
+INSERT INTO career_coordinations (
+  location_id, career
+) VALUES
+  ('a0000000-0000-4000-8000-000000000001', 'INFORMATICA')
+ON CONFLICT (location_id) DO NOTHING;

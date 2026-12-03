@@ -1,4 +1,14 @@
-import { Building2, Compass, Loader2 } from 'lucide-react';
+import {
+  BookOpen,
+  Briefcase,
+  Building2,
+  Compass,
+  FlaskConical,
+  GraduationCap,
+  Loader2,
+  Mic,
+  type LucideIcon,
+} from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { ZmgCentersMap } from '../components/ZmgCentersMap';
 import { useAuth } from '../context/useAuth';
@@ -6,11 +16,21 @@ import { getCampusLocations } from '../services/orientationService';
 import type { CampusLocation } from '../types';
 
 const LOCATION_CATEGORY_LABELS: Record<CampusLocation['category'], string> = {
-  building: 'Coordinación / Edificio',
+  building: 'Edificio',
+  coordination: 'Coordinación',
   service: 'Servicio Escolar',
   laboratory: 'Tecnología / Laboratorio',
   auditorium: 'Auditorio',
   library: 'Biblioteca',
+};
+
+const LOCATION_CATEGORY_ICONS: Record<CampusLocation['category'], LucideIcon> = {
+  building: Building2,
+  coordination: GraduationCap,
+  service: Briefcase,
+  laboratory: FlaskConical,
+  auditorium: Mic,
+  library: BookOpen,
 };
 
 const CAMPUS_PERIMETER_STREETS: Record<string, string> = {
@@ -148,6 +168,7 @@ export function OrientationPage() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               {locations.map((location) => {
                 const isSelected = location.id === activeBuilding?.id;
+                const CategoryIcon = LOCATION_CATEGORY_ICONS[location.category];
                 return (
                   <button
                     key={location.id}
@@ -164,8 +185,15 @@ export function OrientationPage() {
                         <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-[#F59E0B] text-gray-950">
                           {location.buildingCode}
                         </span>
-                        <span className="text-[11px] font-bold text-amber-900">
-                          {LOCATION_CATEGORY_LABELS[location.category]}
+                        <span
+                          className={`inline-flex items-center gap-1 text-[11px] font-bold ${
+                            location.category === 'coordination'
+                              ? 'px-2 py-0.5 rounded-full bg-amber-200/70 text-amber-950'
+                              : 'text-amber-900'
+                          }`}
+                        >
+                          <CategoryIcon className="w-3.5 h-3.5 shrink-0" />
+                          <span>{LOCATION_CATEGORY_LABELS[location.category]}</span>
                         </span>
                       </div>
                       <h3 className="text-sm font-black text-gray-950 leading-snug">
