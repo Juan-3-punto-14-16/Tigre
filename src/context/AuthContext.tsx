@@ -8,16 +8,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [student, setStudent] = useState<Student | null>(null);
 
-  const resetSession = () => {
-    setStudent(null);
-    setIsAuthenticated(false);
-  };
-
-  const failLogin = (error: string): LoginResult => {
-    resetSession();
-    return { success: false, error };
-  };
-
   const login = async (studentCode?: string, password?: string): Promise<LoginResult> => {
     const normalizedCode = String(studentCode ?? '').trim();
     const rawPassword = String(password ?? '');
@@ -31,13 +21,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     }
 
     if (!supabase) {
-      return failLogin('No hay conexión configurada con Supabase.');
+      setStudent(null);
+      setIsAuthenticated(false);
+      return {
+        success: false,
+        error: 'No hay conexión configurada con Supabase.',
+      };
     }
 
     try {
       const dbStudent = await authenticateStudent(normalizedCode, rawPassword);
       if (!dbStudent) {
-        return failLogin('Código o contraseña incorrectos');
+        setStudent(null);
+        setIsAuthenticated(false);
+        return { success: false, error: 'Código o contraseña incorrectos' };
       }
 
       setStudent(dbStudent);
@@ -45,12 +42,18 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return { success: true };
     } catch (error) {
       console.error('[AuthContext] Error real de Supabase al autenticar alumno:', error);
-      return failLogin('No se pudo validar tus credenciales en la base de datos.');
+      setStudent(null);
+      setIsAuthenticated(false);
+      return {
+        success: false,
+        error: 'No se pudo validar tus credenciales en la base de datos.',
+      };
     }
   };
 
   const logout = () => {
-    resetSession();
+    setStudent(null);
+    setIsAuthenticated(false);
   };
 
   return (

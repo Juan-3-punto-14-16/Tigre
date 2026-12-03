@@ -3,36 +3,6 @@ import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
 
-interface LoginFieldProps {
-  id: string;
-  label: string;
-  type: 'text' | 'password';
-  value: string;
-  placeholder: string;
-  onChange: (value: string) => void;
-}
-
-function LoginField({ id, label, type, value, placeholder, onChange }: LoginFieldProps) {
-  return (
-    <div>
-      <label
-        htmlFor={id}
-        className="block text-xs font-extrabold uppercase tracking-wider text-[#F59E0B] mb-1.5"
-      >
-        {label}
-      </label>
-      <input
-        id={id}
-        type={type}
-        value={value}
-        onChange={(event) => onChange(event.target.value)}
-        placeholder={placeholder}
-        className="w-full px-4 py-3 rounded-lg bg-gray-200/90 text-gray-800 font-semibold text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] focus:bg-white transition"
-      />
-    </div>
-  );
-}
-
 export function LoginPage() {
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -80,23 +50,41 @@ export function LoginPage() {
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-5">
-          <LoginField
-            id="student-code"
-            label="CÓDIGO"
-            type="text"
-            value={studentCode}
-            placeholder="2275337"
-            onChange={setStudentCode}
-          />
+          {/* Student Code Field */}
+          <div>
+            <label
+              htmlFor="student-code"
+              className="block text-xs font-extrabold uppercase tracking-wider text-[#F59E0B] mb-1.5"
+            >
+              CÓDIGO
+            </label>
+            <input
+              id="student-code"
+              type="text"
+              value={studentCode}
+              onChange={(event) => setStudentCode(event.target.value)}
+              placeholder="2275337"
+              className="w-full px-4 py-3 rounded-lg bg-gray-200/90 text-gray-800 font-semibold text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] focus:bg-white transition"
+            />
+          </div>
 
-          <LoginField
-            id="student-password"
-            label="CONTRASEÑA"
-            type="password"
-            value={password}
-            placeholder="******"
-            onChange={setPassword}
-          />
+          {/* Password Field */}
+          <div>
+            <label
+              htmlFor="student-password"
+              className="block text-xs font-extrabold uppercase tracking-wider text-[#F59E0B] mb-1.5"
+            >
+              CONTRASEÑA
+            </label>
+            <input
+              id="student-password"
+              type="password"
+              value={password}
+              onChange={(event) => setPassword(event.target.value)}
+              placeholder="******"
+              className="w-full px-4 py-3 rounded-lg bg-gray-200/90 text-gray-800 font-semibold text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] focus:bg-white transition"
+            />
+          </div>
 
           {/* Visual Cloudflare Verification Widget */}
           <div className="pt-2 pb-1 flex justify-center">
@@ -105,7 +93,9 @@ export function LoginPage() {
                 <span className="w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center shrink-0">
                   <Check className="w-4 h-4 text-white stroke-[3]" />
                 </span>
-                <span className="text-xs font-semibold text-gray-100">¡Operación exitosa!</span>
+                <span className="text-xs font-semibold text-gray-100">
+                  ¡Operación exitosa!
+                </span>
               </div>
 
               <div className="text-right leading-tight">
@@ -115,7 +105,9 @@ export function LoginPage() {
                 <p className="text-[8px] font-extrabold tracking-widest text-gray-200 uppercase">
                   CLOUDFLARE
                 </p>
-                <p className="text-[7px] text-gray-400 underline">Privacidad · Ayuda</p>
+                <p className="text-[7px] text-gray-400 underline">
+                  Privacidad · Ayuda
+                </p>
               </div>
             </div>
           </div>

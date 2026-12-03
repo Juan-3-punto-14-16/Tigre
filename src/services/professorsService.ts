@@ -1,24 +1,25 @@
 import type { Professor, Review } from '../types';
 import { supabase } from './supabaseClient';
-import {
-  CURRENT_CYCLE,
-  PROFESSOR_COLUMNS,
-  type ProfessorDbRow,
-  addValueToSetMap,
-  compareCyclesDesc,
-  firstRelation,
-  getOrCreateMapEntry,
-  getSupabaseClient,
-  toProfessor,
-  unwrapSupabaseData,
-} from './supabaseHelpers';
 
-export { CURRENT_CYCLE };
+export const CURRENT_CYCLE = '2026-B';
+
+interface ProfessorRow {
+  id: string;
+  full_name: string;
+  department: string;
+  email: string | null;
+  average_rating: number | string;
+  total_reviews: number;
+  subjects_taught: string[] | null;
+}
 
 interface SubjectRow {
   id: string;
   code: string;
   name: string;
+  credits: number;
+  department: string;
+  semester_suggested: number | null;
 }
 
 interface SectionRow {
@@ -90,10 +91,38 @@ export interface CreateProfessorReviewResult {
   updatedTotalReviews: number;
 }
 
-const SUBJECT_COLUMNS = 'id, code, name';
+const PROFESSOR_COLUMNS =
+  'id, full_name, department, email, average_rating, total_reviews, subjects_taught';
+const SUBJECT_COLUMNS = 'id, code, name, credits, department, semester_suggested';
 const SECTION_COLUMNS = 'id, professor_id, subject_id, cycle';
 const REVIEW_COLUMNS =
   'id, professor_id, student_id, subject_code, rating, difficulty, comment, would_take_again, created_at';
+
+function requireSupabase() {
+  if (!supabase) {
+    throw new Error('Supabase no está configurado. Verifica las variables en .env.local.');
+  }
+  return supabase;
+}
+
+function unwrapRelation<T>(value: T | T[] | null | undefined): T | null {
+  if (!value) {
+    return null;
+  }
+  return Array.isArray(value) ? (value[0] ?? null) : value;
+}
+
+function mapProfessorRow(row: ProfessorRow): Professor {
+  return {
+    id: row.id,
+    fullName: row.full_name,
+    department: row.department,
+    email: row.email ?? undefined,
+    averageRating: Number(row.average_rating) || 0,
+    totalReviews: row.total_reviews ?? 0,
+    subjectsTaught: row.subjects_taught ?? [],
+  };
+}
 
 function mapReviewRow(row: ReviewRow): Review {
   return {
@@ -117,134 +146,6 @@ function clampIntegerScore(value: number, min = 1, max = 5): number {
   return Math.min(max, Math.max(min, rounded));
 }
 
-function indexSubjects(subjects: SubjectRow[]) {
-  const subjectById = new Map<string, SubjectRow>();
-  const subjectByCode = new Map<string, SubjectRow>();
-
-  for (const subject of subjects) {
-    subjectById.set(subject.id, subject);
-    subjectByCode.set(subject.code.toUpperCase(), subject);
-  }
-
-  return { subjectById, subjectByCode };
-}
-
-function indexSectionsByProfessor(
-  sections: SectionRow[],
-  subjectById: Map<string, SubjectRow>,
-) {
-  const currentCycleProfessorIds = new Set<string>();
-  const pastCycleProfessorIds = new Set<string>();
-  const pastCyclesByProfessor = new Map<string, Set<string>>();
-  const sectionSubjectCodesByProfessor = new Map<string, Set<string>>();
-  const currentSubjectCodesByProfessor = new Map<string, Set<string>>();
-  const pastSubjectCodesByProfessor = new Map<string, Set<string>>();
-  const subjectCyclesByProfessor = new Map<string, Map<string, Set<string>>>();
-
-  for (const section of sections) {
-    const isCurrent = section.cycle === CURRENT_CYCLE;
-    if (isCurrent) {
-      currentCycleProfessorIds.add(section.professor_id);
-    } else {
-      pastCycleProfessorIds.add(section.professor_id);
-      addValueToSetMap(pastCyclesByProfessor, section.professor_id, section.cycle);
-    }
-
-    const subject = subjectById.get(section.subject_id);
-    if (!subject) {
-      continue;
-    }
-
-    addValueToSetMap(sectionSubjectCodesByProfessor, section.professor_id, subject.code);
-    addValueToSetMap(
-      isCurrent ? currentSubjectCodesByProfessor : pastSubjectCodesByProfessor,
-      section.professor_id,
-      subject.code,
-    );
-
-    const profSubjectCycles = getOrCreateMapEntry(
-      subjectCyclesByProfessor,
-      section.professor_id,
-      () => new Map<string, Set<string>>(),
-    );
-    addValueToSetMap(profSubjectCycles, subject.code, section.cycle);
-  }
-
-  return {
-    currentCycleProfessorIds,
-    pastCycleProfessorIds,
-    pastCyclesByProfessor,
-    sectionSubjectCodesByProfessor,
-    currentSubjectCodesByProfessor,
-    pastSubjectCodesByProfessor,
-    subjectCyclesByProfessor,
-  };
-}
-
-function indexStudentEnrollments(
-  enrollments: StudentEnrollmentRow[],
-  subjectById: Map<string, SubjectRow>,
-) {
-  const studentSubjectsByProfessor = new Map<string, Map<string, string>>();
-  const studentCyclesByProfessor = new Map<string, Set<string>>();
-
-  for (const enrollment of enrollments) {
-    if (enrollment.status === 'dropped') {
-      continue;
-    }
-    const section = firstRelation(enrollment.sections);
-    if (!section) {
-      continue;
-    }
-
-    addValueToSetMap(studentCyclesByProfessor, section.professor_id, section.cycle);
-
-    const subject = subjectById.get(section.subject_id);
-    if (!subject) {
-      continue;
-    }
-
-    const subjectMap = getOrCreateMapEntry(
-      studentSubjectsByProfessor,
-      section.professor_id,
-      () => new Map<string, string>(),
-    );
-    if (!subjectMap.has(subject.code) || section.cycle === CURRENT_CYCLE) {
-      subjectMap.set(subject.code, section.cycle);
-    }
-  }
-
-  return { studentSubjectsByProfessor, studentCyclesByProfessor };
-}
-
-function groupReviewsByProfessor(reviews: ReviewRow[]): Map<string, Review[]> {
-  const reviewsByProfessor = new Map<string, Review[]>();
-  for (const reviewRow of reviews) {
-    const mapped = mapReviewRow(reviewRow);
-    getOrCreateMapEntry(reviewsByProfessor, mapped.professorId, () => []).push(mapped);
-  }
-  return reviewsByProfessor;
-}
-
-function collectUniqueSubjectCodes(
-  taughtCodes: string[],
-  sectionCodes: Iterable<string>,
-): string[] {
-  const orderedCodes: string[] = [];
-  const seenCodes = new Set<string>();
-
-  for (const rawCode of [...taughtCodes, ...sectionCodes]) {
-    const code = rawCode.trim();
-    const upper = code.toUpperCase();
-    if (code && !seenCodes.has(upper)) {
-      seenCodes.add(upper);
-      orderedCodes.push(code);
-    }
-  }
-
-  return orderedCodes;
-}
-
 /**
  * Fetches all professors from Supabase along with their subjects (enriched with names and
  * the active student's enrolled/completed courses when studentId is provided) and reviews.
@@ -252,7 +153,7 @@ function collectUniqueSubjectCodes(
 export async function getProfessorsDirectory(
   studentId?: string,
 ): Promise<ProfessorDirectoryItem[]> {
-  const client = getSupabaseClient();
+  const client = requireSupabase();
 
   const [professorsResponse, subjectsResponse, sectionsResponse, reviewsResponse, enrollmentsResponse] =
     await Promise.all([
@@ -260,7 +161,7 @@ export async function getProfessorsDirectory(
         .from('professors')
         .select(PROFESSOR_COLUMNS)
         .order('full_name', { ascending: true })
-        .returns<ProfessorDbRow[]>(),
+        .returns<ProfessorRow[]>(),
       client.from('subjects').select(SUBJECT_COLUMNS).returns<SubjectRow[]>(),
       client.from('sections').select(SECTION_COLUMNS).returns<SectionRow[]>(),
       client
@@ -278,49 +179,173 @@ export async function getProfessorsDirectory(
         : Promise.resolve({ data: [] as StudentEnrollmentRow[], error: null }),
     ]);
 
-  const professorRows =
-    unwrapSupabaseData(professorsResponse, '[professorsService] Error fetching professors:') ?? [];
-  const subjectRows =
-    unwrapSupabaseData(subjectsResponse, '[professorsService] Error fetching subjects:') ?? [];
-  const sectionRows =
-    unwrapSupabaseData(sectionsResponse, '[professorsService] Error fetching sections:') ?? [];
-  const reviewRows =
-    unwrapSupabaseData(reviewsResponse, '[professorsService] Error fetching reviews:') ?? [];
-  const enrollmentRows =
-    unwrapSupabaseData(
-      enrollmentsResponse,
+  if (professorsResponse.error) {
+    console.error('[professorsService] Error fetching professors:', professorsResponse.error);
+    throw professorsResponse.error;
+  }
+  if (subjectsResponse.error) {
+    console.error('[professorsService] Error fetching subjects:', subjectsResponse.error);
+    throw subjectsResponse.error;
+  }
+  if (sectionsResponse.error) {
+    console.error('[professorsService] Error fetching sections:', sectionsResponse.error);
+    throw sectionsResponse.error;
+  }
+  if (reviewsResponse.error) {
+    console.error('[professorsService] Error fetching reviews:', reviewsResponse.error);
+    throw reviewsResponse.error;
+  }
+  if (enrollmentsResponse.error) {
+    console.error(
       '[professorsService] Error fetching student enrollments:',
-    ) ?? [];
+      enrollmentsResponse.error,
+    );
+    throw enrollmentsResponse.error;
+  }
 
-  const { subjectById, subjectByCode } = indexSubjects(subjectRows);
-  const sectionIndex = indexSectionsByProfessor(sectionRows, subjectById);
-  const studentIndex = indexStudentEnrollments(enrollmentRows, subjectById);
-  const reviewsByProfessor = groupReviewsByProfessor(reviewRows);
+  const subjectById = new Map<string, SubjectRow>();
+  const subjectByCode = new Map<string, SubjectRow>();
+  for (const subject of subjectsResponse.data ?? []) {
+    subjectById.set(subject.id, subject);
+    subjectByCode.set(subject.code.toUpperCase(), subject);
+  }
 
-  const items: ProfessorDirectoryItem[] = professorRows.map((profRow) => {
-    const professor = toProfessor(profRow);
-    const studentSubjectMap = studentIndex.studentSubjectsByProfessor.get(professor.id);
-    const studentCycles = Array.from(
-      studentIndex.studentCyclesByProfessor.get(professor.id) ?? [],
-    ).sort(compareCyclesDesc);
+  const currentCycleProfessorIds = new Set<string>();
+  const pastCycleProfessorIds = new Set<string>();
+  const pastCyclesByProfessor = new Map<string, Set<string>>();
+  const sectionSubjectCodesByProfessor = new Map<string, Set<string>>();
+  const currentSubjectCodesByProfessor = new Map<string, Set<string>>();
+  const pastSubjectCodesByProfessor = new Map<string, Set<string>>();
+  const subjectCyclesByProfessor = new Map<string, Map<string, Set<string>>>();
 
-    const orderedCodes = collectUniqueSubjectCodes(
-      professor.subjectsTaught,
-      sectionIndex.sectionSubjectCodesByProfessor.get(professor.id) ?? [],
+  for (const section of sectionsResponse.data ?? []) {
+    const isCurrent = section.cycle === CURRENT_CYCLE;
+    if (isCurrent) {
+      currentCycleProfessorIds.add(section.professor_id);
+    } else {
+      pastCycleProfessorIds.add(section.professor_id);
+      let profPastCycles = pastCyclesByProfessor.get(section.professor_id);
+      if (!profPastCycles) {
+        profPastCycles = new Set<string>();
+        pastCyclesByProfessor.set(section.professor_id, profPastCycles);
+      }
+      profPastCycles.add(section.cycle);
+    }
+
+    const subject = subjectById.get(section.subject_id);
+    if (subject) {
+      let codeSet = sectionSubjectCodesByProfessor.get(section.professor_id);
+      if (!codeSet) {
+        codeSet = new Set<string>();
+        sectionSubjectCodesByProfessor.set(section.professor_id, codeSet);
+      }
+      codeSet.add(subject.code);
+
+      const cycleMap = isCurrent ? currentSubjectCodesByProfessor : pastSubjectCodesByProfessor;
+      let cycleCodeSet = cycleMap.get(section.professor_id);
+      if (!cycleCodeSet) {
+        cycleCodeSet = new Set<string>();
+        cycleMap.set(section.professor_id, cycleCodeSet);
+      }
+      cycleCodeSet.add(subject.code);
+
+      let profSubjectCycles = subjectCyclesByProfessor.get(section.professor_id);
+      if (!profSubjectCycles) {
+        profSubjectCycles = new Map<string, Set<string>>();
+        subjectCyclesByProfessor.set(section.professor_id, profSubjectCycles);
+      }
+      let subjectCycleSet = profSubjectCycles.get(subject.code);
+      if (!subjectCycleSet) {
+        subjectCycleSet = new Set<string>();
+        profSubjectCycles.set(subject.code, subjectCycleSet);
+      }
+      subjectCycleSet.add(section.cycle);
+    }
+  }
+
+  // Map active student's subjects & cycles per professor
+  const studentSubjectsByProfessor = new Map<string, Map<string, string>>();
+  const studentCyclesByProfessor = new Map<string, Set<string>>();
+
+  for (const enrollment of enrollmentsResponse.data ?? []) {
+    if (enrollment.status === 'dropped') {
+      continue;
+    }
+    const section = unwrapRelation(enrollment.sections);
+    if (!section) {
+      continue;
+    }
+
+    let cyclesSet = studentCyclesByProfessor.get(section.professor_id);
+    if (!cyclesSet) {
+      cyclesSet = new Set<string>();
+      studentCyclesByProfessor.set(section.professor_id, cyclesSet);
+    }
+    cyclesSet.add(section.cycle);
+
+    const subject = subjectById.get(section.subject_id);
+    if (subject) {
+      let subjectMap = studentSubjectsByProfessor.get(section.professor_id);
+      if (!subjectMap) {
+        subjectMap = new Map<string, string>();
+        studentSubjectsByProfessor.set(section.professor_id, subjectMap);
+      }
+      if (!subjectMap.has(subject.code) || section.cycle === CURRENT_CYCLE) {
+        subjectMap.set(subject.code, section.cycle);
+      }
+    }
+  }
+
+  // Group reviews by professor
+  const reviewsByProfessor = new Map<string, Review[]>();
+  for (const reviewRow of reviewsResponse.data ?? []) {
+    const mapped = mapReviewRow(reviewRow);
+    const list = reviewsByProfessor.get(mapped.professorId);
+    if (list) {
+      list.push(mapped);
+    } else {
+      reviewsByProfessor.set(mapped.professorId, [mapped]);
+    }
+  }
+
+  const items: ProfessorDirectoryItem[] = (professorsResponse.data ?? []).map((profRow) => {
+    const professor = mapProfessorRow(profRow);
+    const studentSubjectMap = studentSubjectsByProfessor.get(professor.id);
+    const studentCycles = Array.from(studentCyclesByProfessor.get(professor.id) ?? []).sort((a, b) =>
+      b.localeCompare(a, 'es'),
     );
 
-    const currentCodes = sectionIndex.currentSubjectCodesByProfessor.get(professor.id);
-    const pastCodes = sectionIndex.pastSubjectCodesByProfessor.get(professor.id);
-    const profSubjectCycles = sectionIndex.subjectCyclesByProfessor.get(professor.id);
-    const pastCycles = Array.from(
-      sectionIndex.pastCyclesByProfessor.get(professor.id) ?? [],
-    ).sort(compareCyclesDesc);
+    const orderedCodes: string[] = [];
+    const seenCodes = new Set<string>();
+
+    for (const rawCode of professor.subjectsTaught) {
+      const code = rawCode.trim();
+      if (code && !seenCodes.has(code.toUpperCase())) {
+        seenCodes.add(code.toUpperCase());
+        orderedCodes.push(code);
+      }
+    }
+
+    for (const sectionCode of sectionSubjectCodesByProfessor.get(professor.id) ?? []) {
+      if (!seenCodes.has(sectionCode.toUpperCase())) {
+        seenCodes.add(sectionCode.toUpperCase());
+        orderedCodes.push(sectionCode);
+      }
+    }
+
+    const currentCodes = currentSubjectCodesByProfessor.get(professor.id);
+    const pastCodes = pastSubjectCodesByProfessor.get(professor.id);
+    const profSubjectCycles = subjectCyclesByProfessor.get(professor.id);
+    const pastCycles = Array.from(pastCyclesByProfessor.get(professor.id) ?? []).sort((a, b) =>
+      b.localeCompare(a, 'es'),
+    );
 
     const subjects: ProfessorSubjectInfo[] = orderedCodes.map((code) => {
       const subjectMeta = subjectByCode.get(code.toUpperCase());
       const studentCycle = studentSubjectMap?.get(code);
-      const cycles = Array.from(profSubjectCycles?.get(code) ?? []).sort(compareCyclesDesc);
-
+      const cycles = Array.from(profSubjectCycles?.get(code) ?? []).sort((a, b) =>
+        b.localeCompare(a, 'es'),
+      );
       return {
         code,
         name: subjectMeta?.name,
@@ -332,15 +357,17 @@ export async function getProfessorsDirectory(
       };
     });
 
+    const reviews = reviewsByProfessor.get(professor.id) ?? [];
+
     return {
       professor: {
         ...professor,
         subjectsTaught: orderedCodes,
       },
       subjects,
-      reviews: reviewsByProfessor.get(professor.id) ?? [],
-      teachesCurrentCycle: sectionIndex.currentCycleProfessorIds.has(professor.id),
-      taughtPastCycle: sectionIndex.pastCycleProfessorIds.has(professor.id),
+      reviews,
+      teachesCurrentCycle: currentCycleProfessorIds.has(professor.id),
+      taughtPastCycle: pastCycleProfessorIds.has(professor.id),
       pastCycles,
       isStudentProfessor: studentCycles.length > 0,
       studentCycles,
@@ -355,7 +382,15 @@ export async function getProfessorsDirectory(
   });
 }
 
-function validateReviewInput(input: CreateProfessorReviewInput) {
+/**
+ * Inserts a new review into the `reviews` table and updates the professor's
+ * `average_rating` and `total_reviews` counters in Supabase.
+ */
+export async function submitProfessorReview(
+  input: CreateProfessorReviewInput,
+): Promise<CreateProfessorReviewResult> {
+  const client = requireSupabase();
+
   const professorId = input.professorId.trim();
   const studentId = input.studentId.trim();
   const subjectCode = input.subjectCode.trim();
@@ -374,39 +409,21 @@ function validateReviewInput(input: CreateProfessorReviewInput) {
     throw new Error('Escribe un comentario de al menos 5 caracteres sobre tu experiencia.');
   }
 
-  return {
-    professorId,
-    studentId,
-    subjectCode,
-    trimmedComment,
-    rating: clampIntegerScore(input.rating, 1, 5),
-    difficulty: clampIntegerScore(input.difficulty, 1, 5),
-  };
-}
+  const rating = clampIntegerScore(input.rating, 1, 5);
+  const difficulty = clampIntegerScore(input.difficulty, 1, 5);
 
-/**
- * Inserts a new review into the `reviews` table and updates the professor's
- * `average_rating` and `total_reviews` counters in Supabase.
- */
-export async function submitProfessorReview(
-  input: CreateProfessorReviewInput,
-): Promise<CreateProfessorReviewResult> {
-  const client = getSupabaseClient();
-  const { professorId, studentId, subjectCode, trimmedComment, rating, difficulty } =
-    validateReviewInput(input);
-
-  const profResponse = await client
+  const { data: profSnapshot, error: profError } = await client
     .from('professors')
     .select('average_rating, total_reviews')
     .eq('id', professorId)
     .single<{ average_rating: number | string; total_reviews: number }>();
 
-  const profSnapshot = unwrapSupabaseData(
-    profResponse,
-    '[professorsService] Error reading professor stats before review:',
-  );
+  if (profError) {
+    console.error('[professorsService] Error reading professor stats before review:', profError);
+    throw profError;
+  }
 
-  const insertResponse = await client
+  const { data: insertedRow, error: insertError } = await client
     .from('reviews')
     .insert({
       professor_id: professorId,
@@ -420,13 +437,9 @@ export async function submitProfessorReview(
     .select(REVIEW_COLUMNS)
     .single<ReviewRow>();
 
-  const insertedRow = unwrapSupabaseData(
-    insertResponse,
-    '[professorsService] Error inserting review:',
-  );
-
-  if (!profSnapshot || !insertedRow) {
-    throw new Error('No se recibió respuesta válida de Supabase al guardar la reseña.');
+  if (insertError) {
+    console.error('[professorsService] Error inserting review:', insertError);
+    throw insertError;
   }
 
   const previousAverage = Number(profSnapshot.average_rating) || 0;

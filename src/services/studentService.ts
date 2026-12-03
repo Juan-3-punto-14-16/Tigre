@@ -1,5 +1,5 @@
 import type { AcademicStatus, Student } from '../types';
-import { getSupabaseClient, unwrapSupabaseData } from './supabaseHelpers';
+import { supabase } from './supabaseClient';
 
 interface StudentRow {
   id: string;
@@ -15,9 +15,6 @@ interface StudentRow {
   status: AcademicStatus;
   avatar_url: string | null;
 }
-
-const STUDENT_COLUMNS =
-  'id, student_code, full_name, email, career, campus, semester, gpa, credits_earned, total_credits, status, avatar_url';
 
 function mapStudentRow(row: StudentRow): Student {
   return {
@@ -43,7 +40,10 @@ export async function authenticateStudent(
   studentCode: string,
   password: string,
 ): Promise<Student | null> {
-  const client = getSupabaseClient('Supabase client is not configured.');
+  if (!supabase) {
+    throw new Error('Supabase client is not configured.');
+  }
+
   const normalizedCode = String(studentCode).trim();
   const rawPassword = String(password ?? '');
 
@@ -51,13 +51,23 @@ export async function authenticateStudent(
     return null;
   }
 
-  const response = await client
+  const { data, error } = await supabase
     .from('students')
-    .select(STUDENT_COLUMNS)
+    .select(
+      'id, student_code, full_name, email, career, campus, semester, gpa, credits_earned, total_credits, status, avatar_url',
+    )
     .eq('student_code', normalizedCode)
     .eq('password', rawPassword)
     .maybeSingle<StudentRow>();
 
-  const data = unwrapSupabaseData(response, '[Supabase] Error authenticating student:');
-  return data ? mapStudentRow(data) : null;
+  if (error) {
+    console.error('[Supabase] Error authenticating student:', error);
+    throw error;
+  }
+
+  if (!data) {
+    return null;
+  }
+
+  return mapStudentRow(data);
 }
