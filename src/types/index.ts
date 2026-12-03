@@ -115,6 +115,8 @@ export interface Workshop {
 
 export interface CampusLocation {
   id: string;
+  campus: string;
+  career?: string | null;
   name: string;
   buildingCode: string;
   category: 'building' | 'laboratory' | 'library' | 'auditorium' | 'service';
