@@ -180,17 +180,7 @@ BEGIN
     RAISE EXCEPTION 'Student is not active (status: %).', v_student_status;
   END IF;
 
-  -- 2. Validate student has no active debts (pending or overdue)
-  IF EXISTS (
-    SELECT 1
-    FROM debts
-    WHERE student_id = p_student_id
-      AND status IN ('pending', 'overdue')
-  ) THEN
-    RAISE EXCEPTION 'Student has active debts and cannot enroll.';
-  END IF;
-
-  -- 3. Lock target section and validate seat availability
+  -- 2. Lock target section and validate seat availability
   SELECT subject_id, cycle, available_seats
   INTO v_subject_id, v_cycle, v_available_seats
   FROM sections
@@ -205,7 +195,7 @@ BEGIN
     RAISE EXCEPTION 'No available seats remaining in section (%).', p_section_id;
   END IF;
 
-  -- 4. Validate student is not already enrolled in the same subject during this cycle
+  -- 3. Validate student is not already enrolled in the same subject during this cycle
   IF EXISTS (
     SELECT 1
     FROM enrollments e
@@ -218,17 +208,17 @@ BEGIN
     RAISE EXCEPTION 'Student is already enrolled in another section of this subject for cycle %.', v_cycle;
   END IF;
 
-  -- 5. Insert enrollment record
+  -- 4. Insert enrollment record
   INSERT INTO enrollments (student_id, section_id, status, enrolled_at)
   VALUES (p_student_id, p_section_id, 'enrolled', NOW())
   RETURNING id INTO v_enrollment_id;
 
-  -- 6. Create initial grade_records row with score = NULL
+  -- 5. Create initial grade_records row with score = NULL
   INSERT INTO grade_records (student_id, enrollment_id, score, passed, grade_type)
   VALUES (p_student_id, v_enrollment_id, NULL, NULL, 'ordinary')
   RETURNING id INTO v_grade_record_id;
 
-  -- 7. Decrement available seats by 1
+  -- 6. Decrement available seats by 1
   UPDATE sections
   SET available_seats = available_seats - 1
   WHERE id = p_section_id;
