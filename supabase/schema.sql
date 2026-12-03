@@ -121,6 +121,8 @@ CREATE TABLE IF NOT EXISTS workshops (
 
 CREATE TABLE IF NOT EXISTS campus_locations (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  campus TEXT NOT NULL DEFAULT 'CUCEI',
+  career TEXT,
   name TEXT NOT NULL,
   building_code TEXT NOT NULL,
   category TEXT NOT NULL CHECK (category IN ('building', 'laboratory', 'library', 'auditorium', 'service')),
@@ -130,6 +132,9 @@ CREATE TABLE IF NOT EXISTS campus_locations (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+ALTER TABLE campus_locations ADD COLUMN IF NOT EXISTS campus TEXT NOT NULL DEFAULT 'CUCEI';
+ALTER TABLE campus_locations ADD COLUMN IF NOT EXISTS career TEXT;
+
 -- Helpful indexes for common queries
 CREATE INDEX IF NOT EXISTS idx_students_student_code ON students(student_code);
 CREATE INDEX IF NOT EXISTS idx_sections_cycle ON sections(cycle);
@@ -138,6 +143,7 @@ CREATE INDEX IF NOT EXISTS idx_enrollments_student_id ON enrollments(student_id)
 CREATE INDEX IF NOT EXISTS idx_grade_records_student_id ON grade_records(student_id);
 CREATE INDEX IF NOT EXISTS idx_reviews_professor_id ON reviews(professor_id);
 CREATE INDEX IF NOT EXISTS idx_debts_student_status ON debts(student_id, status);
+CREATE INDEX IF NOT EXISTS idx_campus_locations_campus ON campus_locations(campus);
 
 -- -----------------------------------------------------------------------------
 -- 2. Atomic Enrollment RPC Function
@@ -891,10 +897,12 @@ ON CONFLICT (id) DO NOTHING;
 
 -- Campus Locations
 INSERT INTO campus_locations (
-  id, name, building_code, category, floor, description, coordinates
+  id, campus, career, name, building_code, category, floor, description, coordinates
 ) VALUES
   (
     'a0000000-0000-4000-8000-000000000001',
+    'CUCEI',
+    'INFORMATICA',
     'Coordinación de Carrera — Ingeniería Informática',
     'Módulo X',
     'building',
@@ -904,6 +912,8 @@ INSERT INTO campus_locations (
   ),
   (
     'a0000000-0000-4000-8000-000000000002',
+    'CUCEI',
+    NULL,
     'Control Escolar CUCEI',
     'Módulo A',
     'service',
@@ -913,6 +923,8 @@ INSERT INTO campus_locations (
   ),
   (
     'a0000000-0000-4000-8000-000000000003',
+    'CUCEI',
+    NULL,
     'Rectoría y Secretaría Académica',
     'Módulo A',
     'building',
@@ -922,6 +934,8 @@ INSERT INTO campus_locations (
   ),
   (
     'a0000000-0000-4000-8000-000000000004',
+    'CUCEI',
+    NULL,
     'Unidad de Vinculación',
     'Módulo P',
     'service',
@@ -931,6 +945,8 @@ INSERT INTO campus_locations (
   ),
   (
     'a0000000-0000-4000-8000-000000000005',
+    'CUCEI',
+    NULL,
     'Centro de Tecnología para el Aprendizaje (CTA)',
     'Módulo W',
     'laboratory',
@@ -940,6 +956,8 @@ INSERT INTO campus_locations (
   ),
   (
     'a0000000-0000-4000-8000-000000000006',
+    'CUCEI',
+    NULL,
     'Unidad de Servicio Social',
     'Módulo B',
     'service',
@@ -949,6 +967,8 @@ INSERT INTO campus_locations (
   ),
   (
     'a0000000-0000-4000-8000-000000000007',
+    'CUCEI',
+    NULL,
     'Auditorios (Antonio Alatorre y Matute Remus)',
     'Módulo E / Zona Central',
     'auditorium',
