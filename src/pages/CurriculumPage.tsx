@@ -90,7 +90,7 @@ export function CurriculumPage() {
           style={{ width: `${zoom}%`, minWidth: '100%' }}
         >
           <img
-            src="/images/curriculum-info.jpg"
+            src="/images/malla-info.svg"
             alt="Malla Curricular Ingeniería Informática CUCEI"
             className="w-full h-auto rounded-lg border border-gray-200 select-none"
           />

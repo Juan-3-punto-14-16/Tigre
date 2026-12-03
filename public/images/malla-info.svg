@@ -1,0 +1,598 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1850 780" width="100%" height="100%" style="font-family: Arial, Helvetica, sans-serif; background-color: #ffffff;">
+  <defs>
+    <style>
+      .title { font-size: 26px; fill: #4a5568; font-weight: normal; }
+      .sem-header { font-size: 14px; fill: #1a202c; font-weight: normal; text-anchor: middle; }
+      .grid-line { stroke: #4a5568; stroke-width: 1.2; fill: none; }
+      .card-bg { fill: #ffffff; stroke: #2d3748; stroke-width: 1; }
+      .code-text { font-size: 9px; font-weight: bold; fill: #ffffff; text-anchor: middle; }
+      .code-dark { fill: #1a202c; }
+      .meta-text { font-size: 8px; fill: #2d3748; }
+      .subject-text { font-size: 7.5px; fill: #1a202c; text-anchor: middle; font-weight: bold; }
+      .req-text { font-size: 7px; fill: #1a202c; text-anchor: middle; }
+      .footer-box { fill: #3b2d98; }
+      .footer-text { font-size: 11px; fill: #ffffff; text-anchor: middle; }
+    </style>
+
+    
+    <g id="card-frame">
+      <rect x="0" y="0" width="176" height="68" class="card-bg" />
+    </g>
+  </defs>
+
+  
+  <text x="20" y="42" class="title">Malla Curricular INFO (Interactiva)</text>
+
+  
+  <g transform="translate(20, 80)">
+    <text x="98" y="15" class="sem-header">SEMESTRE I</text>
+    <text x="294" y="15" class="sem-header">SEMESTRE II</text>
+    <text x="490" y="15" class="sem-header">SEMESTRE III</text>
+    <text x="686" y="15" class="sem-header">SEMESTRE IV</text>
+    <text x="882" y="15" class="sem-header">SEMESTRE V</text>
+    <text x="1078" y="15" class="sem-header">SEMESTRE VI</text>
+    <text x="1274" y="15" class="sem-header">SEMESTRE VII</text>
+    <text x="1470" y="15" class="sem-header">SEMESTRE VIII</text>
+    <text x="1666" y="15" class="sem-header">SEMESTRE IX</text>
+  </g>
+
+  
+  <g transform="translate(20, 105)">
+    
+    <line x1="0" y1="0" x2="1764" y2="0" class="grid-line" />
+    <line x1="0" y1="95" x2="1764" y2="95" class="grid-line" />
+    <line x1="0" y1="190" x2="1764" y2="190" class="grid-line" />
+    <line x1="0" y1="285" x2="1764" y2="285" class="grid-line" />
+    <line x1="0" y1="380" x2="1764" y2="380" class="grid-line" />
+    <line x1="0" y1="475" x2="1764" y2="475" class="grid-line" />
+    <line x1="0" y1="570" x2="1764" y2="570" class="grid-line" />
+
+    
+    <line x1="0" y1="0" x2="0" y2="570" class="grid-line" />
+    <line x1="196" y1="0" x2="196" y2="570" class="grid-line" />
+    <line x1="392" y1="0" x2="392" y2="570" class="grid-line" />
+    <line x1="588" y1="0" x2="588" y2="570" class="grid-line" />
+    <line x1="784" y1="0" x2="784" y2="570" class="grid-line" />
+    <line x1="980" y1="0" x2="980" y2="570" class="grid-line" />
+    <line x1="1176" y1="0" x2="1176" y2="570" class="grid-line" />
+    <line x1="1372" y1="0" x2="1372" y2="570" class="grid-line" />
+    <line x1="1568" y1="0" x2="1568" y2="570" class="grid-line" />
+    <line x1="1764" y1="0" x2="1764" y2="570" class="grid-line" />
+
+    
+    <g transform="translate(10, 8)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#f5b7e8" />
+      <text x="88" y="10" class="code-text code-dark">I5288</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="36" class="subject-text">FUNDAMENTOS DE LA</text>
+      <text x="88" y="45" class="subject-text">PROGRAMACIÓN</text>
+      <rect x="70" y="53" width="36" height="11" fill="#fde047" />
+      <text x="88" y="61" class="req-text">ENL I5288 142</text>
+    </g>
+
+    <g transform="translate(10, 103)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#1d63b8" />
+      <text x="88" y="10" class="code-text">I5247</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="40" class="subject-text">LÓGICA MATEMÁTICA</text>
+      <rect x="70" y="53" width="36" height="11" fill="#fde047" />
+      <text x="88" y="61" class="req-text">ENL I5247 47</text>
+    </g>
+
+    <g transform="translate(10, 198)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#1d63b8" />
+      <text x="88" y="10" class="code-text">I5738</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="40" class="subject-text">PRECÁLCULO</text>
+      <rect x="70" y="53" width="36" height="11" fill="#fde047" />
+      <text x="88" y="61" class="req-text">ENL I5738 41</text>
+    </g>
+
+    <g transform="translate(10, 293)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#facc15" />
+      <text x="88" y="10" class="code-text code-dark">IL340</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="36" class="subject-text">FUNDAMENTOS DE</text>
+      <text x="88" y="45" class="subject-text">FÍSICA</text>
+      <rect x="70" y="53" width="36" height="11" fill="#fde047" />
+      <text x="88" y="61" class="req-text">ENL IL340 245</text>
+    </g>
+
+    <g transform="translate(10, 388)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#7e22ce" />
+      <text x="88" y="10" class="code-text">V0709</text>
+      <text x="6" y="23" class="meta-text">40H</text><text x="115" y="23" class="meta-text">5C</text>
+      <text x="88" y="36" class="subject-text">INDUCCIÓN A LA</text>
+      <text x="88" y="45" class="subject-text">INGENIERÍA</text>
+      <rect x="70" y="53" width="36" height="11" fill="#fde047" />
+      <text x="88" y="61" class="req-text">ENL V0709 274</text>
+    </g>
+
+    <g transform="translate(10, 483)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#7e22ce" />
+      <text x="88" y="10" class="code-text">V0714</text>
+      <text x="6" y="23" class="meta-text">40H</text><text x="115" y="23" class="meta-text">5C</text>
+      <text x="88" y="34" class="subject-text">HISTORIA DE LA</text>
+      <text x="88" y="42" class="subject-text">TECNOLOGÍA EN EL</text>
+      <text x="88" y="50" class="subject-text">ARTE Y LA SOCIEDAD</text>
+      <rect x="70" y="54" width="36" height="10" fill="#fde047" />
+      <text x="88" y="61" class="req-text">ENL V0714 274</text>
+    </g>
+
+    
+    <g transform="translate(206, 8)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#f5b7e8" />
+      <text x="88" y="10" class="code-text code-dark">V0716</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="36" class="subject-text">PROGRAMACIÓN</text>
+      <text x="88" y="45" class="subject-text">ESTRUCTURADA</text>
+      <rect x="70" y="53" width="36" height="11" fill="#fde047" />
+      <text x="88" y="61" class="req-text">73 C5 I5288 142</text>
+    </g>
+
+    <g transform="translate(206, 103)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#1d63b8" />
+      <text x="88" y="10" class="code-text">V0711</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="36" class="subject-text">MATEMÁTICAS</text>
+      <text x="88" y="45" class="subject-text">DISCRETAS</text>
+      <rect x="70" y="53" width="36" height="11" fill="#fde047" />
+      <text x="88" y="61" class="req-text">47 A C5 I5247 68</text>
+    </g>
+
+    <g transform="translate(206, 198)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#1d63b8" />
+      <text x="88" y="10" class="code-text">V0710</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="34" class="subject-text">CÁLCULO</text>
+      <text x="88" y="42" class="subject-text">DIFERENCIAL E</text>
+      <text x="88" y="50" class="subject-text">INTEGRAL</text>
+      <rect x="70" y="54" width="36" height="10" fill="#fde047" />
+      <text x="88" y="61" class="req-text">41 A C5 I5738 42</text>
+    </g>
+
+    <g transform="translate(206, 293)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#facc15" />
+      <text x="88" y="10" class="code-text code-dark">IL343</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="40" class="subject-text">MECÁNICA</text>
+      <rect x="70" y="53" width="36" height="11" fill="#fde047" />
+      <text x="88" y="61" class="req-text">245 C5 IL340 246</text>
+    </g>
+
+    <g transform="translate(206, 388)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#7e22ce" />
+      <text x="88" y="10" class="code-text">V0715</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="36" class="subject-text">TECNOLOGÍA Y REDES</text>
+      <text x="88" y="45" class="subject-text">DE LA SOCIEDAD</text>
+      <rect x="70" y="53" width="36" height="11" fill="#fde047" />
+      <text x="88" y="61" class="req-text">273 C5 V0709 275</text>
+    </g>
+
+    
+    <g transform="translate(402, 8)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#f5b7e8" />
+      <text x="88" y="10" class="code-text code-dark">I5289</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="34" class="subject-text">PROGRAMACIÓN</text>
+      <text x="88" y="42" class="subject-text">ORIENTADA A</text>
+      <text x="88" y="50" class="subject-text">OBJETOS</text>
+      <rect x="65" y="54" width="46" height="10" fill="#fde047" />
+      <text x="88" y="61" class="req-text">73 C5 V0716 143</text>
+    </g>
+
+    <g transform="translate(402, 103)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#1d63b8" />
+      <text x="88" y="10" class="code-text">IB056</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="40" class="subject-text">ÁLGEBRA LINEAL</text>
+      <rect x="70" y="53" width="36" height="11" fill="#fde047" />
+      <text x="88" y="61" class="req-text">68 A C5 V0711 56</text>
+    </g>
+
+    <g transform="translate(402, 198)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#1d63b8" />
+      <text x="88" y="10" class="code-text">V0712</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="36" class="subject-text">ECUACIONES</text>
+      <text x="88" y="45" class="subject-text">DIFERENCIALES</text>
+      <rect x="70" y="53" width="36" height="11" fill="#fde047" />
+      <text x="88" y="61" class="req-text">42 A C5 V0710 66</text>
+    </g>
+
+    <g transform="translate(402, 293)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#facc15" />
+      <text x="88" y="10" class="code-text code-dark">IC581</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="36" class="subject-text">ELECTROMAGNETISMO</text>
+      <rect x="70" y="53" width="36" height="11" fill="#fde047" />
+      <text x="88" y="61" class="req-text">246 C5 IL343 248</text>
+    </g>
+
+    <g transform="translate(402, 388)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#7e22ce" />
+      <text x="88" y="10" class="code-text">V0717</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="36" class="subject-text">INGENIERÍA Y</text>
+      <text x="88" y="45" class="subject-text">SUSTENTABILIDAD</text>
+      <rect x="70" y="53" width="36" height="11" fill="#0284c7" />
+      <text x="88" y="61" class="req-text" style="fill:#fff;">274 C5 V0715 301</text>
+    </g>
+
+    
+    <g transform="translate(598, 8)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#f5b7e8" />
+      <text x="88" y="10" class="code-text code-dark">V0731</text>
+      <text x="6" y="23" class="meta-text">120H</text><text x="115" y="23" class="meta-text">10C</text>
+      <text x="88" y="36" class="subject-text">ESTRUCTURAS DE</text>
+      <text x="88" y="45" class="subject-text">DATOS</text>
+      <rect x="70" y="53" width="36" height="11" fill="#0284c7" />
+      <text x="88" y="61" class="req-text" style="fill:#fff;">143 C5 I5289 145</text>
+    </g>
+
+    <g transform="translate(598, 103)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#1d63b8" />
+      <text x="88" y="10" class="code-text">IB067</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="36" class="subject-text">PROBABILIDAD Y</text>
+      <text x="88" y="45" class="subject-text">ESTADÍSTICA</text>
+      <rect x="70" y="53" width="36" height="11" fill="#0284c7" />
+      <text x="88" y="61" class="req-text" style="fill:#fff;">56 C5 IB056 263</text>
+    </g>
+
+    <g transform="translate(598, 198)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#1d63b8" />
+      <text x="88" y="10" class="code-text">V0713</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="36" class="subject-text">MÉTODOS</text>
+      <text x="88" y="45" class="subject-text">NUMÉRICOS</text>
+      <rect x="70" y="53" width="36" height="11" fill="#fde047" />
+      <text x="88" y="61" class="req-text">66 C5 V0712 46</text>
+    </g>
+
+    <g transform="translate(598, 293)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#7e22ce" />
+      <text x="88" y="10" class="code-text">V0730</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="36" class="subject-text">INFORMÁTICA</text>
+      <text x="88" y="45" class="subject-text">ADMINISTRATIVA</text>
+      <rect x="52" y="53" width="72" height="11" fill="#0284c7" />
+      <text x="88" y="61" class="req-text" style="fill:#fff;">275 C5 V0715 301</text>
+    </g>
+
+    <g transform="translate(598, 388)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#eab308" />
+      <text x="88" y="10" class="code-text code-dark">I5829</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="36" class="subject-text">ARQUITECTURA DE</text>
+      <text x="88" y="45" class="subject-text">COMPUTADORAS</text>
+      <rect x="65" y="53" width="46" height="11" fill="#0284c7" />
+      <text x="88" y="61" class="req-text" style="fill:#fff;">248 C5 IC581 259</text>
+    </g>
+
+    
+    <g transform="translate(794, 8)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#f5b7e8" />
+      <text x="88" y="10" class="code-text code-dark">CB224</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="36" class="subject-text">INGENIERÍA DE</text>
+      <text x="88" y="45" class="subject-text">SOFTWARE</text>
+      <rect x="70" y="53" width="36" height="11" fill="#0284c7" />
+      <text x="88" y="61" class="req-text" style="fill:#fff;">145 C5 V0731 129</text>
+    </g>
+
+    <g transform="translate(794, 103)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#ea580c" />
+      <text x="88" y="10" class="code-text">CU238</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="40" class="subject-text">MINERÍA DE DATOS</text>
+      <rect x="70" y="53" width="36" height="11" fill="#0284c7" />
+      <text x="88" y="61" class="req-text" style="fill:#fff;">263 C5 IB067 75</text>
+    </g>
+
+    <g transform="translate(794, 198)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#1d63b8" />
+      <text x="88" y="10" class="code-text">IL361</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="34" class="subject-text">FUNDAMENTOS DE</text>
+      <text x="88" y="42" class="subject-text">INTELIGENCIA</text>
+      <text x="88" y="50" class="subject-text">ARTIFICIAL</text>
+      <rect x="65" y="54" width="46" height="10" fill="#0284c7" />
+      <text x="88" y="61" class="req-text" style="fill:#fff;">46 C5 V0713 282</text>
+    </g>
+
+    <g transform="translate(794, 293)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#7e22ce" />
+      <text x="88" y="10" class="code-text">V0719</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="34" class="subject-text">INNOVACIÓN</text>
+      <text x="88" y="42" class="subject-text">TECNOLÓGICA Y</text>
+      <text x="88" y="50" class="subject-text">EMPRENDIMIENTO</text>
+      <rect x="70" y="54" width="36" height="10" fill="#65a30d" />
+      <text x="88" y="61" class="req-text" style="fill:#fff;">301 C5 V0730 135</text>
+    </g>
+
+    <g transform="translate(794, 388)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#eab308" />
+      <text x="88" y="10" class="code-text code-dark">IL364</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="36" class="subject-text">REDES DE</text>
+      <text x="88" y="45" class="subject-text">COMPUTADORAS</text>
+      <rect x="70" y="53" width="36" height="11" fill="#0284c7" />
+      <text x="88" y="61" class="req-text" style="fill:#fff;">259 C5 I5829 283</text>
+    </g>
+
+    <g transform="translate(794, 483)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#facc15" />
+      <text x="88" y="10" class="code-text code-dark">V0733</text>
+      <text x="6" y="23" class="meta-text">40H</text><text x="115" y="23" class="meta-text">4C</text>
+      <text x="88" y="34" class="subject-text">SEMINARIO DE</text>
+      <text x="88" y="42" class="subject-text">INTEGRACIÓN:</text>
+      <text x="88" y="50" class="subject-text">PROTOCOLO</text>
+      <rect x="65" y="54" width="46" height="10" fill="#fde047" />
+      <text x="88" y="61" class="req-text">170 CRED. 304</text>
+    </g>
+
+    
+    <g transform="translate(990, 8)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#f5b7e8" />
+      <text x="88" y="10" class="code-text code-dark">V0732</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="36" class="subject-text">CALIDAD DE</text>
+      <text x="88" y="45" class="subject-text">SOFTWARE</text>
+      <rect x="70" y="53" width="36" height="11" fill="#0284c7" />
+      <text x="88" y="61" class="req-text" style="fill:#fff;">129 C5 CB224 135</text>
+    </g>
+
+    <g transform="translate(990, 103)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#ea580c" />
+      <text x="88" y="10" class="code-text">V0718</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="40" class="subject-text">BASES DE DATOS</text>
+      <rect x="70" y="53" width="36" height="11" fill="#0284c7" />
+      <text x="88" y="61" class="req-text" style="fill:#fff;">75 C5 CU238 76</text>
+    </g>
+
+    <g transform="translate(990, 198)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#1d63b8" />
+      <text x="88" y="10" class="code-text">V0723</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="36" class="subject-text">ALGORITMIA</text>
+      <text x="88" y="45" class="subject-text">AVANZADA</text>
+      <rect x="70" y="53" width="36" height="11" fill="#0284c7" />
+      <text x="88" y="61" class="req-text" style="fill:#fff;">282 C5 IL361 283</text>
+    </g>
+
+    
+    <g transform="translate(990, 388)">
+      <rect x="0" y="0" width="90" height="68" class="card-bg" />
+      <rect x="0" y="0" width="90" height="14" fill="#ea580c" />
+      <text x="45" y="10" class="code-text">MÓDULO 1</text>
+      <text x="4" y="23" class="meta-text">80H</text><text x="72" y="23" class="meta-text">8C</text>
+      <text x="45" y="36" class="subject-text" style="font-size:6.5px;">U.A. 1 DEL</text>
+      <text x="45" y="45" class="subject-text" style="font-size:6.5px;">MÓDULO UNO</text>
+      <rect x="25" y="53" width="40" height="11" fill="#0284c7" />
+    </g>
+
+    <g transform="translate(990, 483)">
+      <rect x="0" y="0" width="90" height="68" class="card-bg" />
+      <rect x="0" y="0" width="90" height="14" fill="#ea580c" />
+      <text x="45" y="10" class="code-text">MÓDULO 1</text>
+      <text x="4" y="23" class="meta-text">80H</text><text x="72" y="23" class="meta-text">8C</text>
+      <text x="45" y="36" class="subject-text" style="font-size:6.5px;">U.A. 2 DEL</text>
+      <text x="45" y="45" class="subject-text" style="font-size:6.5px;">MÓDULO UNO</text>
+      <rect x="25" y="53" width="40" height="11" fill="#0284c7" />
+    </g>
+
+    
+    <g transform="translate(1186, 8)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#ea580c" />
+      <text x="88" y="10" class="code-text">V0724</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="36" class="subject-text">ADMINISTRACIÓN DE</text>
+      <text x="88" y="45" class="subject-text">BASES DE DATOS</text>
+      <rect x="70" y="53" width="36" height="11" fill="#0284c7" />
+      <text x="88" y="61" class="req-text" style="fill:#fff;">76 C5 V0718 280</text>
+    </g>
+
+    <g transform="translate(1186, 103)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#0284c7" />
+      <text x="88" y="10" class="code-text">V0734</text>
+      <text x="6" y="23" class="meta-text">40H</text><text x="115" y="23" class="meta-text">4C</text>
+      <text x="88" y="34" class="subject-text">SEMINARIO DE</text>
+      <text x="88" y="42" class="subject-text">INTEGRACIÓN:</text>
+      <text x="88" y="50" class="subject-text">DESARROLLO</text>
+      <rect x="65" y="54" width="46" height="10" fill="#fde047" />
+      <text x="88" y="61" class="req-text">304 C5 V0733 305</text>
+    </g>
+
+    <g transform="translate(1186, 198)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#ec4899" />
+      <text x="88" y="10" class="code-text">V0720</text>
+      <text x="6" y="23" class="meta-text">40H</text><text x="115" y="23" class="meta-text">7C</text>
+      <text x="88" y="36" class="subject-text">LABORATORIO</text>
+      <text x="88" y="45" class="subject-text">ABIERTO I</text>
+      <rect x="52" y="53" width="72" height="11" fill="#ec4899" />
+      <text x="88" y="61" class="req-text" style="fill:#fff;">308 C5 220 CRED. 309</text>
+    </g>
+
+    
+    <g transform="translate(1186, 388)">
+      <rect x="0" y="0" width="90" height="68" class="card-bg" />
+      <rect x="0" y="0" width="90" height="14" fill="#ea580c" />
+      <text x="45" y="10" class="code-text">MÓDULO 2</text>
+      <text x="4" y="23" class="meta-text">80H</text><text x="72" y="23" class="meta-text">8C</text>
+      <text x="45" y="36" class="subject-text" style="font-size:6.5px;">U.A. 3 DEL</text>
+      <text x="45" y="45" class="subject-text" style="font-size:6.5px;">MÓDULO UNO</text>
+      <rect x="25" y="53" width="40" height="11" fill="#0284c7" />
+    </g>
+
+    <g transform="translate(1186, 483)">
+      <rect x="0" y="0" width="90" height="68" class="card-bg" />
+      <rect x="0" y="0" width="90" height="14" fill="#ea580c" />
+      <text x="45" y="10" class="code-text">MÓDULO 2</text>
+      <text x="4" y="23" class="meta-text">80H</text><text x="72" y="23" class="meta-text">8C</text>
+      <text x="45" y="36" class="subject-text" style="font-size:6.5px;">U.A. 4 DEL</text>
+      <text x="45" y="45" class="subject-text" style="font-size:6.5px;">MÓDULO UNO</text>
+      <rect x="25" y="53" width="40" height="11" fill="#0284c7" />
+    </g>
+
+    
+    <g transform="translate(1382, 8)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#ea580c" />
+      <text x="88" y="10" class="code-text">V0725</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="36" class="subject-text">ANÁLISIS Y</text>
+      <text x="88" y="45" class="subject-text">VISUALIZACIÓN DE DATOS</text>
+      <rect x="70" y="53" width="36" height="11" fill="#65a30d" />
+      <text x="88" y="61" class="req-text" style="fill:#fff;">280 C5 V0724</text>
+    </g>
+
+    <g transform="translate(1382, 103)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#1d63b8" />
+      <text x="88" y="10" class="code-text">V0726</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="36" class="subject-text">SISTEMAS</text>
+      <text x="88" y="45" class="subject-text">INTELIGENTES</text>
+      <rect x="70" y="53" width="36" height="11" fill="#65a30d" />
+      <text x="88" y="61" class="req-text" style="fill:#fff;">283 C5 V0723 285</text>
+    </g>
+
+    <g transform="translate(1382, 198)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#ec4899" />
+      <text x="88" y="10" class="code-text">V0721</text>
+      <text x="6" y="23" class="meta-text">40H</text><text x="115" y="23" class="meta-text">7C</text>
+      <text x="88" y="36" class="subject-text">LABORATORIO</text>
+      <text x="88" y="45" class="subject-text">ABIERTO II</text>
+      <rect x="52" y="53" width="72" height="11" fill="#ec4899" />
+      <text x="88" y="61" class="req-text" style="fill:#fff;">309 C5 V0720 310</text>
+    </g>
+
+    
+    <g transform="translate(1382, 388)">
+      <rect x="0" y="0" width="90" height="68" class="card-bg" />
+      <rect x="0" y="0" width="90" height="14" fill="#ea580c" />
+      <text x="45" y="10" class="code-text">SELECCIONAR</text>
+      <text x="4" y="23" class="meta-text">80H</text><text x="72" y="23" class="meta-text">8C</text>
+      <text x="45" y="36" class="subject-text" style="font-size:6.5px;">U.A. 5 DEL</text>
+      <text x="45" y="45" class="subject-text" style="font-size:6.5px;">MÓDULO UNO</text>
+      <rect x="25" y="53" width="40" height="11" fill="#65a30d" />
+    </g>
+
+    <g transform="translate(1382, 483)">
+      <rect x="0" y="0" width="90" height="68" class="card-bg" />
+      <rect x="0" y="0" width="90" height="14" fill="#ea580c" />
+      <text x="45" y="10" class="code-text">SELECCIONAR</text>
+      <text x="4" y="23" class="meta-text">80H</text><text x="72" y="23" class="meta-text">8C</text>
+      <text x="45" y="36" class="subject-text" style="font-size:6.5px;">U.A. 6 DEL</text>
+      <text x="45" y="45" class="subject-text" style="font-size:6.5px;">MÓDULO UNO</text>
+      <rect x="25" y="53" width="40" height="11" fill="#65a30d" />
+    </g>
+
+    
+    <g transform="translate(1578, 8)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#f5b7e8" />
+      <text x="88" y="10" class="code-text code-dark">V0727</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="36" class="subject-text">CONTROL DE</text>
+      <text x="88" y="45" class="subject-text">PROYECTOS</text>
+      <rect x="70" y="53" width="36" height="11" fill="#65a30d" />
+      <text x="88" y="61" class="req-text" style="fill:#fff;">135 C5 V0732</text>
+    </g>
+
+    <g transform="translate(1578, 103)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#65a30d" />
+      <text x="88" y="10" class="code-text">V0735</text>
+      <text x="6" y="23" class="meta-text">40H</text><text x="115" y="23" class="meta-text">4C</text>
+      <text x="88" y="34" class="subject-text">SEMINARIO DE</text>
+      <text x="88" y="42" class="subject-text">INTEGRACIÓN:</text>
+      <text x="88" y="50" class="subject-text">COMUNICACIÓN</text>
+      <rect x="65" y="54" width="46" height="10" fill="#65a30d" />
+      <text x="88" y="61" class="req-text" style="fill:#fff;">305 C5 V0734</text>
+    </g>
+
+    <g transform="translate(1578, 198)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#ec4899" />
+      <text x="88" y="10" class="code-text">V0722</text>
+      <text x="6" y="23" class="meta-text">40H</text><text x="115" y="23" class="meta-text">7C</text>
+      <text x="88" y="36" class="subject-text">LABORATORIO</text>
+      <text x="88" y="45" class="subject-text">ABIERTO III</text>
+      <rect x="52" y="53" width="72" height="11" fill="#ec4899" />
+      <text x="88" y="61" class="req-text" style="fill:#fff;">310 C5 V0721</text>
+    </g>
+
+    <g transform="translate(1578, 293)">
+      <use href="#card-frame" />
+      <rect x="0" y="0" width="176" height="14" fill="#1d63b8" />
+      <text x="88" y="10" class="code-text">V0728</text>
+      <text x="6" y="23" class="meta-text">80H</text><text x="115" y="23" class="meta-text">8C</text>
+      <text x="88" y="36" class="subject-text">TECNOLOGÍAS DE</text>
+      <text x="88" y="45" class="subject-text">INTERFACES</text>
+      <rect x="70" y="53" width="36" height="11" fill="#65a30d" />
+      <text x="88" y="61" class="req-text" style="fill:#fff;">285 C5 V0726</text>
+    </g>
+  </g>
+
+  
+  <g transform="translate(20, 680)">
+    <rect x="0" y="0" width="90" height="32" class="footer-box" />
+    <text x="45" y="20" class="footer-text">CAPACITACIÓN</text>
+
+    <rect x="196" y="0" width="90" height="32" class="footer-box" />
+    <text x="241" y="20" class="footer-text">ACTIVIDADES</text>
+
+    <rect x="980" y="0" width="90" height="48" class="footer-box" />
+    <text x="1025" y="18" class="footer-text">SERVICIO</text>
+    <text x="1025" y="32" class="footer-text">SOCIAL</text>
+    <text x="1025" y="44" class="footer-text" style="font-size:9px;">ACREDITACIÓN</text>
+
+    <rect x="1176" y="0" width="90" height="32" class="footer-box" />
+    <text x="1221" y="20" class="footer-text">PRÁCTICAS</text>
+
+    <rect x="1372" y="0" width="90" height="32" class="footer-box" />
+    <text x="1417" y="20" class="footer-text">PROFESIONALES</text>
+
+    <rect x="1568" y="0" width="90" height="32" class="footer-box" />
+    <text x="1613" y="20" class="footer-text">CAPACITACIÓN</text>
+  </g>
+</svg>
