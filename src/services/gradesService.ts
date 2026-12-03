@@ -8,9 +8,19 @@ import type {
   Section,
   Subject,
 } from '../types';
-import { supabase } from './supabaseClient';
+import {
+  CURRENT_CYCLE,
+  PROFESSOR_COLUMNS,
+  type ProfessorDbRow,
+  compareCyclesDesc,
+  firstRelation,
+  getOrCreateMapEntry,
+  getSupabaseClient,
+  toProfessor,
+  unwrapSupabaseData,
+} from './supabaseHelpers';
 
-export const CURRENT_CYCLE = '2026-B';
+export { CURRENT_CYCLE };
 
 interface SubjectJoinRow {
   id: string;
@@ -19,16 +29,6 @@ interface SubjectJoinRow {
   credits: number;
   department: string;
   semester_suggested: number | null;
-}
-
-interface ProfessorJoinRow {
-  id: string;
-  full_name: string;
-  department: string;
-  email: string | null;
-  average_rating: number | string;
-  total_reviews: number;
-  subjects_taught: string[] | null;
 }
 
 interface SectionJoinRow {
@@ -43,7 +43,7 @@ interface SectionJoinRow {
   available_seats: number;
   total_seats: number;
   subjects: SubjectJoinRow | SubjectJoinRow[] | null;
-  professors: ProfessorJoinRow | ProfessorJoinRow[] | null;
+  professors: ProfessorDbRow | ProfessorDbRow[] | null;
 }
 
 interface EnrollmentJoinRow {
@@ -95,124 +95,158 @@ export interface GradesSummary {
   earnedCreditsInHistory: number;
 }
 
+interface GradeMetrics {
+  average: number | null;
+  gradedCount: number;
+  passedCount: number;
+  failedCount: number;
+  inProgressCount: number;
+  totalCredits: number;
+  earnedCredits: number;
+}
+
 const GRADE_RECORD_SELECT = [
   'id, student_id, enrollment_id, score, passed, grade_type,',
   'enrollments(id, student_id, section_id, status, enrolled_at,',
   'sections(id, nrc, section_code, subject_id, professor_id, cycle, schedule, classroom, available_seats, total_seats,',
   'subjects(id, code, name, credits, department, semester_suggested),',
-  'professors(id, full_name, department, email, average_rating, total_reviews, subjects_taught)))',
+  `professors(${PROFESSOR_COLUMNS})))`,
 ].join(' ');
 
-const VALID_DAYS = new Set<ScheduleSlot['day']>([
+const SCHEDULE_DAYS: readonly ScheduleSlot['day'][] = [
   'Monday',
   'Tuesday',
   'Wednesday',
   'Thursday',
   'Friday',
   'Saturday',
-]);
+];
 
-function requireSupabase() {
-  if (!supabase) {
-    throw new Error('Supabase no está configurado. Verifica las variables en .env.local.');
+function isValidScheduleSlot(entry: unknown): entry is ScheduleSlot {
+  if (typeof entry !== 'object' || entry === null) {
+    return false;
   }
-  return supabase;
+  const slot = entry as Record<string, unknown>;
+  return (
+    SCHEDULE_DAYS.includes(slot.day as ScheduleSlot['day']) &&
+    typeof slot.startTime === 'string' &&
+    typeof slot.endTime === 'string'
+  );
 }
 
-function unwrapRelation<T>(value: T | T[] | null | undefined): T | null {
-  if (!value) {
+function resolveScoreAndPassed(
+  rawScore: number | string | null | undefined,
+  rawPassed: boolean | null,
+): { score: number | null; passed: boolean | null } {
+  const numeric = rawScore === null || rawScore === undefined ? NaN : Number(rawScore);
+  const score = Number.isFinite(numeric) ? numeric : null;
+  const passed = typeof rawPassed === 'boolean' ? rawPassed : score !== null ? score >= 60 : null;
+  return { score, passed };
+}
+
+function buildStudentGradeItem(row: GradeRecordQueryRow): StudentGradeItem | null {
+  const enrollmentRow = firstRelation(row.enrollments);
+  if (!enrollmentRow || enrollmentRow.status === 'dropped') {
     return null;
   }
-  return Array.isArray(value) ? (value[0] ?? null) : value;
-}
 
-function parseScheduleSlots(raw: unknown): ScheduleSlot[] {
-  if (!Array.isArray(raw)) {
-    return [];
+  const sectionRow = firstRelation(enrollmentRow.sections);
+  const subjectRow = sectionRow ? firstRelation(sectionRow.subjects) : null;
+  if (!sectionRow || !subjectRow) {
+    return null;
   }
 
-  return raw.filter((item): item is ScheduleSlot => {
-    if (!item || typeof item !== 'object') {
-      return false;
+  const professorRow = firstRelation(sectionRow.professors);
+  const { score, passed } = resolveScoreAndPassed(row.score, row.passed);
+
+  return {
+    grade: {
+      id: row.id,
+      studentId: row.student_id,
+      enrollmentId: row.enrollment_id,
+      score,
+      passed,
+      gradeType: row.grade_type,
+    },
+    enrollment: {
+      id: enrollmentRow.id,
+      studentId: enrollmentRow.student_id,
+      sectionId: enrollmentRow.section_id,
+      status: enrollmentRow.status,
+      enrolledAt: enrollmentRow.enrolled_at,
+    },
+    section: {
+      id: sectionRow.id,
+      nrc: sectionRow.nrc,
+      sectionCode: sectionRow.section_code,
+      subjectId: sectionRow.subject_id,
+      professorId: sectionRow.professor_id,
+      cycle: sectionRow.cycle,
+      schedule: Array.isArray(sectionRow.schedule)
+        ? sectionRow.schedule.filter(isValidScheduleSlot)
+        : [],
+      classroom: sectionRow.classroom,
+      availableSeats: sectionRow.available_seats,
+      totalSeats: sectionRow.total_seats,
+    },
+    subject: {
+      id: subjectRow.id,
+      code: subjectRow.code,
+      name: subjectRow.name,
+      credits: subjectRow.credits,
+      department: subjectRow.department,
+      semesterSuggested: subjectRow.semester_suggested ?? undefined,
+    },
+    professor: professorRow
+      ? toProfessor(professorRow)
+      : {
+        id: sectionRow.professor_id,
+        fullName: 'Profesor por asignar',
+        department: subjectRow.department,
+        averageRating: 0,
+        totalReviews: 0,
+        subjectsTaught: [],
+      },
+  };
+}
+
+function computeGradeMetrics(items: StudentGradeItem[]): GradeMetrics {
+  let gradedCount = 0;
+  let passedCount = 0;
+  let failedCount = 0;
+  let inProgressCount = 0;
+  let totalCredits = 0;
+  let earnedCredits = 0;
+  let scoreTotal = 0;
+
+  for (const { grade, subject } of items) {
+    totalCredits += subject.credits;
+
+    if (grade.score !== null) {
+      gradedCount += 1;
+      scoreTotal += grade.score;
     }
-    const slot = item as Partial<ScheduleSlot>;
-    return (
-      typeof slot.day === 'string' &&
-      VALID_DAYS.has(slot.day) &&
-      typeof slot.startTime === 'string' &&
-      typeof slot.endTime === 'string'
-    );
-  });
-}
 
-function parseNumericScore(rawScore: number | string | null | undefined): number | null {
-  if (rawScore === null || rawScore === undefined) {
-    return null;
+    if (grade.passed === true) {
+      passedCount += 1;
+      earnedCredits += subject.credits;
+    } else if (grade.passed === false) {
+      failedCount += 1;
+    }
+
+    if (isGradeInProgress(grade)) {
+      inProgressCount += 1;
+    }
   }
-  const numeric = Number(rawScore);
-  return Number.isFinite(numeric) ? numeric : null;
-}
-
-function mapSubjectRow(row: SubjectJoinRow): Subject {
-  return {
-    id: row.id,
-    code: row.code,
-    name: row.name,
-    credits: row.credits,
-    department: row.department,
-    semesterSuggested: row.semester_suggested ?? undefined,
-  };
-}
-
-function mapProfessorRow(row: ProfessorJoinRow): Professor {
-  return {
-    id: row.id,
-    fullName: row.full_name,
-    department: row.department,
-    email: row.email ?? undefined,
-    averageRating: Number(row.average_rating),
-    totalReviews: row.total_reviews,
-    subjectsTaught: row.subjects_taught ?? [],
-  };
-}
-
-function mapSectionRow(row: SectionJoinRow): Section {
-  return {
-    id: row.id,
-    nrc: row.nrc,
-    sectionCode: row.section_code,
-    subjectId: row.subject_id,
-    professorId: row.professor_id,
-    cycle: row.cycle,
-    schedule: parseScheduleSlots(row.schedule),
-    classroom: row.classroom,
-    availableSeats: row.available_seats,
-    totalSeats: row.total_seats,
-  };
-}
-
-function mapEnrollmentRow(row: EnrollmentJoinRow): Enrollment {
-  return {
-    id: row.id,
-    studentId: row.student_id,
-    sectionId: row.section_id,
-    status: row.status,
-    enrolledAt: row.enrolled_at,
-  };
-}
-
-function mapGradeRecordRow(row: GradeRecordQueryRow): GradeRecord {
-  const score = parseNumericScore(row.score);
-  const passed =
-    typeof row.passed === 'boolean' ? row.passed : score !== null ? score >= 60 : null;
 
   return {
-    id: row.id,
-    studentId: row.student_id,
-    enrollmentId: row.enrollment_id,
-    score,
-    passed,
-    gradeType: row.grade_type,
+    average: gradedCount > 0 ? scoreTotal / gradedCount : null,
+    gradedCount,
+    passedCount,
+    failedCount,
+    inProgressCount,
+    totalCredits,
+    earnedCredits,
   };
 }
 
@@ -227,13 +261,7 @@ export function isGradeInProgress(grade: GradeRecord): boolean {
  * Computes the arithmetic average across items with a numeric score.
  */
 export function calculateAverageScore(items: StudentGradeItem[]): number | null {
-  const scoredItems = items.filter((item) => item.grade.score !== null);
-  if (scoredItems.length === 0) {
-    return null;
-  }
-
-  const total = scoredItems.reduce((sum, item) => sum + (item.grade.score ?? 0), 0);
-  return total / scoredItems.length;
+  return computeGradeMetrics(items).average;
 }
 
 /**
@@ -243,41 +271,20 @@ export function groupGradesByCycle(items: StudentGradeItem[]): CycleGradesGroup[
   const cycleMap = new Map<string, StudentGradeItem[]>();
 
   for (const item of items) {
-    const cycle = item.section.cycle;
-    const existing = cycleMap.get(cycle);
-    if (existing) {
-      existing.push(item);
-    } else {
-      cycleMap.set(cycle, [item]);
-    }
+    getOrCreateMapEntry(cycleMap, item.section.cycle, () => []).push(item);
   }
 
-  const sortedCycles = Array.from(cycleMap.keys()).sort((a, b) => b.localeCompare(a, 'es'));
+  const sortedCycles = Array.from(cycleMap.keys()).sort(compareCyclesDesc);
 
   return sortedCycles.map((cycle) => {
     const cycleItems = [...(cycleMap.get(cycle) ?? [])].sort((a, b) =>
       a.subject.code.localeCompare(b.subject.code, 'es'),
     );
 
-    const gradedCount = cycleItems.filter((item) => item.grade.score !== null).length;
-    const passedCount = cycleItems.filter((item) => item.grade.passed === true).length;
-    const failedCount = cycleItems.filter((item) => item.grade.passed === false).length;
-    const inProgressCount = cycleItems.filter((item) => isGradeInProgress(item.grade)).length;
-    const totalCredits = cycleItems.reduce((sum, item) => sum + item.subject.credits, 0);
-    const earnedCredits = cycleItems
-      .filter((item) => item.grade.passed === true)
-      .reduce((sum, item) => sum + item.subject.credits, 0);
-
     return {
       cycle,
       items: cycleItems,
-      average: calculateAverageScore(cycleItems),
-      gradedCount,
-      passedCount,
-      failedCount,
-      inProgressCount,
-      totalCredits,
-      earnedCredits,
+      ...computeGradeMetrics(cycleItems),
     };
   });
 }
@@ -286,23 +293,16 @@ export function groupGradesByCycle(items: StudentGradeItem[]): CycleGradesGroup[
  * Computes overall academic summary metrics across the student's grade history.
  */
 export function calculateGradesSummary(items: StudentGradeItem[]): GradesSummary {
-  const gradedCount = items.filter((item) => item.grade.score !== null).length;
-  const passedCount = items.filter((item) => item.grade.passed === true).length;
-  const failedCount = items.filter((item) => item.grade.passed === false).length;
-  const inProgressCount = items.filter((item) => isGradeInProgress(item.grade)).length;
-  const totalCreditsInHistory = items.reduce((sum, item) => sum + item.subject.credits, 0);
-  const earnedCreditsInHistory = items
-    .filter((item) => item.grade.passed === true)
-    .reduce((sum, item) => sum + item.subject.credits, 0);
+  const metrics = computeGradeMetrics(items);
 
   return {
-    overallAverage: calculateAverageScore(items),
-    gradedCount,
-    passedCount,
-    failedCount,
-    inProgressCount,
-    totalCreditsInHistory,
-    earnedCreditsInHistory,
+    overallAverage: metrics.average,
+    gradedCount: metrics.gradedCount,
+    passedCount: metrics.passedCount,
+    failedCount: metrics.failedCount,
+    inProgressCount: metrics.inProgressCount,
+    totalCreditsInHistory: metrics.totalCredits,
+    earnedCreditsInHistory: metrics.earnedCredits,
   };
 }
 
@@ -317,67 +317,23 @@ export async function getStudentGrades(
     return [];
   }
 
-  const client = requireSupabase();
-
-  const { data, error } = await client
+  const client = getSupabaseClient();
+  const response = await client
     .from('grade_records')
     .select(GRADE_RECORD_SELECT)
     .eq('student_id', studentId)
     .returns<GradeRecordQueryRow[]>();
 
-  if (error) {
-    console.error('[gradesService] Error fetching student grades:', error);
-    throw error;
-  }
-
-  const items: StudentGradeItem[] = [];
-
-  for (const row of data ?? []) {
-    const enrollmentRow = unwrapRelation(row.enrollments);
-    if (!enrollmentRow || enrollmentRow.status === 'dropped') {
-      continue;
-    }
-
-    const sectionRow = unwrapRelation(enrollmentRow.sections);
-    if (!sectionRow) {
-      continue;
-    }
-
-    const subjectRow = unwrapRelation(sectionRow.subjects);
-    if (!subjectRow) {
-      continue;
-    }
-
-    const professorRow = unwrapRelation(sectionRow.professors);
-
-    const professor: Professor = professorRow
-      ? mapProfessorRow(professorRow)
-      : {
-        id: sectionRow.professor_id,
-        fullName: 'Profesor por asignar',
-        department: subjectRow.department,
-        averageRating: 0,
-        totalReviews: 0,
-        subjectsTaught: [],
-      };
-
-    items.push({
-      grade: mapGradeRecordRow(row),
-      enrollment: mapEnrollmentRow(enrollmentRow),
-      section: mapSectionRow(sectionRow),
-      subject: mapSubjectRow(subjectRow),
-      professor,
-    });
-  }
+  const rows = unwrapSupabaseData(response, '[gradesService] Error fetching student grades:') ?? [];
+  const items = rows
+    .map(buildStudentGradeItem)
+    .filter((item): item is StudentGradeItem => item !== null);
 
   const filtered =
     cycle && cycle !== 'ALL' ? items.filter((item) => item.section.cycle === cycle) : items;
 
   return filtered.sort((a, b) => {
-    const cycleCompare = b.section.cycle.localeCompare(a.section.cycle, 'es');
-    if (cycleCompare !== 0) {
-      return cycleCompare;
-    }
-    return a.subject.code.localeCompare(b.subject.code, 'es');
+    const cycleCompare = compareCyclesDesc(a.section.cycle, b.section.cycle);
+    return cycleCompare !== 0 ? cycleCompare : a.subject.code.localeCompare(b.subject.code, 'es');
   });
 }
