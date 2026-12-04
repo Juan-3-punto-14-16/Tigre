@@ -1,4 +1,3 @@
-import { getStudentEnrollments } from '../data/mockData';
 import type { Professor, Review } from '../types';
 import {
   CURRENT_CYCLE,
@@ -34,8 +33,8 @@ interface SectionRow {
 interface ReviewRow {
   id: string;
   professor_id: string;
-  student_id: string;
-  subject_code: string;
+  student_id: string | null;
+  subject_code: string | null;
   rating: number;
   difficulty: number;
   comment: string;
@@ -94,6 +93,7 @@ export interface ProfessorSubjectInfo {
   studentStatus: StudentSubjectStatus;
   studentCycle?: string;
   studentCycles: string[];
+  alreadyReviewedByStudent: boolean;
 }
 
 export interface ProfessorDirectoryItem {
@@ -104,6 +104,7 @@ export interface ProfessorDirectoryItem {
   taughtPastCycle: boolean;
   pastCycles: string[];
   isStudentProfessor: boolean;
+  hasActiveCurrentCycleEnrollment: boolean;
   studentCycles: string[];
 }
 
@@ -141,20 +142,12 @@ function normalizeCode(value: string | null | undefined): string {
   return (value ?? '').trim().toUpperCase();
 }
 
-function normalizeNameKey(value: string | null | undefined): string {
-  return (value ?? '')
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '')
-    .trim()
-    .toLowerCase();
-}
-
 function mapReviewRow(row: ReviewRow): Review {
   return {
     id: row.id,
-    professorId: row.professor_id,
-    studentId: row.student_id,
-    subjectCode: row.subject_code,
+    professorId: (row.professor_id ?? '').trim(),
+    studentId: (row.student_id ?? '').trim(),
+    subjectCode: (row.subject_code ?? '').trim(),
     rating: row.rating,
     difficulty: row.difficulty,
     comment: row.comment,
@@ -185,6 +178,9 @@ function resolveStudentSubjectStatus(
   const hasNoFinalGrade = gradeRecord ? gradeRecord.passed === null : true;
 
   if (ACTIVE_ENROLLMENT_STATUSES.has(normalizedStatus)) {
+    if (!hasNoFinalGrade) {
+      return 'completed';
+    }
     return isCurrentCycle || normalizedStatus === 'IN_PROGRESS' || normalizedStatus === 'CURSANDO'
       ? 'in_progress'
       : 'completed';
@@ -256,17 +252,14 @@ function recordStudentEnrollmentEntry(
   recordProfessorSubjectCycle(maps.cyclesByProfAndCode, professorId, upperCode, cycle);
 }
 
-function findMatchingProfessorId(
-  target: { email?: string; fullName: string },
-  professorsByEmail: Map<string, string>,
-  professorsByName: Map<string, string>,
-): string | null {
-  const emailKey = (target.email ?? '').trim().toLowerCase();
-  if (emailKey && professorsByEmail.has(emailKey)) {
-    return professorsByEmail.get(emailKey) ?? null;
+function indexGradesByEnrollmentId(
+  gradeRows: StudentGradeRow[],
+): Map<string, StudentGradeRow> {
+  const gradeByEnrollmentId = new Map<string, StudentGradeRow>();
+  for (const gradeRow of gradeRows) {
+    gradeByEnrollmentId.set(gradeRow.enrollment_id, gradeRow);
   }
-  const nameKey = normalizeNameKey(target.fullName);
-  return nameKey ? (professorsByName.get(nameKey) ?? null) : null;
+  return gradeByEnrollmentId;
 }
 
 function findBestStudentRecord(
@@ -363,15 +356,6 @@ export async function getProfessorsDirectory(
   const gradeRows =
     unwrapSupabaseData(gradesResponse, '[professorsService] Error fetching student grades:') ?? [];
 
-  const professorsByEmail = new Map<string, string>();
-  const professorsByName = new Map<string, string>();
-  for (const profRow of professorRows) {
-    if (profRow.email) {
-      professorsByEmail.set(profRow.email.trim().toLowerCase(), profRow.id);
-    }
-    professorsByName.set(normalizeNameKey(profRow.full_name), profRow.id);
-  }
-
   const subjectById = new Map<string, SubjectRow>();
   const subjectByCode = new Map<string, SubjectRow>();
   for (const subject of subjectRows) {
@@ -426,10 +410,7 @@ export async function getProfessorsDirectory(
     }
   }
 
-  const gradeByEnrollmentId = new Map<string, StudentGradeRow>();
-  for (const gradeRow of gradeRows) {
-    gradeByEnrollmentId.set(gradeRow.enrollment_id, gradeRow);
-  }
+  const gradeByEnrollmentId = indexGradesByEnrollmentId(gradeRows);
 
   const enrollmentMaps: StudentEnrollmentMaps = {
     byProfAndId: new Map(),
@@ -438,6 +419,9 @@ export async function getProfessorsDirectory(
     cyclesByProfAndCode: new Map(),
     cyclesByProfessor: new Map(),
   };
+  const studentProfessorIds = new Set<string>();
+  const activeCurrentCycleProfessorIds = new Set<string>();
+  const studentSubjectCodesByProfessor = new Map<string, Set<string>>();
 
   for (const enrollment of enrollmentRows) {
     if (isDroppedEnrollment(enrollment.status)) {
@@ -453,9 +437,18 @@ export async function getProfessorsDirectory(
     const joinedSubject = joinedSection ? firstRelation(joinedSection.subjects) : null;
     const catalogSubject = subjectById.get(section.subject_id);
     const subjectId = (joinedSubject?.id ?? section.subject_id ?? '').trim();
-    const upperCode = normalizeCode(joinedSubject?.code ?? catalogSubject?.code);
+    const rawCode = (joinedSubject?.code ?? catalogSubject?.code ?? '').trim();
+    const upperCode = normalizeCode(rawCode);
     const gradeRecord = gradeByEnrollmentId.get(enrollment.id) ?? null;
     const status = resolveStudentSubjectStatus(enrollment.status, section.cycle, gradeRecord);
+
+    studentProfessorIds.add(section.professor_id);
+    if (rawCode) {
+      addValueToSetMap(studentSubjectCodesByProfessor, section.professor_id, rawCode);
+    }
+    if (status === 'in_progress' && normalizeCode(section.cycle) === normalizedCurrentCycle) {
+      activeCurrentCycleProfessorIds.add(section.professor_id);
+    }
 
     recordStudentEnrollmentEntry(
       enrollmentMaps,
@@ -467,60 +460,25 @@ export async function getProfessorsDirectory(
     );
   }
 
-  // Merge active 2026-B schedule enrollments from mockData when missing from Supabase enrollments
-  if (studentId) {
-    for (const scheduleEntry of getStudentEnrollments(CURRENT_CYCLE)) {
-      if (isDroppedEnrollment(scheduleEntry.enrollment.status)) {
-        continue;
-      }
-
-      const professorId = findMatchingProfessorId(
-        scheduleEntry.professor,
-        professorsByEmail,
-        professorsByName,
-      );
-      if (!professorId) {
-        continue;
-      }
-
-      const upperCode = normalizeCode(scheduleEntry.subject.code);
-      const alreadyInCurrentCycle = enrollmentMaps.cyclesByProfAndCode
-        .get(professorId)
-        ?.get(upperCode)
-        ?.has(CURRENT_CYCLE);
-      if (alreadyInCurrentCycle) {
-        continue;
-      }
-
-      const catalogSubject = subjectByCode.get(upperCode);
-      const subjectId = catalogSubject?.id ?? scheduleEntry.subject.id;
-
-      recordStudentEnrollmentEntry(
-        enrollmentMaps,
-        professorId,
-        subjectId,
-        upperCode,
-        CURRENT_CYCLE,
-        'in_progress',
-      );
-
-      currentCycleProfessorIds.add(professorId);
-      addValueToSetMap(
-        sectionSubjectCodesByProfessor,
-        professorId,
-        scheduleEntry.subject.code.trim(),
-      );
-      addValueToSetMap(currentSubjectCodesByProfessor, professorId, upperCode);
-      recordProfessorSubjectCycle(subjectCyclesByProfessor, professorId, upperCode, CURRENT_CYCLE);
-      recordProfessorSubjectCycle(subjectIdsByProfessorAndCode, professorId, upperCode, subjectId);
-    }
-  }
-
-  // Group reviews by professor (already sorted newest-first)
+  // Group reviews by professor (already sorted newest-first) and track student's reviewed subjects
+  const normalizedStudentId = (studentId ?? '').trim();
   const reviewsByProfessor = new Map<string, Review[]>();
+  const reviewedSubjectCodesByProfessor = new Map<string, Set<string>>();
   for (const reviewRow of reviewRows) {
     const mapped = mapReviewRow(reviewRow);
     getOrCreateMapEntry(reviewsByProfessor, mapped.professorId, () => []).push(mapped);
+
+    const reviewStudentId = (reviewRow.student_id ?? '').trim();
+    const reviewProfessorId = (reviewRow.professor_id ?? '').trim();
+    const reviewSubjectCode = normalizeCode(reviewRow.subject_code);
+    if (
+      normalizedStudentId &&
+      reviewStudentId === normalizedStudentId &&
+      reviewProfessorId &&
+      reviewSubjectCode
+    ) {
+      addValueToSetMap(reviewedSubjectCodesByProfessor, reviewProfessorId, reviewSubjectCode);
+    }
   }
 
   const items: ProfessorDirectoryItem[] = professorRows.map((profRow) => {
@@ -535,23 +493,20 @@ export async function getProfessorsDirectory(
 
     const orderedCodes: string[] = [];
     const seenCodes = new Set<string>();
-
-    for (const rawCode of professor.subjectsTaught) {
-      const code = rawCode.trim();
-      const upper = normalizeCode(code);
-      if (code && !seenCodes.has(upper)) {
-        seenCodes.add(upper);
-        orderedCodes.push(code);
+    const appendUniqueCodes = (codes: Iterable<string>) => {
+      for (const rawCode of codes) {
+        const code = rawCode.trim();
+        const upper = normalizeCode(code);
+        if (code && !seenCodes.has(upper)) {
+          seenCodes.add(upper);
+          orderedCodes.push(code);
+        }
       }
-    }
+    };
 
-    for (const sectionCode of sectionSubjectCodesByProfessor.get(professor.id) ?? []) {
-      const upper = normalizeCode(sectionCode);
-      if (!seenCodes.has(upper)) {
-        seenCodes.add(upper);
-        orderedCodes.push(sectionCode);
-      }
-    }
+    appendUniqueCodes(professor.subjectsTaught);
+    appendUniqueCodes(sectionSubjectCodesByProfessor.get(professor.id) ?? []);
+    appendUniqueCodes(studentSubjectCodesByProfessor.get(professor.id) ?? []);
 
     const currentCodes = currentSubjectCodesByProfessor.get(professor.id);
     const pastCodes = pastSubjectCodesByProfessor.get(professor.id);
@@ -560,6 +515,7 @@ export async function getProfessorsDirectory(
     const pastCycles = Array.from(pastCyclesByProfessor.get(professor.id) ?? []).sort(
       compareCyclesDesc,
     );
+    const reviewedCodes = reviewedSubjectCodesByProfessor.get(professor.id.trim());
 
     const subjects: ProfessorSubjectInfo[] = orderedCodes.map((code) => {
       const upper = normalizeCode(code);
@@ -594,6 +550,7 @@ export async function getProfessorsDirectory(
         studentStatus,
         studentCycle: studentRecord?.cycle,
         studentCycles: Array.from(subjectStudentCyclesSet).sort(compareCyclesDesc),
+        alreadyReviewedByStudent: Boolean(upper && reviewedCodes?.has(upper)),
       };
     });
 
@@ -612,7 +569,8 @@ export async function getProfessorsDirectory(
       teachesCurrentCycle: currentCycleProfessorIds.has(professor.id),
       taughtPastCycle: pastCycleProfessorIds.has(professor.id),
       pastCycles,
-      isStudentProfessor: studentCycles.length > 0,
+      isStudentProfessor: studentProfessorIds.has(professor.id),
+      hasActiveCurrentCycleEnrollment: activeCurrentCycleProfessorIds.has(professor.id),
       studentCycles,
     };
   });
@@ -626,8 +584,9 @@ export async function getProfessorsDirectory(
 }
 
 /**
- * Inserts a new review into the `reviews` table (only if the student has a non-dropped
- * enrollment with that professor) and synchronizes the professor's aggregate counters.
+ * Inserts a new review into the `reviews` table (only if the student has a completed
+ * enrollment with that professor for that subject and has not already reviewed that pair)
+ * and synchronizes the professor's aggregate counters.
  */
 export async function submitProfessorReview(
   input: CreateProfessorReviewInput,
@@ -637,6 +596,7 @@ export async function submitProfessorReview(
   const professorId = input.professorId.trim();
   const studentId = input.studentId.trim();
   const subjectCode = input.subjectCode.trim();
+  const normalizedTargetCode = normalizeCode(subjectCode);
   const trimmedComment = input.comment.trim();
 
   if (!professorId) {
@@ -652,61 +612,88 @@ export async function submitProfessorReview(
     throw new Error('Escribe un comentario de al menos 5 caracteres sobre tu experiencia.');
   }
 
-  const [enrollmentCheckResponse, professorRowResponse] = await Promise.all([
-    client
-      .from('enrollments')
-      .select('id, status, sections(professor_id)')
-      .eq('student_id', studentId)
-      .returns<
-        Array<{
-          id: string;
-          status: string;
-          sections: { professor_id: string } | { professor_id: string }[] | null;
-        }>
-      >(),
-    client
-      .from('professors')
-      .select('id, full_name, email')
-      .eq('id', professorId)
-      .maybeSingle<{ id: string; full_name: string; email: string | null }>(),
-  ]);
+  const [enrollmentCheckResponse, gradeCheckResponse, subjectsResponse, existingReviewsResponse] =
+    await Promise.all([
+      client
+        .from('enrollments')
+        .select(
+          'id, section_id, status, sections(id, professor_id, subject_id, cycle, subjects(id, code))',
+        )
+        .eq('student_id', studentId)
+        .returns<StudentEnrollmentRow[]>(),
+      client
+        .from('grade_records')
+        .select('enrollment_id, passed, score')
+        .eq('student_id', studentId)
+        .returns<StudentGradeRow[]>(),
+      client.from('subjects').select('id, code').returns<Array<{ id: string; code: string }>>(),
+      client
+        .from('reviews')
+        .select('id, subject_code')
+        .eq('student_id', studentId)
+        .eq('professor_id', professorId)
+        .returns<Array<{ id: string; subject_code: string }>>(),
+    ]);
 
   const studentEnrollments =
     unwrapSupabaseData(
       enrollmentCheckResponse,
       '[professorsService] Error verifying student enrollment:',
     ) ?? [];
+  const studentGrades =
+    unwrapSupabaseData(gradeCheckResponse, '[professorsService] Error verifying student grades:') ??
+    [];
+  const subjectRows =
+    unwrapSupabaseData(subjectsResponse, '[professorsService] Error verifying subjects:') ?? [];
+  const existingReviews =
+    unwrapSupabaseData(
+      existingReviewsResponse,
+      '[professorsService] Error checking existing reviews:',
+    ) ?? [];
 
-  const targetProfessor = unwrapSupabaseData(
-    professorRowResponse,
-    '[professorsService] Error verifying professor:',
-  );
+  const gradeByEnrollmentId = indexGradesByEnrollmentId(studentGrades);
+  const subjectCodeById = new Map(subjectRows.map((row) => [row.id, normalizeCode(row.code)]));
 
-  const hasSupabaseEnrollment = studentEnrollments.some(
-    (row) =>
-      !isDroppedEnrollment(row.status) &&
-      firstRelation(row.sections)?.professor_id === professorId,
-  );
-
-  const hasScheduleFallbackEnrollment = Boolean(
-    targetProfessor &&
-      getStudentEnrollments(CURRENT_CYCLE).some((entry) => {
-        if (isDroppedEnrollment(entry.enrollment.status)) {
-          return false;
-        }
-        const entryEmail = (entry.professor.email ?? '').trim().toLowerCase();
-        const targetEmail = (targetProfessor.email ?? '').trim().toLowerCase();
-        if (entryEmail && targetEmail && entryEmail === targetEmail) {
-          return true;
-        }
-        return normalizeNameKey(entry.professor.fullName) === normalizeNameKey(targetProfessor.full_name);
-      }),
-  );
-
-  if (!hasSupabaseEnrollment && !hasScheduleFallbackEnrollment) {
-    throw new Error(
-      'Solo puedes evaluar a docentes con los que hayas cursado o estés cursando una materia.',
+  const matchingRecords: StudentSubjectRecord[] = [];
+  for (const enrollment of studentEnrollments) {
+    if (isDroppedEnrollment(enrollment.status)) {
+      continue;
+    }
+    const section = firstRelation(enrollment.sections);
+    if (!section || section.professor_id !== professorId) {
+      continue;
+    }
+    const joinedSubject = firstRelation(section.subjects);
+    const resolvedCode = normalizeCode(
+      joinedSubject?.code ?? subjectCodeById.get(section.subject_id),
     );
+    if (resolvedCode !== normalizedTargetCode) {
+      continue;
+    }
+    const gradeRecord = gradeByEnrollmentId.get(enrollment.id) ?? null;
+    matchingRecords.push({
+      cycle: section.cycle,
+      status: resolveStudentSubjectStatus(enrollment.status, section.cycle, gradeRecord),
+    });
+  }
+
+  const resolvedStatus = findBestStudentRecord(matchingRecords)?.status ?? 'none';
+  if (resolvedStatus === 'none') {
+    throw new Error(
+      'Solo puedes evaluar a docentes con los que hayas cursado la materia seleccionada.',
+    );
+  }
+  if (resolvedStatus !== 'completed') {
+    throw new Error(
+      'Solo puedes evaluar una materia cuando ya la hayas concluido (Cursada), no mientras está en curso.',
+    );
+  }
+
+  const alreadyReviewed = existingReviews.some(
+    (row) => normalizeCode(row.subject_code) === normalizedTargetCode,
+  );
+  if (alreadyReviewed) {
+    throw new Error('Ya publicaste una reseña para este docente en la materia seleccionada.');
   }
 
   const rating = clampIntegerScore(input.rating, 1, 5);
