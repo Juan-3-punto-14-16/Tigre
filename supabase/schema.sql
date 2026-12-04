@@ -12,6 +12,7 @@ CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 CREATE TABLE IF NOT EXISTS students (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   student_code TEXT NOT NULL UNIQUE,
+  password TEXT NOT NULL DEFAULT '123456',
   full_name TEXT NOT NULL,
   email TEXT NOT NULL UNIQUE,
   career TEXT NOT NULL,
@@ -24,6 +25,8 @@ CREATE TABLE IF NOT EXISTS students (
   avatar_url TEXT,
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+ALTER TABLE students ADD COLUMN IF NOT EXISTS password TEXT NOT NULL DEFAULT '123456';
 
 CREATE TABLE IF NOT EXISTS professors (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
@@ -262,11 +265,12 @@ GRANT EXECUTE ON FUNCTION enroll_student_in_section(UUID, UUID) TO anon, authent
 
 -- Students
 INSERT INTO students (
-  id, student_code, full_name, email, career, campus,
+  id, student_code, password, full_name, email, career, campus,
   semester, gpa, credits_earned, total_credits, status
 ) VALUES (
   '10000000-0000-4000-8000-000002275337',
   '2275337',
+  '123456',
   'SAUL EDUARDO QUEVEDO PEREZ',
   'saul.quevedo@alumnos.udg.mx',
   'INFORMATICA',

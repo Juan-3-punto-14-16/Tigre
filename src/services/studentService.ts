@@ -34,14 +34,22 @@ function mapStudentRow(row: StudentRow): Student {
 }
 
 /**
- * Fetches a student record from Supabase by their institutional student_code.
+ * Authenticates a student in Supabase by verifying both student_code and password.
  */
-export async function findStudentByCode(studentCode: string): Promise<Student | null> {
+export async function authenticateStudent(
+  studentCode: string,
+  password: string,
+): Promise<Student | null> {
   if (!supabase) {
     throw new Error('Supabase client is not configured.');
   }
 
   const normalizedCode = String(studentCode).trim();
+  const rawPassword = String(password ?? '');
+
+  if (!normalizedCode || !rawPassword) {
+    return null;
+  }
 
   const { data, error } = await supabase
     .from('students')
@@ -49,17 +57,15 @@ export async function findStudentByCode(studentCode: string): Promise<Student | 
       'id, student_code, full_name, email, career, campus, semester, gpa, credits_earned, total_credits, status, avatar_url',
     )
     .eq('student_code', normalizedCode)
+    .eq('password', rawPassword)
     .maybeSingle<StudentRow>();
 
   if (error) {
-    console.error('[Supabase] Error querying students by student_code:', error);
+    console.error('[Supabase] Error authenticating student:', error);
     throw error;
   }
 
   if (!data) {
-    console.warn(
-      `[Supabase] La consulta a "students" con student_code="${normalizedCode}" devolvió null. Verifica que el registro exista y que RLS no esté bloqueando la lectura.`,
-    );
     return null;
   }
 

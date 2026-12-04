@@ -1,6 +1,5 @@
 import { useState, type ReactNode } from 'react';
-import { mockStudent } from '../data/mockData';
-import { findStudentByCode } from '../services/studentService';
+import { authenticateStudent } from '../services/studentService';
 import { supabase } from '../services/supabaseClient';
 import type { Student } from '../types';
 import { AuthContext, type LoginResult } from './authContextValue';
@@ -9,39 +8,45 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [student, setStudent] = useState<Student | null>(null);
 
-  const login = async (studentCode?: string): Promise<LoginResult> => {
+  const login = async (studentCode?: string, password?: string): Promise<LoginResult> => {
     const normalizedCode = String(studentCode ?? '').trim();
+    const rawPassword = String(password ?? '');
+
     if (!normalizedCode) {
       return { success: false, error: 'Ingresa tu código de estudiante.' };
     }
 
+    if (!rawPassword) {
+      return { success: false, error: 'Ingresa tu contraseña.' };
+    }
+
     if (!supabase) {
-      setStudent({
-        ...mockStudent,
-        studentCode: normalizedCode,
-      });
-      setIsAuthenticated(true);
-      return { success: true };
+      setStudent(null);
+      setIsAuthenticated(false);
+      return {
+        success: false,
+        error: 'No hay conexión configurada con Supabase.',
+      };
     }
 
     try {
-      const dbStudent = await findStudentByCode(normalizedCode);
+      const dbStudent = await authenticateStudent(normalizedCode, rawPassword);
       if (!dbStudent) {
         setStudent(null);
         setIsAuthenticated(false);
-        return { success: false, error: 'No se encontró ningún alumno con ese código.' };
+        return { success: false, error: 'Código o contraseña incorrectos' };
       }
 
       setStudent(dbStudent);
       setIsAuthenticated(true);
       return { success: true };
     } catch (error) {
-      console.error('[AuthContext] Error real de Supabase al consultar students:', error);
+      console.error('[AuthContext] Error real de Supabase al autenticar alumno:', error);
       setStudent(null);
       setIsAuthenticated(false);
       return {
         success: false,
-        error: 'No se pudo validar el código en la base de datos.',
+        error: 'No se pudo validar tus credenciales en la base de datos.',
       };
     }
   };

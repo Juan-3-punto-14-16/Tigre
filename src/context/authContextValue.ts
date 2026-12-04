@@ -9,7 +9,7 @@ export interface LoginResult {
 export interface AuthContextValue {
   student: Student | null;
   isAuthenticated: boolean;
-  login: (studentCode?: string) => Promise<LoginResult>;
+  login: (studentCode?: string, password?: string) => Promise<LoginResult>;
   logout: () => void;
 }
 
