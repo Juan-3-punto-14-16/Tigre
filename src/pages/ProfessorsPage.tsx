@@ -122,27 +122,68 @@ function getCycleBadge(
   if (cycleFilter === 'PAST_CYCLE' && effectivePastCycle) {
     return { label: `Semestre ${effectivePastCycle}`, isCurrent: false };
   }
-  if (cycleFilter === 'CURRENT' || item.teachesCurrentCycle) {
+  if (item.hasActiveCurrentCycleEnrollment) {
     return { label: 'Ciclo actual', isCurrent: true };
   }
-  if (item.pastCycles.length > 0) {
+  if (cycleFilter === 'ALL' && !item.teachesCurrentCycle && item.pastCycles.length > 0) {
     return { label: `Semestre ${item.pastCycles[0]}`, isCurrent: false };
   }
   return null;
 }
 
+function normalizeSubjectCode(code: string): string {
+  return code.trim().toUpperCase();
+}
+
+function getEligibleReviewSubjects(item: ProfessorDirectoryItem): ProfessorSubjectInfo[] {
+  return item.subjects.filter(
+    (subject) => subject.studentStatus === 'completed' && !subject.alreadyReviewedByStudent,
+  );
+}
+
+function getEvaluateButtonState(item: ProfessorDirectoryItem): {
+  canEvaluate: boolean;
+  tooltip: string;
+  eligibleSubjects: ProfessorSubjectInfo[];
+} {
+  const completedSubjects = item.subjects.filter(
+    (subject) => subject.studentStatus === 'completed',
+  );
+  const eligibleSubjects = getEligibleReviewSubjects(item);
+
+  if (eligibleSubjects.length > 0) {
+    return {
+      canEvaluate: true,
+      tooltip: 'Evaluar materia cursada con este docente',
+      eligibleSubjects,
+    };
+  }
+  if (completedSubjects.length > 0) {
+    return {
+      canEvaluate: false,
+      tooltip: 'Ya evaluaste tus materias cursadas',
+      eligibleSubjects,
+    };
+  }
+  if (item.subjects.some((subject) => subject.studentStatus === 'in_progress')) {
+    return {
+      canEvaluate: false,
+      tooltip: 'Disponible al concluir la materia',
+      eligibleSubjects,
+    };
+  }
+  return {
+    canEvaluate: false,
+    tooltip: 'Solo puedes evaluar a docentes con los que hayas concluido una materia',
+    eligibleSubjects,
+  };
+}
+
 function pickDefaultSubjectCode(item: ProfessorDirectoryItem | undefined): string {
-  if (!item || item.subjects.length === 0) {
+  if (!item) {
     return '';
   }
-  const inProgressSubject = item.subjects.find(
-    (subject) => subject.studentStatus === 'in_progress',
-  );
-  if (inProgressSubject) {
-    return inProgressSubject.code;
-  }
-  const takenSubject = item.subjects.find((subject) => subject.takenByStudent);
-  return takenSubject?.code ?? item.subjects[0].code;
+  return getEligibleReviewSubjects(item)[0]?.code ?? '';
 }
 
 function getFilterButtonClass(isActive: boolean): string {
@@ -176,6 +217,7 @@ function ProfessorCard({
 }: ProfessorCardProps) {
   const { professor, reviews, isStudentProfessor } = item;
   const cycleBadge = getCycleBadge(item, cycleFilter, effectivePastCycle);
+  const evaluateState = getEvaluateButtonState(item);
   const hasMoreReviews = reviews.length > INITIAL_VISIBLE_REVIEWS;
   const visibleReviews =
     isReviewsExpanded || !hasMoreReviews ? reviews : reviews.slice(0, INITIAL_VISIBLE_REVIEWS);
@@ -219,22 +261,20 @@ function ProfessorCard({
 
           <button
             type="button"
-            disabled={!isStudentProfessor}
-            title={
-              isStudentProfessor
-                ? 'Evaluar a este docente'
-                : 'Solo puedes evaluar a tus docentes (materias cursadas o en curso)'
-            }
+            disabled={!evaluateState.canEvaluate}
+            title={evaluateState.tooltip}
             onClick={() => {
+              const eligibleCodeSet = new Set(
+                evaluateState.eligibleSubjects.map((subject) => normalizeSubjectCode(subject.code)),
+              );
               const preferredSubject =
-                visibleSubjects.find(
-                  (subject) =>
-                    resolveSubjectDisplayStatus(subject, cycleFilter, effectivePastCycle) !== 'none',
-                ) ?? visibleSubjects[0];
+                visibleSubjects.find((subject) =>
+                  eligibleCodeSet.has(normalizeSubjectCode(subject.code)),
+                ) ?? evaluateState.eligibleSubjects[0];
               onEvaluate(professor.id, preferredSubject?.code);
             }}
             className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${
-              isStudentProfessor
+              evaluateState.canEvaluate
                 ? 'bg-amber-100/80 hover:bg-amber-200 text-amber-950 cursor-pointer'
                 : 'bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed'
             }`}
@@ -274,7 +314,9 @@ function ProfessorCard({
         {visibleReviews.length > 0 ? (
           <>
             {visibleReviews.map((review) => {
-              const isOwnReview = Boolean(studentId && review.studentId === studentId);
+              const isOwnReview = Boolean(
+                studentId.trim() && review.studentId.trim() === studentId.trim(),
+              );
               return (
                 <div
                   key={review.id}
@@ -366,7 +408,7 @@ export function ProfessorsPage() {
     setProfessors(items);
     setErrorMessage(null);
 
-    const eligibleItems = items.filter((item) => item.isStudentProfessor);
+    const eligibleItems = items.filter((item) => getEligibleReviewSubjects(item).length > 0);
     if (eligibleItems.length === 0) {
       setSelectedProfessorId('');
       setSelectedSubjectCode('');
@@ -376,11 +418,14 @@ export function ProfessorsPage() {
     setSelectedProfessorId((prevId) => {
       const existing = eligibleItems.find((item) => item.professor.id === prevId);
       const targetItem = existing ?? eligibleItems[0];
+      const eligibleSubjects = getEligibleReviewSubjects(targetItem);
       setSelectedSubjectCode((prevCode) => {
-        if (prevCode && targetItem.subjects.some((subject) => subject.code === prevCode)) {
-          return prevCode;
-        }
-        return pickDefaultSubjectCode(targetItem);
+        const matched = prevCode
+          ? eligibleSubjects.find(
+              (subject) => normalizeSubjectCode(subject.code) === normalizeSubjectCode(prevCode),
+            )
+          : undefined;
+        return matched?.code ?? pickDefaultSubjectCode(targetItem);
       });
       return targetItem.professor.id;
     });
@@ -495,7 +540,7 @@ export function ProfessorsPage() {
   }, [professors, cycleFilter, effectivePastCycle, onlyMyProfessors, searchQuery]);
 
   const eligibleProfessors = useMemo(
-    () => professors.filter((item) => item.isStudentProfessor),
+    () => professors.filter((item) => getEligibleReviewSubjects(item).length > 0),
     [professors],
   );
 
@@ -506,15 +551,20 @@ export function ProfessorsPage() {
     [eligibleProfessors, selectedProfessorId],
   );
 
+  const eligibleSubjectsForSelected = useMemo(
+    () => (selectedProfessorItem ? getEligibleReviewSubjects(selectedProfessorItem) : []),
+    [selectedProfessorItem],
+  );
+
   const effectiveSubjectCode = useMemo(() => {
-    if (!selectedProfessorItem) {
+    if (eligibleSubjectsForSelected.length === 0) {
       return '';
     }
-    const stillValid = selectedProfessorItem.subjects.some(
-      (subject) => subject.code === selectedSubjectCode,
+    const matched = eligibleSubjectsForSelected.find(
+      (subject) => normalizeSubjectCode(subject.code) === normalizeSubjectCode(selectedSubjectCode),
     );
-    return stillValid ? selectedSubjectCode : pickDefaultSubjectCode(selectedProfessorItem);
-  }, [selectedProfessorItem, selectedSubjectCode]);
+    return matched?.code ?? eligibleSubjectsForSelected[0].code;
+  }, [eligibleSubjectsForSelected, selectedSubjectCode]);
 
   const handleProfessorChange = (newId: string, preferredSubjectCode?: string) => {
     const targetItem = eligibleProfessors.find((item) => item.professor.id === newId);
@@ -522,13 +572,15 @@ export function ProfessorsPage() {
       return;
     }
 
+    const eligibleSubjects = getEligibleReviewSubjects(targetItem);
     setSelectedProfessorId(targetItem.professor.id);
-    const hasPreferred =
-      preferredSubjectCode &&
-      targetItem.subjects.some((subject) => subject.code === preferredSubjectCode);
-    setSelectedSubjectCode(
-      hasPreferred ? preferredSubjectCode : pickDefaultSubjectCode(targetItem),
-    );
+    const matchedPreferred = preferredSubjectCode
+      ? eligibleSubjects.find(
+          (subject) =>
+            normalizeSubjectCode(subject.code) === normalizeSubjectCode(preferredSubjectCode),
+        )?.code
+      : undefined;
+    setSelectedSubjectCode(matchedPreferred ?? pickDefaultSubjectCode(targetItem));
     setFormError(null);
     setReviewSubmittedNotice(null);
   };
@@ -543,15 +595,21 @@ export function ProfessorsPage() {
       return;
     }
 
-    if (!selectedProfessorItem || !selectedProfessorItem.isStudentProfessor) {
+    if (!selectedProfessorItem || eligibleSubjectsForSelected.length === 0) {
       setFormError(
-        'Solo puedes evaluar a docentes con los que hayas cursado o estés cursando una materia.',
+        'Solo puedes evaluar a docentes con los que hayas concluido una materia pendiente de reseñar.',
       );
       return;
     }
 
-    if (!effectiveSubjectCode) {
-      setFormError('Selecciona una materia impartida por el profesor.');
+    if (
+      !effectiveSubjectCode ||
+      !eligibleSubjectsForSelected.some(
+        (subject) =>
+          normalizeSubjectCode(subject.code) === normalizeSubjectCode(effectiveSubjectCode),
+      )
+    ) {
+      setFormError('Selecciona una materia cursada pendiente de evaluar.');
       return;
     }
 
@@ -573,6 +631,7 @@ export function ProfessorsPage() {
         wouldTakeAgain,
       });
 
+      const submittedUpperCode = normalizeSubjectCode(result.review.subjectCode);
       setProfessors((prev) =>
         prev.map((item) => {
           if (item.professor.id !== selectedProfessorItem.professor.id) {
@@ -587,8 +646,13 @@ export function ProfessorsPage() {
             professor: {
               ...item.professor,
               averageRating: result.updatedAverageRating,
-              totalReviews: updatedReviews.length,
+              totalReviews: result.updatedTotalReviews,
             },
+            subjects: item.subjects.map((subject) =>
+              normalizeSubjectCode(subject.code) === submittedUpperCode
+                ? { ...subject, alreadyReviewedByStudent: true }
+                : subject,
+            ),
             reviews: updatedReviews,
           };
         }),
@@ -762,8 +826,9 @@ export function ProfessorsPage() {
             <h2 className="text-base font-black text-gray-950">Escribir una reseña</h2>
           </div>
           <p className="text-xs text-gray-600 mb-4">
-            Comparte tu experiencia con docentes que hayas cursado o estés cursando. Tu calificación
-            se guardará en la base de datos y actualizará el promedio al instante.
+            Comparte tu experiencia con docentes con los que ya hayas concluido una materia (una
+            reseña por profesor y materia). Tu calificación se guardará en la base de datos y
+            actualizará el promedio al instante.
           </p>
 
           {formError && (
@@ -802,12 +867,13 @@ export function ProfessorsPage() {
                     </option>
                   ))
                 ) : (
-                  <option value="">Sin docentes cursados o en curso</option>
+                  <option value="">Sin materias cursadas pendientes de evaluar</option>
                 )}
               </select>
               {!isLoading && eligibleProfessors.length === 0 && (
                 <p className="mt-1 text-[11px] text-amber-800 font-semibold">
-                  Solo puedes evaluar a profesores con los que tengas materias cursadas o en curso.
+                  Solo puedes evaluar a docentes con los que tengas al menos una materia cursada
+                  pendiente de reseñar.
                 </p>
               )}
             </div>
@@ -824,17 +890,21 @@ export function ProfessorsPage() {
                   isLoading ||
                   isSubmitting ||
                   !selectedProfessorItem ||
-                  selectedProfessorItem.subjects.length === 0
+                  eligibleSubjectsForSelected.length === 0
                 }
                 className="w-full px-3 py-2 rounded-xl bg-amber-50/70 border border-amber-200 font-semibold text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] disabled:opacity-60"
               >
-                {(selectedProfessorItem?.subjects ?? []).map((subject) => (
-                  <option key={subject.code} value={subject.code}>
-                    {subject.code}
-                    {subject.name ? ` · ${subject.name}` : ''}
-                    {SUBJECT_STATUS_STYLES[subject.studentStatus].optionSuffix}
-                  </option>
-                ))}
+                {eligibleSubjectsForSelected.length > 0 ? (
+                  eligibleSubjectsForSelected.map((subject) => (
+                    <option key={subject.code} value={subject.code}>
+                      {subject.code}
+                      {subject.name ? ` · ${subject.name}` : ''}
+                      {SUBJECT_STATUS_STYLES[subject.studentStatus].optionSuffix}
+                    </option>
+                  ))
+                ) : (
+                  <option value="">Sin materias cursadas pendientes</option>
+                )}
               </select>
             </div>
 
@@ -912,7 +982,7 @@ export function ProfessorsPage() {
                 isLoading ||
                 isSubmitting ||
                 !selectedProfessorItem ||
-                !selectedProfessorItem.isStudentProfessor ||
+                eligibleSubjectsForSelected.length === 0 ||
                 !effectiveSubjectCode
               }
               className="w-full py-2.5 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-gray-950 font-extrabold text-sm shadow-sm transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
