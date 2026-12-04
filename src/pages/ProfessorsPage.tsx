@@ -1,6 +1,8 @@
 import {
   AlertCircle,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Loader2,
   MessageSquarePlus,
   Search,
@@ -17,33 +19,320 @@ import {
   subscribeToProfessorReviews,
   type ProfessorDirectoryItem,
   type ProfessorSubjectInfo,
+  type StudentSubjectStatus,
 } from '../services/professorsService';
 
-type SemesterScope = 'ALL' | 'CURRENT' | 'PAST_CYCLE' | 'MINE';
+type CycleFilter = 'ALL' | 'CURRENT' | 'PAST_CYCLE';
 
-function getVisibleSubjectsForScope(
+const INITIAL_VISIBLE_REVIEWS = 3;
+
+const SUBJECT_STATUS_STYLES: Record<
+  StudentSubjectStatus,
+  { badgeClass: string; badgeSuffix: string; optionSuffix: string }
+> = {
+  in_progress: {
+    badgeClass: 'bg-blue-100 border-blue-200 text-blue-800',
+    badgeSuffix: ' · En curso',
+    optionSuffix: ' (En curso)',
+  },
+  completed: {
+    badgeClass: 'bg-emerald-50 border-emerald-200 text-emerald-900',
+    badgeSuffix: ' · Cursada',
+    optionSuffix: ' (Cursada)',
+  },
+  none: {
+    badgeClass: 'bg-amber-50 border-amber-200 text-amber-950',
+    badgeSuffix: '',
+    optionSuffix: '',
+  },
+};
+
+function matchesProfessorFilters(
   item: ProfessorDirectoryItem,
-  scope: SemesterScope,
-  selectedPastCycle: string,
+  cycleFilter: CycleFilter,
+  effectivePastCycle: string,
+  onlyMyProfessors: boolean,
+): boolean {
+  if (cycleFilter === 'CURRENT') {
+    return onlyMyProfessors
+      ? item.studentCycles.includes(CURRENT_CYCLE)
+      : item.teachesCurrentCycle;
+  }
+  if (cycleFilter === 'PAST_CYCLE') {
+    if (!effectivePastCycle) {
+      return false;
+    }
+    return onlyMyProfessors
+      ? item.studentCycles.includes(effectivePastCycle)
+      : item.pastCycles.includes(effectivePastCycle);
+  }
+  return onlyMyProfessors ? item.isStudentProfessor : true;
+}
+
+function getVisibleSubjectsForFilters(
+  item: ProfessorDirectoryItem,
+  cycleFilter: CycleFilter,
+  effectivePastCycle: string,
+  onlyMyProfessors: boolean,
 ): ProfessorSubjectInfo[] {
-  if (scope === 'CURRENT') {
-    return item.subjects.filter((subject) => subject.inCurrentCycle);
+  if (cycleFilter === 'CURRENT') {
+    return item.subjects.filter((subject) =>
+      onlyMyProfessors
+        ? subject.studentCycles.includes(CURRENT_CYCLE)
+        : subject.inCurrentCycle,
+    );
   }
-  if (scope === 'PAST_CYCLE' && selectedPastCycle) {
-    return item.subjects.filter((subject) => subject.cycles.includes(selectedPastCycle));
+  if (cycleFilter === 'PAST_CYCLE' && effectivePastCycle) {
+    return item.subjects.filter((subject) =>
+      onlyMyProfessors
+        ? subject.studentCycles.includes(effectivePastCycle)
+        : subject.cycles.includes(effectivePastCycle),
+    );
   }
-  if (scope === 'MINE') {
+  if (onlyMyProfessors) {
     return item.subjects.filter((subject) => subject.takenByStudent);
   }
   return item.subjects;
+}
+
+function resolveSubjectDisplayStatus(
+  subject: ProfessorSubjectInfo,
+  cycleFilter: CycleFilter,
+  effectivePastCycle: string,
+): StudentSubjectStatus {
+  if (cycleFilter === 'PAST_CYCLE') {
+    return effectivePastCycle && subject.studentCycles.includes(effectivePastCycle)
+      ? 'completed'
+      : 'none';
+  }
+  if (cycleFilter === 'CURRENT') {
+    if (!subject.studentCycles.includes(CURRENT_CYCLE)) {
+      return 'none';
+    }
+    return subject.studentStatus === 'completed' ? 'completed' : 'in_progress';
+  }
+  return subject.studentStatus;
+}
+
+function getCycleBadge(
+  item: ProfessorDirectoryItem,
+  cycleFilter: CycleFilter,
+  effectivePastCycle: string,
+): { label: string; isCurrent: boolean } | null {
+  if (cycleFilter === 'PAST_CYCLE' && effectivePastCycle) {
+    return { label: `Semestre ${effectivePastCycle}`, isCurrent: false };
+  }
+  if (cycleFilter === 'CURRENT' || item.teachesCurrentCycle) {
+    return { label: 'Ciclo actual', isCurrent: true };
+  }
+  if (item.pastCycles.length > 0) {
+    return { label: `Semestre ${item.pastCycles[0]}`, isCurrent: false };
+  }
+  return null;
 }
 
 function pickDefaultSubjectCode(item: ProfessorDirectoryItem | undefined): string {
   if (!item || item.subjects.length === 0) {
     return '';
   }
-  const studentSubject = item.subjects.find((subject) => subject.takenByStudent);
-  return studentSubject?.code ?? item.subjects[0].code;
+  const inProgressSubject = item.subjects.find(
+    (subject) => subject.studentStatus === 'in_progress',
+  );
+  if (inProgressSubject) {
+    return inProgressSubject.code;
+  }
+  const takenSubject = item.subjects.find((subject) => subject.takenByStudent);
+  return takenSubject?.code ?? item.subjects[0].code;
+}
+
+function getFilterButtonClass(isActive: boolean): string {
+  return `px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
+    isActive
+      ? 'bg-[#F59E0B] text-gray-950 shadow-xs'
+      : 'bg-amber-100/70 hover:bg-amber-200 text-amber-950'
+  }`;
+}
+
+interface ProfessorCardProps {
+  item: ProfessorDirectoryItem;
+  visibleSubjects: ProfessorSubjectInfo[];
+  cycleFilter: CycleFilter;
+  effectivePastCycle: string;
+  studentId: string;
+  isReviewsExpanded: boolean;
+  onToggleReviews: (professorId: string) => void;
+  onEvaluate: (professorId: string, preferredSubjectCode?: string) => void;
+}
+
+function ProfessorCard({
+  item,
+  visibleSubjects,
+  cycleFilter,
+  effectivePastCycle,
+  studentId,
+  isReviewsExpanded,
+  onToggleReviews,
+  onEvaluate,
+}: ProfessorCardProps) {
+  const { professor, reviews, isStudentProfessor } = item;
+  const cycleBadge = getCycleBadge(item, cycleFilter, effectivePastCycle);
+  const hasMoreReviews = reviews.length > INITIAL_VISIBLE_REVIEWS;
+  const visibleReviews =
+    isReviewsExpanded || !hasMoreReviews ? reviews : reviews.slice(0, INITIAL_VISIBLE_REVIEWS);
+
+  return (
+    <article className="bg-white rounded-2xl border border-amber-200 p-5 shadow-sm space-y-4">
+      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+        <div>
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="text-lg font-black text-gray-950">{professor.fullName}</h2>
+            {cycleBadge && (
+              <span
+                className={`px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border ${
+                  cycleBadge.isCurrent
+                    ? 'bg-amber-100 text-amber-900 border-amber-300'
+                    : 'bg-gray-100 text-gray-700 border-gray-300'
+                }`}
+              >
+                {cycleBadge.label}
+              </span>
+            )}
+            {isStudentProfessor && (
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200">
+                Tu docente
+              </span>
+            )}
+          </div>
+          <p className="text-xs font-semibold text-gray-500 mt-0.5">Depto. {professor.department}</p>
+        </div>
+
+        <div className="flex items-center gap-2 self-start">
+          <div className="flex items-center gap-2 bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200">
+            <Star className="w-4 h-4 text-[#F59E0B] fill-[#F59E0B]" />
+            <span className="text-sm font-black text-gray-950">
+              {professor.averageRating.toFixed(1)}
+            </span>
+            <span className="text-xs text-gray-500">
+              ({professor.totalReviews} {professor.totalReviews === 1 ? 'reseña' : 'reseñas'})
+            </span>
+          </div>
+
+          <button
+            type="button"
+            disabled={!isStudentProfessor}
+            title={
+              isStudentProfessor
+                ? 'Evaluar a este docente'
+                : 'Solo puedes evaluar a tus docentes (materias cursadas o en curso)'
+            }
+            onClick={() => {
+              const preferredSubject =
+                visibleSubjects.find(
+                  (subject) =>
+                    resolveSubjectDisplayStatus(subject, cycleFilter, effectivePastCycle) !== 'none',
+                ) ?? visibleSubjects[0];
+              onEvaluate(professor.id, preferredSubject?.code);
+            }}
+            className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition ${
+              isStudentProfessor
+                ? 'bg-amber-100/80 hover:bg-amber-200 text-amber-950 cursor-pointer'
+                : 'bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed'
+            }`}
+          >
+            Evaluar
+          </button>
+        </div>
+      </div>
+
+      {/* Subjects Taught */}
+      <div className="flex flex-wrap gap-1.5">
+        {visibleSubjects.map((subject) => {
+          const displayStatus = resolveSubjectDisplayStatus(
+            subject,
+            cycleFilter,
+            effectivePastCycle,
+          );
+          const style = SUBJECT_STATUS_STYLES[displayStatus];
+          return (
+            <span
+              key={subject.code}
+              className={`px-2.5 py-1 rounded-lg border text-xs font-bold ${style.badgeClass}`}
+            >
+              {subject.code}
+              {subject.name ? ` · ${subject.name}` : ''}
+              {style.badgeSuffix}
+            </span>
+          );
+        })}
+      </div>
+
+      {/* Student Reviews */}
+      <div className="space-y-2.5 pt-2 border-t border-amber-100">
+        <p className="text-xs font-extrabold uppercase tracking-wider text-gray-500">
+          Reseñas recientes de estudiantes ({reviews.length})
+        </p>
+        {visibleReviews.length > 0 ? (
+          <>
+            {visibleReviews.map((review) => {
+              const isOwnReview = Boolean(studentId && review.studentId === studentId);
+              return (
+                <div
+                  key={review.id}
+                  className="bg-amber-50/60 rounded-xl p-3 border border-amber-100 text-xs space-y-1.5"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="font-extrabold text-amber-900">
+                        Materia {review.subjectCode} · {review.rating}/5 ★ (Dificultad:{' '}
+                        {review.difficulty}/5)
+                      </span>
+                      {review.wouldTakeAgain && (
+                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100/80 text-emerald-800 text-[10px] font-extrabold">
+                          <ThumbsUp className="w-2.5 h-2.5" />
+                          Volvería a cursar
+                        </span>
+                      )}
+                      {isOwnReview && (
+                        <span className="px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-950 text-[10px] font-extrabold">
+                          Tu reseña
+                        </span>
+                      )}
+                    </div>
+                    <span className="text-[11px] text-gray-500">{review.createdAt}</span>
+                  </div>
+                  <p className="text-gray-700 leading-relaxed">{review.comment}</p>
+                </div>
+              );
+            })}
+
+            {hasMoreReviews && (
+              <button
+                type="button"
+                onClick={() => onToggleReviews(professor.id)}
+                className="inline-flex items-center gap-1.5 text-xs font-extrabold text-amber-800 hover:text-amber-950 transition cursor-pointer pt-1"
+              >
+                {isReviewsExpanded ? (
+                  <>
+                    <ChevronUp className="w-3.5 h-3.5" />
+                    <span>Ver menos</span>
+                  </>
+                ) : (
+                  <>
+                    <ChevronDown className="w-3.5 h-3.5" />
+                    <span>Ver más ({reviews.length - INITIAL_VISIBLE_REVIEWS})</span>
+                  </>
+                )}
+              </button>
+            )}
+          </>
+        ) : (
+          <p className="text-xs text-gray-500 italic">
+            Aún no hay comentarios publicados para este docente. ¡Sé el primero en opinar!
+          </p>
+        )}
+      </div>
+    </article>
+  );
 }
 
 export function ProfessorsPage() {
@@ -54,9 +343,11 @@ export function ProfessorsPage() {
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const [scope, setScope] = useState<SemesterScope>('ALL');
+  const [cycleFilter, setCycleFilter] = useState<CycleFilter>('ALL');
   const [selectedPastCycle, setSelectedPastCycle] = useState('');
+  const [onlyMyProfessors, setOnlyMyProfessors] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [expandedReviewIds, setExpandedReviewIds] = useState<Record<string, boolean>>({});
 
   // Review Form State
   const [selectedProfessorId, setSelectedProfessorId] = useState('');
@@ -75,19 +366,24 @@ export function ProfessorsPage() {
     setProfessors(items);
     setErrorMessage(null);
 
-    if (items.length > 0) {
-      setSelectedProfessorId((prevId) => {
-        const existing = items.find((item) => item.professor.id === prevId);
-        const targetItem = existing ?? items[0];
-        setSelectedSubjectCode((prevCode) => {
-          if (prevCode && targetItem.subjects.some((subject) => subject.code === prevCode)) {
-            return prevCode;
-          }
-          return pickDefaultSubjectCode(targetItem);
-        });
-        return targetItem.professor.id;
-      });
+    const eligibleItems = items.filter((item) => item.isStudentProfessor);
+    if (eligibleItems.length === 0) {
+      setSelectedProfessorId('');
+      setSelectedSubjectCode('');
+      return;
     }
+
+    setSelectedProfessorId((prevId) => {
+      const existing = eligibleItems.find((item) => item.professor.id === prevId);
+      const targetItem = existing ?? eligibleItems[0];
+      setSelectedSubjectCode((prevCode) => {
+        if (prevCode && targetItem.subjects.some((subject) => subject.code === prevCode)) {
+          return prevCode;
+        }
+        return pickDefaultSubjectCode(targetItem);
+      });
+      return targetItem.professor.id;
+    });
   }, []);
 
   useEffect(() => {
@@ -137,6 +433,13 @@ export function ProfessorsPage() {
     setReloadToken((count) => count + 1);
   };
 
+  const toggleReviewsExpanded = (professorId: string) => {
+    setExpandedReviewIds((prev) => ({
+      ...prev,
+      [professorId]: !prev[professorId],
+    }));
+  };
+
   const availablePastCycles = useMemo(() => {
     const cyclesSet = new Set<string>();
     for (const item of professors) {
@@ -148,30 +451,30 @@ export function ProfessorsPage() {
   }, [professors]);
 
   const effectivePastCycle = useMemo(() => {
-    if (scope !== 'PAST_CYCLE' || !selectedPastCycle) {
+    if (cycleFilter !== 'PAST_CYCLE' || !selectedPastCycle) {
       return '';
     }
     return availablePastCycles.includes(selectedPastCycle) ? selectedPastCycle : '';
-  }, [availablePastCycles, scope, selectedPastCycle]);
+  }, [availablePastCycles, cycleFilter, selectedPastCycle]);
 
   const filteredProfessors = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
 
     return professors
-      .filter((item) => {
-        if (scope === 'CURRENT') return item.teachesCurrentCycle;
-        if (scope === 'PAST_CYCLE') {
-          return effectivePastCycle ? item.pastCycles.includes(effectivePastCycle) : false;
-        }
-        if (scope === 'MINE') return item.isStudentProfessor;
-        return true;
-      })
+      .filter((item) =>
+        matchesProfessorFilters(item, cycleFilter, effectivePastCycle, onlyMyProfessors),
+      )
       .map((item) => ({
         item,
-        visibleSubjects: getVisibleSubjectsForScope(item, scope, effectivePastCycle),
+        visibleSubjects: getVisibleSubjectsForFilters(
+          item,
+          cycleFilter,
+          effectivePastCycle,
+          onlyMyProfessors,
+        ),
       }))
       .filter(({ item, visibleSubjects }) => {
-        if (scope !== 'ALL' && visibleSubjects.length === 0) {
+        if ((cycleFilter !== 'ALL' || onlyMyProfessors) && visibleSubjects.length === 0) {
           return false;
         }
 
@@ -189,11 +492,18 @@ export function ProfessorsPage() {
           )
         );
       });
-  }, [professors, scope, effectivePastCycle, searchQuery]);
+  }, [professors, cycleFilter, effectivePastCycle, onlyMyProfessors, searchQuery]);
+
+  const eligibleProfessors = useMemo(
+    () => professors.filter((item) => item.isStudentProfessor),
+    [professors],
+  );
 
   const selectedProfessorItem = useMemo(
-    () => professors.find((item) => item.professor.id === selectedProfessorId) ?? professors[0],
-    [professors, selectedProfessorId],
+    () =>
+      eligibleProfessors.find((item) => item.professor.id === selectedProfessorId) ??
+      eligibleProfessors[0],
+    [eligibleProfessors, selectedProfessorId],
   );
 
   const effectiveSubjectCode = useMemo(() => {
@@ -207,11 +517,15 @@ export function ProfessorsPage() {
   }, [selectedProfessorItem, selectedSubjectCode]);
 
   const handleProfessorChange = (newId: string, preferredSubjectCode?: string) => {
-    setSelectedProfessorId(newId);
-    const targetItem = professors.find((item) => item.professor.id === newId);
+    const targetItem = eligibleProfessors.find((item) => item.professor.id === newId);
+    if (!targetItem) {
+      return;
+    }
+
+    setSelectedProfessorId(targetItem.professor.id);
     const hasPreferred =
       preferredSubjectCode &&
-      targetItem?.subjects.some((subject) => subject.code === preferredSubjectCode);
+      targetItem.subjects.some((subject) => subject.code === preferredSubjectCode);
     setSelectedSubjectCode(
       hasPreferred ? preferredSubjectCode : pickDefaultSubjectCode(targetItem),
     );
@@ -229,8 +543,10 @@ export function ProfessorsPage() {
       return;
     }
 
-    if (!selectedProfessorItem) {
-      setFormError('Selecciona un profesor válido.');
+    if (!selectedProfessorItem || !selectedProfessorItem.isStudentProfessor) {
+      setFormError(
+        'Solo puedes evaluar a docentes con los que hayas cursado o estés cursando una materia.',
+      );
       return;
     }
 
@@ -262,14 +578,18 @@ export function ProfessorsPage() {
           if (item.professor.id !== selectedProfessorItem.professor.id) {
             return item;
           }
+          const updatedReviews = [
+            result.review,
+            ...item.reviews.filter((r) => r.id !== result.review.id),
+          ];
           return {
             ...item,
             professor: {
               ...item.professor,
               averageRating: result.updatedAverageRating,
-              totalReviews: result.updatedTotalReviews,
+              totalReviews: updatedReviews.length,
             },
-            reviews: [result.review, ...item.reviews.filter((r) => r.id !== result.review.id)],
+            reviews: updatedReviews,
           };
         }),
       );
@@ -320,14 +640,10 @@ export function ProfessorsPage() {
                 key={tab.key}
                 type="button"
                 onClick={() => {
-                  setScope(tab.key);
+                  setCycleFilter(tab.key);
                   setSelectedPastCycle('');
                 }}
-                className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
-                  scope === tab.key
-                    ? 'bg-[#F59E0B] text-gray-950 shadow-xs'
-                    : 'bg-amber-100/70 hover:bg-amber-200 text-amber-950'
-                }`}
+                className={getFilterButtonClass(cycleFilter === tab.key)}
               >
                 {tab.label}
               </button>
@@ -340,13 +656,9 @@ export function ProfessorsPage() {
               onChange={(event) => {
                 const cycle = event.target.value;
                 setSelectedPastCycle(cycle);
-                setScope(cycle ? 'PAST_CYCLE' : 'ALL');
+                setCycleFilter(cycle ? 'PAST_CYCLE' : 'ALL');
               }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer focus:outline-none focus:ring-2 focus:ring-[#F59E0B] disabled:opacity-60 ${
-                scope === 'PAST_CYCLE' && effectivePastCycle
-                  ? 'bg-[#F59E0B] text-gray-950 shadow-xs'
-                  : 'bg-amber-100/70 hover:bg-amber-200 text-amber-950'
-              }`}
+              className={`${getFilterButtonClass(cycleFilter === 'PAST_CYCLE' && Boolean(effectivePastCycle))} focus:outline-none focus:ring-2 focus:ring-[#F59E0B] disabled:opacity-60`}
             >
               <option value="" className="bg-white text-gray-950">
                 Semestres pasados
@@ -358,17 +670,16 @@ export function ProfessorsPage() {
               ))}
             </select>
 
+            <span
+              aria-hidden="true"
+              className="hidden sm:inline-block h-5 w-px bg-amber-200 mx-0.5"
+            />
+
             <button
               type="button"
-              onClick={() => {
-                setScope('MINE');
-                setSelectedPastCycle('');
-              }}
-              className={`px-3 py-1.5 rounded-xl text-xs font-extrabold transition cursor-pointer ${
-                scope === 'MINE'
-                  ? 'bg-[#F59E0B] text-gray-950 shadow-xs'
-                  : 'bg-amber-100/70 hover:bg-amber-200 text-amber-950'
-              }`}
+              aria-pressed={onlyMyProfessors}
+              onClick={() => setOnlyMyProfessors((prev) => !prev)}
+              className={getFilterButtonClass(onlyMyProfessors)}
             >
               Mis docentes
             </button>
@@ -428,123 +739,19 @@ export function ProfessorsPage() {
               </p>
             </div>
           ) : (
-            filteredProfessors.map(({ item, visibleSubjects }) => {
-              const { professor, reviews, teachesCurrentCycle, isStudentProfessor } = item;
-
-              return (
-                <article
-                  key={professor.id}
-                  className="bg-white rounded-2xl border border-amber-200 p-5 shadow-sm space-y-4"
-                >
-                  <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
-                    <div>
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="text-lg font-black text-gray-950">{professor.fullName}</h2>
-                        {teachesCurrentCycle && (
-                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300">
-                            Ciclo actual
-                          </span>
-                        )}
-                        {isStudentProfessor && (
-                          <span className="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-50 text-emerald-800 border border-emerald-200">
-                            Tu docente
-                          </span>
-                        )}
-                      </div>
-                      <p className="text-xs font-semibold text-gray-500 mt-0.5">
-                        Depto. {professor.department}
-                      </p>
-                    </div>
-
-                    <div className="flex items-center gap-2 self-start">
-                      <div className="flex items-center gap-2 bg-amber-50 px-3 py-1.5 rounded-xl border border-amber-200">
-                        <Star className="w-4 h-4 text-[#F59E0B] fill-[#F59E0B]" />
-                        <span className="text-sm font-black text-gray-950">
-                          {professor.averageRating.toFixed(1)}
-                        </span>
-                        <span className="text-xs text-gray-500">
-                          ({professor.totalReviews}{' '}
-                          {professor.totalReviews === 1 ? 'reseña' : 'reseñas'})
-                        </span>
-                      </div>
-
-                      <button
-                        type="button"
-                        onClick={() =>
-                          handleProfessorChange(professor.id, visibleSubjects[0]?.code)
-                        }
-                        className="px-3 py-1.5 rounded-xl bg-amber-100/80 hover:bg-amber-200 text-amber-950 text-xs font-extrabold transition cursor-pointer"
-                      >
-                        Evaluar
-                      </button>
-                    </div>
-                  </div>
-
-                  {/* Subjects Taught */}
-                  <div className="flex flex-wrap gap-1.5">
-                    {visibleSubjects.map((subject) => (
-                      <span
-                        key={subject.code}
-                        className={`px-2.5 py-1 rounded-lg border text-xs font-bold ${
-                          subject.takenByStudent
-                            ? 'bg-emerald-50 border-emerald-200 text-emerald-900'
-                            : 'bg-amber-50 border-amber-200 text-amber-950'
-                        }`}
-                      >
-                        {subject.code}
-                        {subject.name ? ` · ${subject.name}` : ''}
-                        {subject.takenByStudent ? ' · Cursada' : ''}
-                      </span>
-                    ))}
-                  </div>
-
-                  {/* Student Reviews */}
-                  <div className="space-y-2.5 pt-2 border-t border-amber-100">
-                    <p className="text-xs font-extrabold uppercase tracking-wider text-gray-500">
-                      Reseñas recientes de estudiantes ({reviews.length})
-                    </p>
-                    {reviews.length > 0 ? (
-                      reviews.map((review) => {
-                        const isOwnReview = Boolean(studentId && review.studentId === studentId);
-                        return (
-                          <div
-                            key={review.id}
-                            className="bg-amber-50/60 rounded-xl p-3 border border-amber-100 text-xs space-y-1.5"
-                          >
-                            <div className="flex flex-wrap items-center justify-between gap-2">
-                              <div className="flex flex-wrap items-center gap-2">
-                                <span className="font-extrabold text-amber-900">
-                                  Materia {review.subjectCode} · {review.rating}/5 ★ (Dificultad:{' '}
-                                  {review.difficulty}/5)
-                                </span>
-                                {review.wouldTakeAgain && (
-                                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100/80 text-emerald-800 text-[10px] font-extrabold">
-                                    <ThumbsUp className="w-2.5 h-2.5" />
-                                    Volvería a cursar
-                                  </span>
-                                )}
-                                {isOwnReview && (
-                                  <span className="px-2 py-0.5 rounded-full bg-amber-200/80 text-amber-950 text-[10px] font-extrabold">
-                                    Tu reseña
-                                  </span>
-                                )}
-                              </div>
-                              <span className="text-[11px] text-gray-500">{review.createdAt}</span>
-                            </div>
-                            <p className="text-gray-700 leading-relaxed">{review.comment}</p>
-                          </div>
-                        );
-                      })
-                    ) : (
-                      <p className="text-xs text-gray-500 italic">
-                        Aún no hay comentarios publicados para este docente. ¡Sé el primero en
-                        opinar!
-                      </p>
-                    )}
-                  </div>
-                </article>
-              );
-            })
+            filteredProfessors.map(({ item, visibleSubjects }) => (
+              <ProfessorCard
+                key={item.professor.id}
+                item={item}
+                visibleSubjects={visibleSubjects}
+                cycleFilter={cycleFilter}
+                effectivePastCycle={effectivePastCycle}
+                studentId={studentId}
+                isReviewsExpanded={Boolean(expandedReviewIds[item.professor.id])}
+                onToggleReviews={toggleReviewsExpanded}
+                onEvaluate={handleProfessorChange}
+              />
+            ))
           )}
         </div>
 
@@ -555,8 +762,8 @@ export function ProfessorsPage() {
             <h2 className="text-base font-black text-gray-950">Escribir una reseña</h2>
           </div>
           <p className="text-xs text-gray-600 mb-4">
-            Comparte tu experiencia con el docente. Tu calificación se guardará en la base de datos
-            y actualizará el promedio al instante.
+            Comparte tu experiencia con docentes que hayas cursado o estés cursando. Tu calificación
+            se guardará en la base de datos y actualizará el promedio al instante.
           </p>
 
           {formError && (
@@ -585,15 +792,24 @@ export function ProfessorsPage() {
                 id="review-prof"
                 value={selectedProfessorItem?.professor.id ?? ''}
                 onChange={(event) => handleProfessorChange(event.target.value)}
-                disabled={isLoading || isSubmitting || professors.length === 0}
+                disabled={isLoading || isSubmitting || eligibleProfessors.length === 0}
                 className="w-full px-3 py-2 rounded-xl bg-amber-50/70 border border-amber-200 font-semibold text-gray-900 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] disabled:opacity-60"
               >
-                {professors.map((item) => (
-                  <option key={item.professor.id} value={item.professor.id}>
-                    {item.professor.fullName}
-                  </option>
-                ))}
+                {eligibleProfessors.length > 0 ? (
+                  eligibleProfessors.map((item) => (
+                    <option key={item.professor.id} value={item.professor.id}>
+                      {item.professor.fullName}
+                    </option>
+                  ))
+                ) : (
+                  <option value="">Sin docentes cursados o en curso</option>
+                )}
               </select>
+              {!isLoading && eligibleProfessors.length === 0 && (
+                <p className="mt-1 text-[11px] text-amber-800 font-semibold">
+                  Solo puedes evaluar a profesores con los que tengas materias cursadas o en curso.
+                </p>
+              )}
             </div>
 
             <div>
@@ -616,7 +832,7 @@ export function ProfessorsPage() {
                   <option key={subject.code} value={subject.code}>
                     {subject.code}
                     {subject.name ? ` · ${subject.name}` : ''}
-                    {subject.takenByStudent ? ' (Cursada)' : ''}
+                    {SUBJECT_STATUS_STYLES[subject.studentStatus].optionSuffix}
                   </option>
                 ))}
               </select>
@@ -632,7 +848,7 @@ export function ProfessorsPage() {
                     <button
                       key={value}
                       type="button"
-                      disabled={isSubmitting}
+                      disabled={isSubmitting || eligibleProfessors.length === 0}
                       onClick={() => setRating(value)}
                       aria-label={`Calificar ${value} estrellas`}
                       className="cursor-pointer disabled:opacity-60"
@@ -657,7 +873,7 @@ export function ProfessorsPage() {
                   min={1}
                   max={5}
                   value={difficulty}
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || eligibleProfessors.length === 0}
                   onChange={(event) => setDifficulty(Number(event.target.value))}
                   className="w-full accent-[#F59E0B] mt-1.5"
                 />
@@ -672,7 +888,7 @@ export function ProfessorsPage() {
                 id="review-comment"
                 rows={3}
                 value={comment}
-                disabled={isSubmitting}
+                disabled={isSubmitting || eligibleProfessors.length === 0}
                 onChange={(event) => setComment(event.target.value)}
                 placeholder="¿Cómo evalúa, explica o deja proyectos?"
                 className="w-full px-3 py-2 rounded-xl bg-amber-50/70 border border-amber-200 text-gray-900 placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] disabled:opacity-60"
@@ -683,7 +899,7 @@ export function ProfessorsPage() {
               <input
                 type="checkbox"
                 checked={wouldTakeAgain}
-                disabled={isSubmitting}
+                disabled={isSubmitting || eligibleProfessors.length === 0}
                 onChange={(event) => setWouldTakeAgain(event.target.checked)}
                 className="accent-[#F59E0B] w-4 h-4"
               />
@@ -692,7 +908,13 @@ export function ProfessorsPage() {
 
             <button
               type="submit"
-              disabled={isLoading || isSubmitting || !selectedProfessorItem || !effectiveSubjectCode}
+              disabled={
+                isLoading ||
+                isSubmitting ||
+                !selectedProfessorItem ||
+                !selectedProfessorItem.isStudentProfessor ||
+                !effectiveSubjectCode
+              }
               className="w-full py-2.5 rounded-xl bg-[#F59E0B] hover:bg-amber-600 text-gray-950 font-extrabold text-sm shadow-sm transition cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-2"
             >
               {isSubmitting ? (
