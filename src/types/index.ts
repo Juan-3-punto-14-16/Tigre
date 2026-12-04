@@ -113,6 +113,13 @@ export interface Workshop {
   description: string;
 }
 
+export interface WorkshopEnrollment {
+  id: string;
+  studentId: string;
+  workshopId: string;
+  enrolledAt: string;
+}
+
 export interface CampusLocation {
   id: string;
   campus: string;

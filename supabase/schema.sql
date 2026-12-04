@@ -122,6 +122,14 @@ CREATE TABLE IF NOT EXISTS workshops (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
+CREATE TABLE IF NOT EXISTS workshop_enrollments (
+  id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  student_id UUID NOT NULL REFERENCES students(id) ON DELETE CASCADE,
+  workshop_id UUID NOT NULL REFERENCES workshops(id) ON DELETE CASCADE,
+  enrolled_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+  UNIQUE (student_id, workshop_id)
+);
+
 CREATE TABLE IF NOT EXISTS campus_locations (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   campus TEXT NOT NULL DEFAULT 'CUCEI',
@@ -152,6 +160,8 @@ CREATE INDEX IF NOT EXISTS idx_grade_records_student_id ON grade_records(student
 CREATE INDEX IF NOT EXISTS idx_reviews_professor_id ON reviews(professor_id);
 CREATE INDEX IF NOT EXISTS idx_debts_student_status ON debts(student_id, status);
 CREATE INDEX IF NOT EXISTS idx_campus_locations_campus ON campus_locations(campus);
+CREATE INDEX IF NOT EXISTS idx_workshop_enrollments_student_id ON workshop_enrollments(student_id);
+CREATE INDEX IF NOT EXISTS idx_workshop_enrollments_workshop_id ON workshop_enrollments(workshop_id);
 
 -- -----------------------------------------------------------------------------
 -- 2. Atomic Enrollment RPC Function
@@ -242,6 +252,135 @@ BEGIN
 END;
 $$;
 
+-- -----------------------------------------------------------------------------
+-- 2b. Atomic Workshop Enrollment & Drop RPC Functions
+-- -----------------------------------------------------------------------------
+
+CREATE OR REPLACE FUNCTION enroll_student_in_workshop(
+  p_student_id UUID,
+  p_workshop_id UUID
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  v_student_status TEXT;
+  v_available_seats INTEGER;
+  v_enrollment_id UUID;
+  v_enrolled_at TIMESTAMPTZ;
+BEGIN
+  -- 1. Validate student exists and is active
+  SELECT status
+  INTO v_student_status
+  FROM students
+  WHERE id = p_student_id;
+
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Student not found (%).', p_student_id;
+  END IF;
+
+  IF v_student_status <> 'active' THEN
+    RAISE EXCEPTION 'Student is not active (status: %).', v_student_status;
+  END IF;
+
+  -- 2. Lock target workshop and validate seat availability
+  SELECT available_seats
+  INTO v_available_seats
+  FROM workshops
+  WHERE id = p_workshop_id
+  FOR UPDATE;
+
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Workshop not found (%).', p_workshop_id;
+  END IF;
+
+  IF v_available_seats <= 0 THEN
+    RAISE EXCEPTION 'No available seats remaining in workshop (%).', p_workshop_id;
+  END IF;
+
+  -- 3. Validate student is not already enrolled in this workshop
+  IF EXISTS (
+    SELECT 1
+    FROM workshop_enrollments
+    WHERE student_id = p_student_id
+      AND workshop_id = p_workshop_id
+  ) THEN
+    RAISE EXCEPTION 'Student is already enrolled in this workshop.';
+  END IF;
+
+  -- 4. Insert workshop enrollment record
+  INSERT INTO workshop_enrollments (student_id, workshop_id, enrolled_at)
+  VALUES (p_student_id, p_workshop_id, NOW())
+  RETURNING id, enrolled_at INTO v_enrollment_id, v_enrolled_at;
+
+  -- 5. Decrement available seats by 1
+  UPDATE workshops
+  SET available_seats = available_seats - 1
+  WHERE id = p_workshop_id
+  RETURNING available_seats INTO v_available_seats;
+
+  RETURN jsonb_build_object(
+    'enrollment_id', v_enrollment_id,
+    'student_id', p_student_id,
+    'workshop_id', p_workshop_id,
+    'enrolled_at', v_enrolled_at,
+    'available_seats', v_available_seats
+  );
+END;
+$$;
+
+CREATE OR REPLACE FUNCTION drop_student_workshop(
+  p_student_id UUID,
+  p_workshop_id UUID
+)
+RETURNS JSONB
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path = public
+AS $$
+DECLARE
+  v_available_seats INTEGER;
+  v_total_seats INTEGER;
+  v_dropped_id UUID;
+BEGIN
+  -- 1. Lock target workshop row first to avoid race conditions
+  SELECT available_seats, total_seats
+  INTO v_available_seats, v_total_seats
+  FROM workshops
+  WHERE id = p_workshop_id
+  FOR UPDATE;
+
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Workshop not found (%).', p_workshop_id;
+  END IF;
+
+  -- 2. Delete enrollment row
+  DELETE FROM workshop_enrollments
+  WHERE student_id = p_student_id
+    AND workshop_id = p_workshop_id
+  RETURNING id INTO v_dropped_id;
+
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'Workshop enrollment not found.';
+  END IF;
+
+  -- 3. Restore +1 available seat capped at total_seats
+  UPDATE workshops
+  SET available_seats = LEAST(v_total_seats, v_available_seats + 1)
+  WHERE id = p_workshop_id
+  RETURNING available_seats INTO v_available_seats;
+
+  RETURN jsonb_build_object(
+    'dropped_enrollment_id', v_dropped_id,
+    'student_id', p_student_id,
+    'workshop_id', p_workshop_id,
+    'available_seats', v_available_seats
+  );
+END;
+$$;
+
 -- Ensure RLS does not block client queries while custom student-code auth is used
 ALTER TABLE students DISABLE ROW LEVEL SECURITY;
 ALTER TABLE professors DISABLE ROW LEVEL SECURITY;
@@ -252,12 +391,15 @@ ALTER TABLE grade_records DISABLE ROW LEVEL SECURITY;
 ALTER TABLE reviews DISABLE ROW LEVEL SECURITY;
 ALTER TABLE debts DISABLE ROW LEVEL SECURITY;
 ALTER TABLE workshops DISABLE ROW LEVEL SECURITY;
+ALTER TABLE workshop_enrollments DISABLE ROW LEVEL SECURITY;
 ALTER TABLE campus_locations DISABLE ROW LEVEL SECURITY;
 ALTER TABLE career_coordinations DISABLE ROW LEVEL SECURITY;
 
 GRANT USAGE ON SCHEMA public TO anon, authenticated;
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO anon, authenticated;
 GRANT EXECUTE ON FUNCTION enroll_student_in_section(UUID, UUID) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION enroll_student_in_workshop(UUID, UUID) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION drop_student_workshop(UUID, UUID) TO anon, authenticated;
 
 -- -----------------------------------------------------------------------------
 -- 3. Seed Data (exact replica of src/data/mockData.ts)
