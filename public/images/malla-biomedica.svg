@@ -1,0 +1,799 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1850 1480" width="100%" height="100%" style="font-family: Arial, Helvetica, sans-serif; background-color: #ffffff;">
+  <defs>
+    <style>
+      .sem-box { fill: #ffffff; stroke: #94a3b8; stroke-width: 1.2; }
+      .sem-txt { font-size: 15px; font-weight: bold; fill: #334155; text-anchor: middle; }
+      .card-bg { fill: #ffffff; stroke-width: 1.5; }
+      .b-comun { stroke: #94a3b8; }      /* Área Básica Común (Gris) */
+      .b-part { stroke: #60a5fa; }       /* Área Básica Particular (Azul) */
+      .b-espec { stroke: #f87171; }      /* Área Especializante (Rojo/Salmón) */
+      .b-opt { stroke: #fbbf24; }        /* Área Optativa (Amarillo/Ámbar) */
+      .title-txt { font-size: 10.5px; font-weight: bold; fill: #334155; text-anchor: middle; }
+      .tbl-line { stroke-width: 0.9; }
+      .tbl-hdr { font-size: 8.5px; fill: #475569; text-anchor: middle; }
+      .tbl-val { font-size: 10.5px; font-weight: bold; fill: #334155; text-anchor: middle; }
+      .arrow { stroke: #0f172a; stroke-width: 2; fill: none; marker-end: url(#arrowhead); }
+      .legend-txt { font-size: 11px; fill: #334155; text-anchor: middle; }
+      .abbr-txt { font-size: 11px; fill: #1e293b; }
+      .opt-title { font-size: 11.5px; font-weight: bold; fill: #1e293b; }
+      .opt-item { font-size: 11px; fill: #334155; }
+    </style>
+
+    
+    <marker id="arrowhead" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+      <polygon points="0 0, 6 3, 0 6" fill="#0f172a" />
+    </marker>
+  </defs>
+
+  
+  <g transform="translate(30, 20)">
+    <rect x="0" y="0" width="190" height="40" class="sem-box" /><text x="95" y="25" class="sem-txt">1° Semestre</text>
+    <rect x="225" y="0" width="190" height="40" class="sem-box" /><text x="320" y="25" class="sem-txt">2° Semestre</text>
+    <rect x="450" y="0" width="190" height="40" class="sem-box" /><text x="545" y="25" class="sem-txt">3° Semestre</text>
+    <rect x="675" y="0" width="190" height="40" class="sem-box" /><text x="770" y="25" class="sem-txt">4° Semestre</text>
+    <rect x="900" y="0" width="190" height="40" class="sem-box" /><text x="995" y="25" class="sem-txt">5° Semestre</text>
+    <rect x="1125" y="0" width="190" height="40" class="sem-box" /><text x="1220" y="25" class="sem-txt">6° Semestre</text>
+    <rect x="1350" y="0" width="190" height="40" class="sem-box" /><text x="1445" y="25" class="sem-txt">7° Semestre</text>
+    <rect x="1575" y="0" width="190" height="40" class="sem-box" /><text x="1670" y="25" class="sem-txt">8° Semestre</text>
+  </g>
+
+  
+  <g transform="translate(30, 80)">
+    
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="28" class="title-txt">Química general (CL)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">96</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">8</text>
+    </g>
+
+    
+    <g transform="translate(0, 125)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="28" class="title-txt">Química orgánica (CL)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">96</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">8</text>
+    </g>
+
+    
+    <g transform="translate(0, 250)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="28" class="title-txt">Lógica matemática (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">80</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">7</text>
+    </g>
+
+    
+    <g transform="translate(0, 375)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-comun" />
+      <text x="95" y="20" class="title-txt">Habilidades para la vida,</text>
+      <text x="95" y="33" class="title-txt">cultura de la paz y</text>
+      <text x="95" y="46" class="title-txt">derechos humanos (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-comun" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-comun" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-comun" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-comun" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">64</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">6</text>
+    </g>
+
+    
+    <g transform="translate(0, 500)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-comun" />
+      <text x="95" y="20" class="title-txt">Análisis de problemas</text>
+      <text x="95" y="33" class="title-txt">globales del siglo XXI</text>
+      <text x="95" y="46" class="title-txt">(CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-comun" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-comun" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-comun" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-comun" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">80</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">0</text>
+    </g>
+
+    
+    <g transform="translate(0, 625)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="20" class="title-txt">Introducción y técnicas</text>
+      <text x="95" y="33" class="title-txt">básicas de laboratorio</text>
+      <text x="95" y="46" class="title-txt">(CL)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">32</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">3</text>
+    </g>
+
+    
+    <g transform="translate(0, 750)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="28" class="title-txt">Morfología humana (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">96</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">11</text>
+    </g>
+
+    
+    <g transform="translate(0, 875)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-comun" />
+      <text x="95" y="28" class="title-txt">Filosofía de la ciencia (C)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-comun" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-comun" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-comun" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-comun" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">32</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">4</text>
+    </g>
+
+    
+    <g transform="translate(0, 1000)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-comun" />
+      <text x="95" y="28" class="title-txt">Bioética (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-comun" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-comun" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-comun" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-comun" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">64</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">7</text>
+    </g>
+  </g>
+
+  
+  <g transform="translate(255, 80)">
+    
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="28" class="title-txt">Bioquímica (CL)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">128</text><text x="95" y="89" class="tbl-val">QO</text><text x="161" y="89" class="tbl-val">15</text>
+    </g>
+
+    
+    <g transform="translate(0, 125)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="28" class="title-txt">Biología celular (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">96</text><text x="95" y="89" class="tbl-val">QO</text><text x="161" y="89" class="tbl-val">11</text>
+    </g>
+
+    
+    <g transform="translate(0, 250)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="28" class="title-txt">Bioestadística (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">64</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">5</text>
+    </g>
+
+    
+    <g transform="translate(0, 375)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="22" class="title-txt">Física aplicada a</text>
+      <text x="95" y="36" class="title-txt">sistemas biológicos (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">64</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">6</text>
+    </g>
+
+    
+    <g transform="translate(0, 500)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="28" class="title-txt">Fisiología humana (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">96</text><text x="95" y="89" class="tbl-val">MH</text><text x="161" y="89" class="tbl-val">12</text>
+    </g>
+
+    
+    <g transform="translate(0, 625)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="28" class="title-txt">Histología humana (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">96</text><text x="95" y="89" class="tbl-val">MH</text><text x="161" y="89" class="tbl-val">11</text>
+    </g>
+
+    
+    <g transform="translate(0, 750)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-comun" />
+      <text x="95" y="22" class="title-txt">Metodología de la</text>
+      <text x="95" y="36" class="title-txt">investigación (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-comun" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-comun" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-comun" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-comun" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">64</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">7</text>
+    </g>
+  </g>
+
+  
+  <g transform="translate(480, 80)">
+    
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="28" class="title-txt">Biología molecular (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">64</text><text x="95" y="89" class="tbl-val">BC/BQ</text><text x="161" y="89" class="tbl-val">7</text>
+    </g>
+
+    
+    <g transform="translate(0, 125)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="22" class="title-txt">Informática Biomédica</text>
+      <text x="95" y="36" class="title-txt">(CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">32</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">3</text>
+    </g>
+
+    
+    <g transform="translate(0, 250)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="22" class="title-txt">Estadística multivariada</text>
+      <text x="95" y="36" class="title-txt">(CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">64</text><text x="95" y="89" class="tbl-val">EA</text><text x="161" y="89" class="tbl-val">6</text>
+    </g>
+
+    
+    <g transform="translate(0, 375)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="28" class="title-txt">Salud pública (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">64</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">7</text>
+    </g>
+
+    
+    <g transform="translate(0, 500)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="28" class="title-txt">Inmunología (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">96</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">9</text>
+    </g>
+
+    
+    <g transform="translate(0, 625)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="22" class="title-txt">Morfofisiología animal</text>
+      <text x="95" y="36" class="title-txt">comparada (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">64</text><text x="95" y="89" class="tbl-val">FH</text><text x="161" y="89" class="tbl-val">7</text>
+    </g>
+
+    
+    <g transform="translate(0, 750)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-comun" />
+      <text x="95" y="22" class="title-txt">Comunicación oral y</text>
+      <text x="95" y="36" class="title-txt">escrita (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-comun" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-comun" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-comun" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-comun" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">64</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">5</text>
+    </g>
+
+    
+    <g transform="translate(0, 875)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-comun" />
+      <text x="95" y="22" class="title-txt">Ciencias de la salud y la</text>
+      <text x="95" y="36" class="title-txt">sociedad (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-comun" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-comun" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-comun" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-comun" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">32</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">3</text>
+    </g>
+  </g>
+
+  
+  <g transform="translate(705, 80)">
+    
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="28" class="title-txt">Epidemiología (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">32</text><text x="95" y="89" class="tbl-val">SA</text><text x="161" y="89" class="tbl-val">3</text>
+    </g>
+
+    
+    <g transform="translate(0, 125)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="28" class="title-txt">Genética (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">96</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">11</text>
+    </g>
+
+    
+    <g transform="translate(0, 250)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="22" class="title-txt">Diseño y análisis de</text>
+      <text x="95" y="36" class="title-txt">experimentos (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">96</text><text x="95" y="89" class="tbl-val">EM</text><text x="161" y="89" class="tbl-val">8</text>
+    </g>
+
+    
+    <g transform="translate(0, 375)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="20" class="title-txt">Lenguaje de</text>
+      <text x="95" y="33" class="title-txt">programación y ciencia</text>
+      <text x="95" y="46" class="title-txt">de datos (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">64</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">6</text>
+    </g>
+
+    
+    <g transform="translate(0, 500)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="28" class="title-txt">Patología general (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">96</text><text x="95" y="89" class="tbl-val">HH</text><text x="161" y="89" class="tbl-val">11</text>
+    </g>
+
+    
+    <g transform="translate(0, 625)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-comun" />
+      <text x="95" y="28" class="title-txt">Redacción científica (T)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-comun" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-comun" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-comun" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-comun" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">32</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">2</text>
+    </g>
+
+    
+    <g transform="translate(0, 750)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="22" class="title-txt">Biología de los</text>
+      <text x="95" y="36" class="title-txt">patógenos I (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">96</text><text x="95" y="89" class="tbl-val">BC</text><text x="161" y="89" class="tbl-val">11</text>
+    </g>
+
+    
+    <g transform="translate(0, 875)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-comun" />
+      <text x="95" y="22" class="title-txt">Psicología para Ciencias</text>
+      <text x="95" y="36" class="title-txt">de la salud (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-comun" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-comun" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-comun" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-comun" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">64</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">7</text>
+    </g>
+  </g>
+
+  
+  <g transform="translate(930, 80)">
+    
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="28" class="title-txt">Ingeniería genética (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">64</text><text x="95" y="89" class="tbl-val">G</text><text x="161" y="89" class="tbl-val">6</text>
+    </g>
+
+    
+    <g transform="translate(0, 125)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-espec" />
+      <text x="95" y="28" class="title-txt">Ciencias ómicas (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-espec" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-espec" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-espec" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-espec" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">64</text><text x="95" y="89" class="tbl-val">LP</text><text x="161" y="89" class="tbl-val">6</text>
+    </g>
+
+    
+    <g transform="translate(0, 250)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="28" class="title-txt">Farmacología (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">64</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">7</text>
+    </g>
+
+    
+    <g transform="translate(0, 375)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-espec" />
+      <text x="95" y="28" class="title-txt">Neurobiología (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-espec" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-espec" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-espec" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-espec" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">96</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">11</text>
+    </g>
+
+    
+    <g transform="translate(0, 500)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="22" class="title-txt">Biología de los</text>
+      <text x="95" y="36" class="title-txt">patógenos II (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">96</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">11</text>
+    </g>
+
+    
+    <g transform="translate(0, 625)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-comun" />
+      <text x="95" y="20" class="title-txt">Fundamentos</text>
+      <text x="95" y="33" class="title-txt">pedagógicos y didácticos</text>
+      <text x="95" y="46" class="title-txt">(CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-comun" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-comun" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-comun" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-comun" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">32</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">3</text>
+    </g>
+
+    
+    <g transform="translate(0, 750)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="22" class="title-txt">Legislación en materia de</text>
+      <text x="95" y="36" class="title-txt">salud (C)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">32</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">4</text>
+    </g>
+
+    
+    <g transform="translate(0, 875)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-comun" />
+      <text x="95" y="22" class="title-txt">Innovación y</text>
+      <text x="95" y="36" class="title-txt">emprendimiento (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-comun" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-comun" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-comun" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-comun" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">48</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">5</text>
+    </g>
+  </g>
+
+  
+  <g transform="translate(1155, 80)">
+    
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="22" class="title-txt">Biología del desarrollo</text>
+      <text x="95" y="36" class="title-txt">(CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">64</text><text x="95" y="89" class="tbl-val">G</text><text x="161" y="89" class="tbl-val">7</text>
+    </g>
+
+    
+    <g transform="translate(0, 125)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-espec" />
+      <text x="95" y="22" class="title-txt">Desarrollo de proyecto I</text>
+      <text x="95" y="36" class="title-txt">(CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-espec" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-espec" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-espec" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-espec" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">160</text><text x="95" y="89" class="tbl-val">---</text><text x="161" y="89" class="tbl-val">13</text>
+    </g>
+
+    
+    <g transform="translate(0, 250)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="28" class="title-txt">Gestión empresarial (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">32</text><text x="95" y="89" class="tbl-val">LM</text><text x="161" y="89" class="tbl-val">3</text>
+    </g>
+
+    
+    <g transform="translate(0, 375)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-opt" />
+      <text x="95" y="28" class="title-txt">OPTATIVA I (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-opt" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-opt" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-opt" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-opt" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">64</text><text x="95" y="89" class="tbl-val">280 Cred</text><text x="161" y="89" class="tbl-val">6</text>
+    </g>
+
+    
+    <g transform="translate(0, 500)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-opt" />
+      <text x="95" y="28" class="title-txt">OPTATIVA II (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-opt" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-opt" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-opt" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-opt" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">64</text><text x="95" y="89" class="tbl-val">280 Cred</text><text x="161" y="89" class="tbl-val">6</text>
+    </g>
+  </g>
+
+  
+  <g transform="translate(1380, 80)">
+    
+    <g transform="translate(0, 0)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-espec" />
+      <text x="95" y="22" class="title-txt">Desarrollo de proyecto II</text>
+      <text x="95" y="36" class="title-txt">(CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-espec" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-espec" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-espec" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-espec" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">160</text><text x="95" y="89" class="tbl-val">DPI</text><text x="161" y="89" class="tbl-val">13</text>
+    </g>
+
+    
+    <g transform="translate(0, 125)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-part" />
+      <text x="95" y="20" class="title-txt">Gestión de proyectos y</text>
+      <text x="95" y="33" class="title-txt">procuración de fondos</text>
+      <text x="95" y="46" class="title-txt">(CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-part" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-part" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-part" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-part" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">32</text><text x="95" y="89" class="tbl-val">GE</text><text x="161" y="89" class="tbl-val">3</text>
+    </g>
+
+    
+    <g transform="translate(0, 250)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-opt" />
+      <text x="95" y="28" class="title-txt">OPTATIVA III (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-opt" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-opt" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-opt" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-opt" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">64</text><text x="95" y="89" class="tbl-val">280 Cred</text><text x="161" y="89" class="tbl-val">6</text>
+    </g>
+
+    
+    <g transform="translate(0, 375)">
+      <rect x="0" y="0" width="190" height="96" rx="4" class="card-bg b-opt" />
+      <text x="95" y="28" class="title-txt">OPTATIVA IV (CT)</text>
+      <line x1="0" y1="54" x2="190" y2="54" class="tbl-line b-opt" />
+      <line x1="0" y1="74" x2="190" y2="74" class="tbl-line b-opt" />
+      <line x1="58" y1="54" x2="58" y2="96" class="tbl-line b-opt" />
+      <line x1="132" y1="54" x2="132" y2="96" class="tbl-line b-opt" />
+      <text x="29" y="67" class="tbl-hdr">Horas</text><text x="95" y="67" class="tbl-hdr">Requisito</text><text x="161" y="67" class="tbl-hdr">Créditos</text>
+      <text x="29" y="89" class="tbl-val">64</text><text x="95" y="89" class="tbl-val">280 Cred</text><text x="161" y="89" class="tbl-val">6</text>
+    </g>
+  </g>
+
+  
+  <g transform="translate(1605, 80)">
+    
+    <rect x="0" y="0" width="190" height="971" rx="4" class="card-bg b-part" />
+    <text x="95" y="455" class="title-txt" font-size="12">PRÁCTICA</text>
+    <text x="95" y="472" class="title-txt" font-size="12">PROFESIONAL (T)</text>
+
+    <line x1="0" y1="929" x2="190" y2="929" class="tbl-line b-part" />
+    <line x1="0" y1="949" x2="190" y2="949" class="tbl-line b-part" />
+    <line x1="58" y1="929" x2="58" y2="971" class="tbl-line b-part" />
+    <line x1="132" y1="929" x2="132" y2="971" class="tbl-line b-part" />
+    <text x="29" y="942" class="tbl-hdr">Horas</text><text x="95" y="942" class="tbl-hdr">Requisito</text><text x="161" y="942" class="tbl-hdr">Créditos</text>
+    <text x="29" y="964" class="tbl-val">480</text><text x="95" y="964" class="tbl-val">100%</text><text x="161" y="964" class="tbl-val">32</text>
+  </g>
+
+  
+  <g>
+    
+    
+    <path d="M 220 253 L 236 253 L 236 128 L 253 128" class="arrow" />
+    <path d="M 220 253 L 253 253" class="arrow" />
+    
+    <path d="M 220 878 L 236 878 L 236 628 L 253 628" class="arrow" />
+    <path d="M 236 878 L 236 753 L 253 753" class="arrow" />
+
+    
+    
+    <path d="M 445 128 L 478 128" class="arrow" />
+    <path d="M 445 253 L 462 253 L 462 128" stroke="#0f172a" stroke-width="2" fill="none" />
+    
+    <path d="M 445 378 L 478 378" class="arrow" />
+    
+    <path d="M 445 628 L 462 628 L 462 753 L 478 753" class="arrow" />
+    
+    <path d="M 445 765 L 472 765 L 472 628 L 703 628" class="arrow" />
+    
+    <path d="M 445 253 L 462 253 L 462 878 L 703 878" class="arrow" />
+
+    
+    
+    <path d="M 670 503 L 687 503 L 687 128 L 703 128" class="arrow" />
+    
+    <path d="M 670 378 L 703 378" class="arrow" />
+
+    
+    
+    <path d="M 895 253 L 912 253 L 912 128 L 928 128" class="arrow" />
+    
+    <path d="M 895 503 L 912 503 L 912 265 L 928 265" class="arrow" />
+
+    
+    
+    <path d="M 895 253 L 1137 253 L 1137 128 L 1153 128" class="arrow" />
+    
+    <path d="M 1120 878 L 1137 878 L 1137 378 L 1153 378" class="arrow" />
+
+    
+    
+    <path d="M 1345 253 L 1362 253 L 1362 128 L 1378 128" class="arrow" />
+    
+    <path d="M 1345 378 L 1362 378 L 1362 253 L 1378 253" class="arrow" />
+  </g>
+
+  
+  <g transform="translate(1280, 745)">
+    <rect x="0" y="0" width="210" height="36" rx="4" class="card-bg b-comun" />
+    <text x="105" y="22" class="legend-txt">Área Básica Común</text>
+
+    <rect x="0" y="45" width="210" height="36" rx="4" class="card-bg b-part" />
+    <text x="105" y="67" class="legend-txt">Área Básica Particular</text>
+
+    <rect x="0" y="90" width="210" height="36" rx="4" class="card-bg b-espec" />
+    <text x="105" y="112" class="legend-txt">Área especializante</text>
+
+    <rect x="0" y="135" width="210" height="36" rx="4" class="card-bg b-opt" />
+    <text x="105" y="157" class="legend-txt">Área optativa</text>
+
+    <line x1="12" y1="194" x2="40" y2="194" class="arrow" />
+    <text x="115" y="198" class="legend-txt">Prerrequisito curricular</text>
+  </g>
+
+  
+  <g transform="translate(275, 1105)">
+    
+    <text x="0" y="0" class="abbr-txt">C= Curso</text>
+    <text x="0" y="18" class="abbr-txt">CT= Curso-Taller</text>
+    <text x="0" y="36" class="abbr-txt">CL= Curso-Laboratorio</text>
+    <text x="0" y="54" class="abbr-txt">T= Taller</text>
+    <text x="0" y="72" class="abbr-txt">MH= Morfología humana</text>
+    <text x="0" y="90" class="abbr-txt">BQ= Bioquímica</text>
+    <text x="0" y="108" class="abbr-txt">FH= Fisiología Humana</text>
+    <text x="0" y="126" class="abbr-txt">BC= Biología Celular</text>
+    <text x="0" y="144" class="abbr-txt">LP= Lenguaje de programación</text>
+
+    
+    <text x="235" y="0" class="abbr-txt">EA= Bioestadística</text>
+    <text x="235" y="18" class="abbr-txt">EM= Estadística multivariada</text>
+    <text x="235" y="36" class="abbr-txt">HH= Histología humana</text>
+    <text x="235" y="54" class="abbr-txt">G= Genética</text>
+    <text x="235" y="72" class="abbr-txt">QO= Química orgánica</text>
+    <text x="235" y="90" class="abbr-txt">DPI= Desarrollo de proyecto I</text>
+    <text x="235" y="108" class="abbr-txt">LM= Legislación en materia de salu</text>
+    <text x="235" y="126" class="abbr-txt">SA=Salud pública</text>
+    <text x="235" y="144" class="abbr-txt">100%= 100% de créditos</text>
+
+    
+    <text x="480" y="54" class="abbr-txt">GE= Gestión empresarial</text>
+
+    
+    <g transform="translate(740, 12)">
+      <text x="0" y="0" class="opt-title">Optativas</text>
+      <text x="0" y="18" class="opt-item">Biología de la Reproducción</text>
+      <text x="0" y="36" class="opt-item">Farmacología Industrial</text>
+      <text x="0" y="54" class="opt-item">Neuroeducación</text>
+      <text x="0" y="72" class="opt-item">Uso y aplicación de las células tronacales</text>
+
+      <text x="295" y="18" class="opt-item">Nutrición y nutriómica</text>
+      <text x="295" y="36" class="opt-item">Biología evolutiva humana</text>
+      <text x="295" y="54" class="opt-item">Medicina traslacional</text>
+      <text x="295" y="72" class="opt-item">Biología Computacional para Análisis Genómicos</text>
+    </g>
+  </g>
+</svg>
