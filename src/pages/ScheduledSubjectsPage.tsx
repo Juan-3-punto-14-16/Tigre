@@ -1,26 +1,264 @@
-import { Calendar, History } from 'lucide-react';
-import { useState } from 'react';
+import { AlertTriangle, Calendar, History, Loader2, RefreshCw } from 'lucide-react';
+import { useEffect, useMemo, useState } from 'react';
 import { ScheduleGrid } from '../components/ScheduleGrid';
 import { SubjectCard } from '../components/SubjectCard';
-import { CURRENT_CYCLE, getStudentEnrollments } from '../data/mockData';
+import { useAuth } from '../context/useAuth';
+import { supabase } from '../services/supabaseClient';
+import {
+  CURRENT_CYCLE,
+  PROFESSOR_COLUMNS,
+  type ProfessorDbRow,
+  compareCyclesDesc,
+  firstRelation,
+  toProfessor,
+} from '../services/supabaseHelpers';
+import type {
+  Enrollment,
+  EnrollmentStatus,
+  Professor,
+  ScheduleSlot,
+  Section,
+  Subject,
+} from '../types';
 
-const AVAILABLE_CYCLES = [
-  { value: CURRENT_CYCLE, label: 'Semestre actual (2026-B)', isPast: false },
-  { value: '2026-A', label: 'Semestre pasado (2026-A)', isPast: true },
-  { value: '2025-B', label: 'Semestre pasado (2025-B)', isPast: true },
-];
+interface SubjectJoinRow {
+  id: string;
+  code: string;
+  name: string;
+  credits: number;
+  department: string;
+  semester_suggested: number | null;
+}
+
+interface SectionJoinRow {
+  id: string;
+  nrc: string;
+  section_code: string;
+  subject_id: string;
+  professor_id: string;
+  cycle: string;
+  schedule: unknown;
+  classroom: string;
+  available_seats: number;
+  total_seats: number;
+  subjects: SubjectJoinRow | SubjectJoinRow[] | null;
+  professors: ProfessorDbRow | ProfessorDbRow[] | null;
+}
+
+interface EnrollmentQueryRow {
+  id: string;
+  student_id: string;
+  section_id: string;
+  status: EnrollmentStatus;
+  enrolled_at: string;
+  sections: SectionJoinRow | SectionJoinRow[] | null;
+}
+
+interface ScheduledEnrollmentItem {
+  enrollment: Enrollment;
+  section: Section;
+  subject: Subject;
+  professor: Professor;
+}
+
+const ENROLLMENT_SELECT = [
+  'id, student_id, section_id, status, enrolled_at,',
+  'sections(id, nrc, section_code, subject_id, professor_id, cycle, schedule, classroom, available_seats, total_seats,',
+  'subjects(id, code, name, credits, department, semester_suggested),',
+  `professors(${PROFESSOR_COLUMNS}))`,
+].join(' ');
+
+const VALID_DAYS = new Set<ScheduleSlot['day']>([
+  'Monday',
+  'Tuesday',
+  'Wednesday',
+  'Thursday',
+  'Friday',
+  'Saturday',
+]);
+
+function parseScheduleSlots(raw: unknown): ScheduleSlot[] {
+  if (!Array.isArray(raw)) {
+    return [];
+  }
+
+  return raw.filter((entry): entry is ScheduleSlot => {
+    if (typeof entry !== 'object' || entry === null) {
+      return false;
+    }
+    const slot = entry as Partial<ScheduleSlot>;
+    return (
+      typeof slot.day === 'string' &&
+      VALID_DAYS.has(slot.day) &&
+      typeof slot.startTime === 'string' &&
+      typeof slot.endTime === 'string'
+    );
+  });
+}
+
+function mapEnrollmentRow(row: EnrollmentQueryRow): ScheduledEnrollmentItem | null {
+  if (row.status === 'dropped') {
+    return null;
+  }
+
+  const sectionRow = firstRelation(row.sections);
+  const subjectRow = sectionRow ? firstRelation(sectionRow.subjects) : null;
+  if (!sectionRow || !subjectRow) {
+    return null;
+  }
+
+  const professorRow = firstRelation(sectionRow.professors);
+
+  return {
+    enrollment: {
+      id: row.id,
+      studentId: row.student_id,
+      sectionId: row.section_id,
+      status: row.status,
+      enrolledAt: row.enrolled_at,
+    },
+    section: {
+      id: sectionRow.id,
+      nrc: sectionRow.nrc,
+      sectionCode: sectionRow.section_code,
+      subjectId: sectionRow.subject_id,
+      professorId: sectionRow.professor_id,
+      cycle: sectionRow.cycle,
+      schedule: parseScheduleSlots(sectionRow.schedule),
+      classroom: sectionRow.classroom,
+      availableSeats: sectionRow.available_seats,
+      totalSeats: sectionRow.total_seats,
+    },
+    subject: {
+      id: subjectRow.id,
+      code: subjectRow.code,
+      name: subjectRow.name,
+      credits: subjectRow.credits,
+      department: subjectRow.department,
+      semesterSuggested: subjectRow.semester_suggested ?? undefined,
+    },
+    professor: professorRow
+      ? toProfessor(professorRow)
+      : {
+          id: sectionRow.professor_id,
+          fullName: 'Profesor por asignar',
+          department: subjectRow.department,
+          averageRating: 0,
+          totalReviews: 0,
+          subjectsTaught: [],
+        },
+  };
+}
 
 export function ScheduledSubjectsPage() {
+  const { student } = useAuth();
+  const studentId = student?.id;
   const [selectedCycle, setSelectedCycle] = useState(CURRENT_CYCLE);
   const [showPastSelector, setShowPastSelector] = useState(false);
+  const [allEnrollments, setAllEnrollments] = useState<ScheduledEnrollmentItem[]>([]);
+  const [isLoading, setIsLoading] = useState(() => Boolean(studentId));
+  const [errorMessage, setErrorMessage] = useState<string | null>(null);
+  const [reloadToken, setReloadToken] = useState(0);
 
-  const enrollments = getStudentEnrollments(selectedCycle);
+  useEffect(() => {
+    if (!studentId) {
+      return;
+    }
+
+    let cancelled = false;
+
+    async function loadEnrollments() {
+      if (!supabase) {
+        if (!cancelled) {
+          setErrorMessage('Supabase no está configurado. Verifica las variables en .env.local.');
+          setIsLoading(false);
+        }
+        return;
+      }
+
+      try {
+        const { data, error } = await supabase
+          .from('enrollments')
+          .select(ENROLLMENT_SELECT)
+          .eq('student_id', studentId)
+          .neq('status', 'dropped')
+          .order('enrolled_at', { ascending: true })
+          .returns<EnrollmentQueryRow[]>();
+
+        if (cancelled) return;
+
+        if (error) {
+          console.error('[ScheduledSubjectsPage] Error fetching enrollments:', error);
+          setErrorMessage('No se pudieron cargar tus materias agendadas desde la base de datos.');
+          setAllEnrollments([]);
+          return;
+        }
+
+        const mapped = (data ?? [])
+          .map(mapEnrollmentRow)
+          .filter((item): item is ScheduledEnrollmentItem => item !== null);
+
+        setAllEnrollments(mapped);
+        setErrorMessage(null);
+      } catch (error: unknown) {
+        if (cancelled) return;
+        console.error('[ScheduledSubjectsPage] Unexpected error fetching enrollments:', error);
+        setErrorMessage('No se pudieron cargar tus materias agendadas desde la base de datos.');
+        setAllEnrollments([]);
+      } finally {
+        if (!cancelled) {
+          setIsLoading(false);
+        }
+      }
+    }
+
+    void loadEnrollments();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [studentId, reloadToken]);
+
+  const availableCycles = useMemo(() => {
+    const cycleSet = new Set<string>([CURRENT_CYCLE]);
+    for (const item of allEnrollments) {
+      if (item.section.cycle) {
+        cycleSet.add(item.section.cycle);
+      }
+    }
+
+    return Array.from(cycleSet)
+      .sort(compareCyclesDesc)
+      .map((cycle) => ({
+        value: cycle,
+        label:
+          cycle === CURRENT_CYCLE
+            ? `Semestre actual (${cycle})`
+            : `Semestre pasado (${cycle})`,
+        isPast: cycle !== CURRENT_CYCLE,
+      }));
+  }, [allEnrollments]);
+
+  const enrollments = useMemo(
+    () =>
+      allEnrollments
+        .filter((item) => item.section.cycle === selectedCycle)
+        .sort((a, b) => a.subject.code.localeCompare(b.subject.code, 'es')),
+    [allEnrollments, selectedCycle],
+  );
+
   const isCurrentCycle = selectedCycle === CURRENT_CYCLE;
 
-  const totalCredits = enrollments.reduce(
-    (sum, item) => sum + item.subject.credits,
-    0
+  const totalCredits = useMemo(
+    () => enrollments.reduce((sum, item) => sum + item.subject.credits, 0),
+    [enrollments],
   );
+
+  const handleRetry = () => {
+    setIsLoading(true);
+    setErrorMessage(null);
+    setReloadToken((prev) => prev + 1);
+  };
 
   return (
     <div className="space-y-6">
@@ -35,7 +273,8 @@ export function ScheduledSubjectsPage() {
           </div>
           <p className="text-xs sm:text-sm text-gray-600 mt-1">
             Ciclo <span className="font-extrabold text-amber-800">{selectedCycle}</span> ·{' '}
-            {enrollments.length} materias · {totalCredits} créditos
+            {enrollments.length} {enrollments.length === 1 ? 'materia' : 'materias'} ·{' '}
+            {totalCredits} créditos
           </p>
         </div>
 
@@ -49,7 +288,7 @@ export function ScheduledSubjectsPage() {
               }}
               className="px-4 py-2 rounded-xl text-xs font-extrabold bg-[#F59E0B] hover:bg-amber-600 text-gray-950 transition cursor-pointer"
             >
-              Volver a ciclo actual (2026-B)
+              Volver a ciclo actual ({CURRENT_CYCLE})
             </button>
           )}
           <button
@@ -70,7 +309,7 @@ export function ScheduledSubjectsPage() {
             Selecciona el calendario escolar que deseas visualizar:
           </p>
           <div className="flex flex-wrap gap-2">
-            {AVAILABLE_CYCLES.map((cycle) => (
+            {availableCycles.map((cycle) => (
               <button
                 key={cycle.value}
                 type="button"
@@ -88,31 +327,66 @@ export function ScheduledSubjectsPage() {
         </div>
       )}
 
-      {/* Weekly Schedule Grid */}
-      <section className="space-y-3">
-        <h2 className="text-base sm:text-lg font-extrabold text-gray-950">
-          Horario semanal ({selectedCycle})
-        </h2>
-        <ScheduleGrid items={enrollments} />
-      </section>
-
-      {/* Detailed Enrolled Sections */}
-      <section className="space-y-3">
-        <h2 className="text-base sm:text-lg font-extrabold text-gray-950">
-          Detalle de secciones inscritas
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {enrollments.map((item) => (
-            <SubjectCard
-              key={item.enrollment.id}
-              subject={item.subject}
-              section={item.section}
-              professor={item.professor}
-              statusBadge={isCurrentCycle ? 'Inscrita' : 'Cursada'}
-            />
-          ))}
+      {isLoading ? (
+        <div className="bg-white rounded-2xl border border-amber-200 p-10 shadow-sm flex flex-col items-center justify-center gap-3 text-gray-600">
+          <Loader2 className="w-6 h-6 animate-spin text-[#F59E0B]" />
+          <p className="text-sm font-semibold">Cargando tus materias agendadas...</p>
         </div>
-      </section>
+      ) : errorMessage ? (
+        <div
+          role="alert"
+          className="bg-red-50 border border-red-200 rounded-2xl p-6 text-center space-y-3"
+        >
+          <div className="inline-flex items-center gap-2 text-sm font-bold text-red-800">
+            <AlertTriangle className="w-4 h-4 text-red-600 shrink-0" />
+            <span>{errorMessage}</span>
+          </div>
+          <div>
+            <button
+              type="button"
+              onClick={handleRetry}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-extrabold bg-red-600 hover:bg-red-700 text-white transition cursor-pointer"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+              <span>Reintentar</span>
+            </button>
+          </div>
+        </div>
+      ) : (
+        <>
+          {/* Weekly Schedule Grid */}
+          <section className="space-y-3">
+            <h2 className="text-base sm:text-lg font-extrabold text-gray-950">
+              Horario semanal ({selectedCycle})
+            </h2>
+            <ScheduleGrid items={enrollments} />
+          </section>
+
+          {/* Detailed Enrolled Sections */}
+          <section className="space-y-3">
+            <h2 className="text-base sm:text-lg font-extrabold text-gray-950">
+              Detalle de secciones inscritas
+            </h2>
+            {enrollments.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {enrollments.map((item) => (
+                  <SubjectCard
+                    key={item.enrollment.id}
+                    subject={item.subject}
+                    section={item.section}
+                    professor={item.professor}
+                    statusBadge={isCurrentCycle ? 'Inscrita' : 'Cursada'}
+                  />
+                ))}
+              </div>
+            ) : (
+              <div className="bg-white/90 rounded-2xl border border-amber-200 p-6 text-center text-sm font-semibold text-gray-600">
+                No tienes materias inscritas en el ciclo {selectedCycle}.
+              </div>
+            )}
+          </section>
+        </>
+      )}
     </div>
   );
 }
