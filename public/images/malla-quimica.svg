@@ -1,0 +1,779 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1820 1200" width="100%" height="100%" style="font-family: Arial, Helvetica, sans-serif; background-color: #ffffff;">
+  <defs>
+    <style>
+      .grid-line { stroke: #cbd5e1; stroke-width: 1; }
+      .sem-num { font-size: 30px; font-weight: bold; fill: #94a3b8; text-anchor: middle; }
+      .col-let { font-size: 16px; font-weight: bold; fill: #94a3b8; text-anchor: middle; }
+      .card-bg { fill: #ffffff; stroke: #334155; stroke-width: 1; }
+      .card-solid { fill: #ffffff; stroke: #0f172a; stroke-width: 1.5; }
+      .title-txt { font-size: 8px; font-weight: bold; fill: #0f172a; text-anchor: middle; }
+      .badge-dark { fill: #0f172a; }
+      .badge-gray { fill: #cbd5e1; }
+      .badge-txt-w { font-size: 8.5px; font-weight: bold; fill: #ffffff; text-anchor: middle; }
+      .badge-txt-d { font-size: 8.5px; font-weight: bold; fill: #0f172a; text-anchor: middle; }
+      .legend-txt { font-size: 10px; font-weight: bold; fill: #ffffff; }
+    </style>
+
+    
+    
+    <pattern id="pat-mod1" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#84cc16" stroke-width="2.5" />
+    </pattern>
+    
+    <pattern id="pat-mod2" width="6" height="5" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="2.5" x2="6" y2="2.5" stroke="#a21caf" stroke-width="2.5" />
+    </pattern>
+    
+    <pattern id="pat-mod3" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#eab308" />
+    </pattern>
+    
+    <pattern id="pat-mod4" width="4" height="6" patternUnits="userSpaceOnUse">
+      <line x1="2" y1="0" x2="2" y2="6" stroke="#64748b" stroke-width="1.8" />
+    </pattern>
+    
+    <pattern id="pat-opt" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#0d9488" stroke-width="2" />
+    </pattern>
+  </defs>
+
+  
+  <g transform="translate(20, 15)">
+    <rect x="0" y="0" width="52" height="62" rx="6" fill="#1e3a8a" stroke="#d97706" stroke-width="2" />
+    <text x="26" y="36" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">UDG</text>
+    <text x="64" y="25" font-size="18" font-family="Georgia, serif" fill="#0f172a">UNIVERSIDAD DE</text>
+    <text x="64" y="48" font-size="22" font-family="Georgia, serif" fill="#0f172a">GUADALAJARA</text>
+    <text x="64" y="60" font-size="8.5" fill="#475569">Red Universitaria e Institución Benemérita de Jalisco</text>
+
+    <g transform="translate(330, 8)">
+      <text x="90" y="32" font-size="36" font-weight="bold" fill="#1d63b8" text-anchor="middle">CUCEI</text>
+      <line x1="0" y1="38" x2="180" y2="38" stroke="#0f172a" stroke-width="1" />
+      <text x="90" y="48" font-size="7" font-weight="bold" fill="#0f172a" text-anchor="middle">CENTRO UNIVERSITARIO DE</text>
+      <text x="90" y="56" font-size="7" font-weight="bold" fill="#0f172a" text-anchor="middle">CIENCIAS EXACTAS E INGENIERÍAS</text>
+    </g>
+
+    <g transform="translate(860, 14)">
+      <text x="240" y="22" font-size="16" font-weight="bold" fill="#475569" text-anchor="end">INGENIERÍA</text>
+      <text x="240" y="44" font-size="20" font-weight="bold" fill="#1e293b" text-anchor="end">QUÍMICA</text>
+    </g>
+
+    <rect x="1120" y="22" width="460" height="28" fill="#0f172a" />
+    <text x="1350" y="41" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">MAPA CURRICULAR DE LA CARRERA</text>
+
+    <rect x="1590" y="22" width="185" height="28" fill="#e2e8f0" />
+    <text x="1682" y="41" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">PLAN MODULAR</text>
+  </g>
+
+  
+  <g transform="translate(55, 95)">
+    
+    <text x="108" y="15" class="col-let">A</text>
+    <text x="324" y="15" class="col-let">B</text>
+    <text x="540" y="15" class="col-let">C</text>
+    <text x="756" y="15" class="col-let">D</text>
+    <text x="972" y="15" class="col-let">E</text>
+    <text x="1188" y="15" class="col-let">F</text>
+    <text x="1404" y="15" class="col-let">G</text>
+    <text x="1620" y="15" class="col-let">H</text>
+
+    <g transform="translate(0, 22)">
+      
+      <line x1="0" y1="0" x2="0" y2="960" class="grid-line" />
+      <line x1="216" y1="0" x2="216" y2="960" class="grid-line" />
+      <line x1="432" y1="0" x2="432" y2="960" class="grid-line" />
+      <line x1="648" y1="0" x2="648" y2="960" class="grid-line" />
+      <line x1="864" y1="0" x2="864" y2="960" class="grid-line" />
+      <line x1="1080" y1="0" x2="1080" y2="960" class="grid-line" />
+      <line x1="1296" y1="0" x2="1296" y2="960" class="grid-line" />
+      <line x1="1512" y1="0" x2="1512" y2="960" class="grid-line" />
+      <line x1="1728" y1="0" x2="1728" y2="960" class="grid-line" />
+
+      
+      <line x1="0" y1="0" x2="1728" y2="0" class="grid-line" /><text x="-25" y="70" class="sem-num">1</text>
+      <line x1="0" y1="120" x2="1728" y2="120" class="grid-line" /><text x="-25" y="190" class="sem-num">2</text>
+      <line x1="0" y1="240" x2="1728" y2="240" class="grid-line" /><text x="-25" y="310" class="sem-num">3</text>
+      <line x1="0" y1="360" x2="1728" y2="360" class="grid-line" /><text x="-25" y="430" class="sem-num">4</text>
+      <line x1="0" y1="480" x2="1728" y2="480" class="grid-line" /><text x="-25" y="550" class="sem-num">5</text>
+      <line x1="0" y1="600" x2="1728" y2="600" class="grid-line" /><text x="-25" y="670" class="sem-num">6</text>
+      <line x1="0" y1="720" x2="1728" y2="720" class="grid-line" /><text x="-25" y="790" class="sem-num">7</text>
+      <line x1="0" y1="840" x2="1728" y2="840" class="grid-line" /><text x="-25" y="910" class="sem-num">8</text>
+      <line x1="0" y1="960" x2="1728" y2="960" class="grid-line" />
+
+      
+      
+      <g transform="translate(18, 16)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod1)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="42" class="title-txt">QUÍMICA GENERAL I</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">9c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">6H</text>
+      </g>
+
+      
+      <g transform="translate(234, 16)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod1)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="36" class="title-txt">PROBABILIDAD Y</text><text x="77" y="48" class="title-txt">ESTADÍSTICA</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">7c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">3H</text>
+      </g>
+
+      
+      <g transform="translate(450, 16)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod1)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="42" class="title-txt">PRECÁLCULO</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">8c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">5H</text>
+      </g>
+
+      
+      <g transform="translate(666, 16)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod1)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="32" class="title-txt">ELEMENTOS DE DISEÑO</text><text x="77" y="42" class="title-txt">DE EQUIPO DE</text><text x="77" y="52" class="title-txt">PROCESOS QUÍMICOS</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">7c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">4H</text>
+      </g>
+
+      
+      <g transform="translate(882, 16)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod2)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="32" class="title-txt">LABORATORIO DE</text><text x="77" y="42" class="title-txt">QUÍMICA</text><text x="77" y="52" class="title-txt">PARA INGENIEROS</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">3c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">3H</text>
+      </g>
+
+      
+      <g transform="translate(1098, 16)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod4)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="28" class="title-txt">SEMINARIO DE</text><text x="77" y="38" class="title-txt">INDUCCIÓN PARA</text><text x="77" y="48" class="title-txt">INGENIEROS</text><text x="77" y="58" class="title-txt">QUÍMICOS</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">2c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">2H</text>
+      </g>
+
+      
+      <g transform="translate(1314, 16)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-opt)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="32" class="title-txt">OPTATIVA ABIERTA</text><text x="77" y="42" class="title-txt">DE FORMACIÓN</text><text x="77" y="52" class="title-txt">INTEGRAL</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">-</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">-</text>
+      </g>
+
+      
+      
+      <g transform="translate(18, 126)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">2-B</text>
+        <rect x="0" y="16" width="180" height="78" fill="url(#pat-mod1)" /><rect x="0" y="16" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="30" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="58" class="title-txt">MECÁNICA</text>
+        <rect x="148" y="24" width="26" height="24" class="badge-dark" /><text x="161" y="40" class="badge-txt-w">5c</text>
+        <rect x="148" y="62" width="26" height="24" class="badge-gray" /><text x="161" y="78" class="badge-txt-d">2H</text>
+      </g>
+
+      
+      <g transform="translate(234, 126)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">2-A</text>
+        <rect x="0" y="16" width="180" height="78" fill="url(#pat-mod1)" /><rect x="0" y="16" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="30" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="52" class="title-txt">LABORATORIO DE</text><text x="77" y="64" class="title-txt">MECÁNICA</text>
+        <rect x="148" y="24" width="26" height="24" class="badge-dark" /><text x="161" y="40" class="badge-txt-w">2c</text>
+        <rect x="148" y="62" width="26" height="24" class="badge-gray" /><text x="161" y="78" class="badge-txt-d">2H</text>
+      </g>
+
+      
+      <g transform="translate(450, 126)">
+        <rect x="0" y="16" width="180" height="78" fill="url(#pat-mod1)" /><rect x="0" y="16" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="30" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="58" class="title-txt">QUÍMICA GENERAL II</text>
+        <rect x="148" y="24" width="26" height="24" class="badge-dark" /><text x="161" y="40" class="badge-txt-w">9c</text>
+        <rect x="148" y="62" width="26" height="24" class="badge-gray" /><text x="161" y="78" class="badge-txt-d">6H</text>
+        <rect x="92" y="94" width="62" height="14" class="badge-gray" /><text x="123" y="104" class="badge-txt-d">1-A</text>
+        <rect x="156" y="94" width="24" height="14" class="badge-dark" /><text x="168" y="104" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(666, 126)">
+        <rect x="0" y="16" width="180" height="78" fill="url(#pat-mod1)" /><rect x="0" y="16" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="30" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="58" class="title-txt">ÁLGEBRA LINEAL</text>
+        <rect x="148" y="24" width="26" height="24" class="badge-dark" /><text x="161" y="40" class="badge-txt-w">8c</text>
+        <rect x="148" y="62" width="26" height="24" class="badge-gray" /><text x="161" y="78" class="badge-txt-d">4H</text>
+      </g>
+
+      
+      <g transform="translate(882, 126)">
+        <rect x="0" y="16" width="180" height="78" fill="url(#pat-mod1)" /><rect x="0" y="16" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="30" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="48" class="title-txt">CÁLCULO</text><text x="77" y="58" class="title-txt">DIFERENCIAL</text><text x="77" y="68" class="title-txt">E INTEGRAL</text>
+        <rect x="148" y="24" width="26" height="24" class="badge-dark" /><text x="161" y="40" class="badge-txt-w">8c</text>
+        <rect x="148" y="62" width="26" height="24" class="badge-gray" /><text x="161" y="78" class="badge-txt-d">5H</text>
+      </g>
+
+      
+      <g transform="translate(1098, 126)">
+        <rect x="0" y="16" width="180" height="78" fill="url(#pat-mod1)" /><rect x="0" y="16" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="30" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="52" class="title-txt">QUÍMICA</text><text x="77" y="64" class="title-txt">ORGÁNICA I</text>
+        <rect x="148" y="24" width="26" height="24" class="badge-dark" /><text x="161" y="40" class="badge-txt-w">9c</text>
+        <rect x="148" y="62" width="26" height="24" class="badge-gray" /><text x="161" y="78" class="badge-txt-d">5H</text>
+        <rect x="92" y="94" width="62" height="14" class="badge-gray" /><text x="123" y="104" class="badge-txt-d">1-A</text>
+        <rect x="156" y="94" width="24" height="14" class="badge-dark" /><text x="168" y="104" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(1314, 126)">
+        <rect x="0" y="16" width="180" height="78" fill="url(#pat-mod4)" /><rect x="0" y="16" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="30" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="48" class="title-txt">INTRODUCCIÓN</text><text x="77" y="58" class="title-txt">A LA INGENIERÍA</text><text x="77" y="68" class="title-txt">AMBIENTAL</text>
+        <rect x="148" y="24" width="26" height="24" class="badge-dark" /><text x="161" y="40" class="badge-txt-w">5c</text>
+        <rect x="148" y="62" width="26" height="24" class="badge-gray" /><text x="161" y="78" class="badge-txt-d">2H</text>
+      </g>
+
+      
+      
+      <g transform="translate(18, 256)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod1)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="36" class="title-txt">ELECTRICIDAD Y</text><text x="77" y="48" class="title-txt">MAGNETISMO</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">6c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">3H</text>
+      </g>
+
+      
+      <g transform="translate(234, 256)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod1)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="36" class="title-txt">BALANCES DE</text><text x="77" y="48" class="title-txt">MATERIA Y ENERGÍA</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">11c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">5H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">2-C</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(450, 256)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod2)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="36" class="title-txt">FISICOQUÍMICA</text><text x="77" y="48" class="title-txt">PARA INGENIEROS I</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">8c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">4H</text>
+      </g>
+
+      
+      <g transform="translate(666, 256)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod2)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="32" class="title-txt">MATEMÁTICAS</text><text x="77" y="42" class="title-txt">APLICADAS A LA</text><text x="77" y="52" class="title-txt">INGENIERÍA QUÍMICA I</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">8c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">4H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">2-E</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(882, 256)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod2)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="36" class="title-txt">QUÍMICA</text><text x="77" y="48" class="title-txt">ORGÁNICA II</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">9c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">5H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">2-F</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(1098, 256)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod4)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="32" class="title-txt">MÓDULO DE</text><text x="77" y="42" class="title-txt">AVANCE DEL</text><text x="77" y="52" class="title-txt">PROYECTO I</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">2c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">2H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">2-C</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(1314, 256)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-opt)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="32" class="title-txt">OPTATIVA ABIERTA</text><text x="77" y="42" class="title-txt">DE FORMACIÓN</text><text x="77" y="52" class="title-txt">INTEGRAL</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">-</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">-</text>
+      </g>
+
+      
+      
+      <g transform="translate(18, 376)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod2)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="36" class="title-txt">FISICOQUÍMICA</text><text x="77" y="48" class="title-txt">PARA INGENIEROS II</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">8c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">4H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">3-C</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(234, 376)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod2)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="36" class="title-txt">TERMODINÁMICA</text><text x="77" y="48" class="title-txt">QUÍMICA APLICADA</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">11c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">5H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">3-C</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(450, 376)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod2)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="32" class="title-txt">MATEMÁTICAS</text><text x="77" y="42" class="title-txt">APLICADAS A LA</text><text x="77" y="52" class="title-txt">INGENIERÍA QUÍMICA II</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">9c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">4H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">3-D</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(666, 376)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod2)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="32" class="title-txt">INTRODUCCIÓN</text><text x="77" y="42" class="title-txt">A LOS FENÓMENOS</text><text x="77" y="52" class="title-txt">DE TRANSPORTE</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">9c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">4H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">3-B 3-D</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(882, 376)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod2)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="28" class="title-txt">LABORATORIO DE</text><text x="77" y="38" class="title-txt">ANÁLISIS QUÍMICO</text><text x="77" y="48" class="title-txt">INSTRUMENTAL PARA</text><text x="77" y="58" class="title-txt">INGENIEROS</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">8c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">5H</text>
+      </g>
+
+      
+      <g transform="translate(1098, 376)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod4)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="32" class="title-txt">MÓDULO DE</text><text x="77" y="42" class="title-txt">AVANCE DEL</text><text x="77" y="52" class="title-txt">PROYECTO II</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">2c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">2H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">3-F</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(1314, 376)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-opt)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="36" class="title-txt">OPTATIVA ABIERTA</text><text x="77" y="48" class="title-txt">DE TECNOLOGÍA</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">-</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">-</text>
+      </g>
+
+      
+      <g transform="translate(1530, 376)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-opt)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="32" class="title-txt">OPTATIVA ABIERTA</text><text x="77" y="42" class="title-txt">DE FORMACIÓN</text><text x="77" y="52" class="title-txt">INTEGRAL</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">-</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">-</text>
+      </g>
+
+      
+      
+      <g transform="translate(18, 496)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod3)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="32" class="title-txt">MATEMÁTICAS</text><text x="77" y="42" class="title-txt">APLICADAS A LA</text><text x="77" y="52" class="title-txt">INGENIERÍA QUÍMICA III</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">9c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">4H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">4-C</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(234, 496)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod3)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="42" class="title-txt">MECÁNICA DE FLUIDOS</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">9c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">4H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">4-D</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(450, 484)">
+        <rect x="0" y="0" width="24" height="12" class="badge-dark" /><text x="12" y="9" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="12" class="badge-gray" /><text x="54" y="9" class="badge-txt-d">5-B</text>
+        <rect x="0" y="12" width="180" height="78" fill="url(#pat-mod3)" /><rect x="0" y="12" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="26" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="48" class="title-txt">LABORATORIO DE</text><text x="77" y="58" class="title-txt">MECÁNICA DE FLUIDOS</text>
+        <rect x="148" y="20" width="26" height="24" class="badge-dark" /><text x="161" y="36" class="badge-txt-w">2c</text>
+        <rect x="148" y="58" width="26" height="24" class="badge-gray" /><text x="161" y="74" class="badge-txt-d">2H</text>
+      </g>
+
+      
+      <g transform="translate(666, 496)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod3)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="32" class="title-txt">MANEJO Y SEPARACIÓN</text><text x="77" y="42" class="title-txt">MECÁNICA DE MATERIALES</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">9c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">4H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">4-D</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(882, 484)">
+        <rect x="0" y="0" width="24" height="12" class="badge-dark" /><text x="12" y="9" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="12" class="badge-gray" /><text x="54" y="9" class="badge-txt-d">5-D</text>
+        <rect x="0" y="12" width="180" height="78" fill="url(#pat-mod3)" /><rect x="0" y="12" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="26" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="44" class="title-txt" style="font-size:7px;">LABORATORIO DE</text><text x="77" y="52" class="title-txt" style="font-size:7px;">MANEJO Y SEPARACIÓN</text><text x="77" y="60" class="title-txt" style="font-size:7px;">MECÁNICA DE</text><text x="77" y="68" class="title-txt" style="font-size:7px;">MATERIALES</text>
+        <rect x="148" y="20" width="26" height="24" class="badge-dark" /><text x="161" y="36" class="badge-txt-w">2c</text>
+        <rect x="148" y="58" width="26" height="24" class="badge-gray" /><text x="161" y="74" class="badge-txt-d">2H</text>
+      </g>
+
+      
+      <g transform="translate(1098, 496)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod4)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="32" class="title-txt">ADMINISTRACIÓN</text><text x="77" y="42" class="title-txt">DE RECURSOS</text><text x="77" y="52" class="title-txt">HUMANOS</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">6c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">3H</text>
+      </g>
+
+      
+      <g transform="translate(1314, 496)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod4)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="36" class="title-txt">INTRODUCCIÓN A</text><text x="77" y="48" class="title-txt">LA BIOTECNOLOGÍA</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">7c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">4H</text>
+      </g>
+
+      
+      <g transform="translate(1530, 496)">
+        <rect x="0" y="0" width="150" height="78" fill="url(#pat-opt)" /><rect x="0" y="0" width="150" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="75" y="36" class="title-txt">ESPECIALIZANTE</text><text x="75" y="48" class="title-txt">SELECTIVA</text>
+      </g>
+
+      
+      
+      <g transform="translate(18, 616)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod3)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="36" class="title-txt">CINÉTICA QUÍMICA</text><text x="77" y="48" class="title-txt">Y CATÁLISIS</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">9c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">4H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">4-B</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(234, 616)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod3)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="42" class="title-txt">TRANSFERENCIA DE MASA</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">9c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">4H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">4-D</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(450, 604)">
+        <rect x="0" y="0" width="24" height="12" class="badge-dark" /><text x="12" y="9" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="12" class="badge-gray" /><text x="54" y="9" class="badge-txt-d">6-B</text>
+        <rect x="0" y="12" width="180" height="78" fill="url(#pat-mod3)" /><rect x="0" y="12" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="26" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="48" class="title-txt">LABORATORIO DE</text><text x="77" y="58" class="title-txt">TRANSFERENCIA DE MASA</text>
+        <rect x="148" y="20" width="26" height="24" class="badge-dark" /><text x="161" y="36" class="badge-txt-w">2c</text>
+        <rect x="148" y="58" width="26" height="24" class="badge-gray" /><text x="161" y="74" class="badge-txt-d">2H</text>
+      </g>
+
+      
+      <g transform="translate(666, 616)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod3)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="36" class="title-txt">TRANSFERENCIA</text><text x="77" y="48" class="title-txt">DE CALOR</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">6c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">4H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">4-D</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(882, 604)">
+        <rect x="0" y="0" width="24" height="12" class="badge-dark" /><text x="12" y="9" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="12" class="badge-gray" /><text x="54" y="9" class="badge-txt-d">6-D</text>
+        <rect x="0" y="12" width="180" height="78" fill="url(#pat-mod3)" /><rect x="0" y="12" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="26" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="48" class="title-txt">LABORATORIO DE</text><text x="77" y="58" class="title-txt">TRANSFERENCIA DE CALOR</text>
+        <rect x="148" y="20" width="26" height="24" class="badge-dark" /><text x="161" y="36" class="badge-txt-w">2c</text>
+        <rect x="148" y="58" width="26" height="24" class="badge-gray" /><text x="161" y="74" class="badge-txt-d">2H</text>
+      </g>
+
+      
+      <g transform="translate(1098, 616)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod4)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="32" class="title-txt">MÓDULO DE</text><text x="77" y="42" class="title-txt">AVANCE DEL</text><text x="77" y="52" class="title-txt">PROYECTO III</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">2c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">2H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">4-F</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(1314, 616)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod4)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="36" class="title-txt">ÉTICA DE LA</text><text x="77" y="48" class="title-txt">INDUSTRIA</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">7c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">3H</text>
+      </g>
+
+      
+      <g transform="translate(1530, 616)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod4)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="32" class="title-txt">SEGURIDAD DE</text><text x="77" y="42" class="title-txt">PROCESOS Y</text><text x="77" y="52" class="title-txt">PREVENCIÓN DE</text><text x="77" y="60" class="title-txt">PÉRDIDAS</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">7c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">3H</text>
+        <rect x="72" y="78" width="82" height="14" class="badge-gray" /><text x="113" y="88" class="badge-txt-d">250 CRÉDITOS</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      
+      <g transform="translate(18, 736)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod3)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="42" class="title-txt">PROCESOS DE SEPARACIÓN I</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">7c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">4H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">6-B</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(234, 736)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod3)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="36" class="title-txt">ANÁLISIS DE REACTORES</text><text x="77" y="48" class="title-txt">QUÍMICOS</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">11c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">5H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">6-A</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(450, 724)">
+        <rect x="0" y="0" width="24" height="12" class="badge-dark" /><text x="12" y="9" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="12" class="badge-gray" /><text x="54" y="9" class="badge-txt-d">7-B</text>
+        <rect x="0" y="12" width="180" height="78" fill="url(#pat-mod3)" /><rect x="0" y="12" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="26" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="48" class="title-txt">LABORATORIO DE</text><text x="77" y="58" class="title-txt">REACTORES QUÍMICOS</text>
+        <rect x="148" y="20" width="26" height="24" class="badge-dark" /><text x="161" y="36" class="badge-txt-w">2c</text>
+        <rect x="148" y="58" width="26" height="24" class="badge-gray" /><text x="161" y="74" class="badge-txt-d">2H</text>
+      </g>
+
+      
+      <g transform="translate(666, 736)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod3)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="36" class="title-txt">DISEÑO DE EQUIPO</text><text x="77" y="48" class="title-txt">DE PROCESOS QUÍMICOS</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">6c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">3H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">6-D</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(882, 736)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod4)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="28" class="title-txt" style="font-size:7px;">SISTEMAS DE</text><text x="77" y="36" class="title-txt" style="font-size:7px;">EXCELENCIA Y</text><text x="77" y="44" class="title-txt" style="font-size:7px;">NORMATIVIDAD EN</text><text x="77" y="52" class="title-txt" style="font-size:7px;">INGENIERÍA QUÍMICA</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">6c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">3H</text>
+        <rect x="72" y="78" width="82" height="14" class="badge-gray" /><text x="113" y="88" class="badge-txt-d">200 CRÉDITOS</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(1098, 736)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod4)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="32" class="title-txt">MÓDULO DE</text><text x="77" y="42" class="title-txt">AVANCE DEL</text><text x="77" y="52" class="title-txt">PROYECTO IV</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">2c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">2H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">6-F</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(1314, 736)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod4)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="32" class="title-txt">MODELO DINÁMICO</text><text x="77" y="42" class="title-txt">Y OPTIMIZACIÓN DE</text><text x="77" y="52" class="title-txt">PROCESOS</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">6c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">3H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">4-C</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(1530, 736)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-opt)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="36" class="title-txt">OPTATIVA ABIERTA</text><text x="77" y="48" class="title-txt">DE TECNOLOGÍA</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">-</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">-</text>
+      </g>
+
+      
+      
+      <g transform="translate(18, 856)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod3)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="42" class="title-txt">PROCESOS DE SEPARACIÓN II</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">7c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">4H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">7-A</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(234, 844)">
+        <rect x="0" y="0" width="24" height="12" class="badge-dark" /><text x="12" y="9" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="12" class="badge-gray" /><text x="54" y="9" class="badge-txt-d">7-A</text>
+        <rect x="0" y="12" width="180" height="78" fill="url(#pat-mod3)" /><rect x="0" y="12" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="26" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="48" class="title-txt">LABORATORIO DE</text><text x="77" y="58" class="title-txt">PROCESOS DE SEPARACIÓN</text>
+        <rect x="148" y="20" width="26" height="24" class="badge-dark" /><text x="161" y="36" class="badge-txt-w">2c</text>
+        <rect x="148" y="58" width="26" height="24" class="badge-gray" /><text x="161" y="74" class="badge-txt-d">2H</text>
+      </g>
+
+      
+      <g transform="translate(450, 856)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod4)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="42" class="title-txt">CONTROL DE PROCESOS</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">8c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">4H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">7-G</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(666, 844)">
+        <rect x="0" y="0" width="24" height="12" class="badge-dark" /><text x="12" y="9" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="12" class="badge-gray" /><text x="54" y="9" class="badge-txt-d">8-C</text>
+        <rect x="0" y="12" width="180" height="78" fill="url(#pat-mod4)" /><rect x="0" y="12" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="26" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="44" class="title-txt">LABORATORIO DE</text><text x="77" y="53" class="title-txt">CONTROL DE</text><text x="77" y="62" class="title-txt">PROCESOS</text>
+        <rect x="148" y="20" width="26" height="24" class="badge-dark" /><text x="161" y="36" class="badge-txt-w">2c</text>
+        <rect x="148" y="58" width="26" height="24" class="badge-gray" /><text x="161" y="74" class="badge-txt-d">2H</text>
+      </g>
+
+      
+      <g transform="translate(882, 856)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod4)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="36" class="title-txt">DISEÑO DE PLANTAS</text><text x="77" y="48" class="title-txt">Y PROCESOS</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">8c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">4H</text>
+        <rect x="72" y="78" width="82" height="14" class="badge-gray" /><text x="113" y="88" class="badge-txt-d">7-A 7-D</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(1098, 856)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod4)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="36" class="title-txt">INGENIERÍA DE</text><text x="77" y="48" class="title-txt">SERVICIOS</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">5c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">2H</text>
+        <rect x="92" y="78" width="62" height="14" class="badge-gray" /><text x="123" y="88" class="badge-txt-d">7-D</text>
+        <rect x="156" y="78" width="24" height="14" class="badge-dark" /><text x="168" y="88" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(1314, 856)">
+        <rect x="0" y="0" width="180" height="78" fill="url(#pat-mod4)" /><rect x="0" y="0" width="180" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="16" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="77" y="36" class="title-txt">INGENIERÍA</text><text x="77" y="48" class="title-txt">ECONÓMICA</text>
+        <rect x="148" y="8" width="26" height="24" class="badge-dark" /><text x="161" y="24" class="badge-txt-w">8c</text>
+        <rect x="148" y="46" width="26" height="24" class="badge-gray" /><text x="161" y="62" class="badge-txt-d">4H</text>
+      </g>
+
+      
+      <g transform="translate(1530, 856)">
+        <rect x="0" y="0" width="150" height="78" fill="url(#pat-opt)" /><rect x="0" y="0" width="150" height="78" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="14" width="122" height="50" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="75" y="36" class="title-txt">ESPECIALIZANTE</text><text x="75" y="48" class="title-txt">SELECTIVA</text>
+      </g>
+    </g>
+  </g>
+
+  
+  <g transform="translate(55, 1100)">
+    <rect x="0" y="0" width="1728" height="46" fill="#0f172a" />
+    <text x="12" y="28" font-size="13" font-weight="bold" fill="#ffffff">MÓDULOS:</text>
+
+    
+    <rect x="92" y="6" width="76" height="22" fill="url(#pat-mod1)" stroke="#ffffff" stroke-width="0.8" />
+    <text x="130" y="40" font-size="8.5" font-weight="bold" fill="#ffffff" text-anchor="middle">MÓDULO 1</text>
+    <text x="174" y="20" font-size="8.5" fill="#ffffff">Fundamentos de Procesos</text>
+    <text x="174" y="31" font-size="8.5" fill="#ffffff">de Transformación</text>
+
+    
+    <rect x="305" y="6" width="76" height="22" fill="url(#pat-mod2)" stroke="#ffffff" stroke-width="0.8" />
+    <text x="343" y="40" font-size="8.5" font-weight="bold" fill="#ffffff" text-anchor="middle">MÓDULO 2</text>
+    <text x="387" y="20" font-size="8.5" fill="#ffffff">Fenomenología de Procesos</text>
+    <text x="387" y="31" font-size="8.5" fill="#ffffff">de Transformación</text>
+
+    
+    <rect x="520" y="6" width="76" height="22" fill="url(#pat-mod3)" stroke="#ffffff" stroke-width="0.8" />
+    <text x="558" y="40" font-size="8.5" font-weight="bold" fill="#ffffff" text-anchor="middle">MÓDULO 3</text>
+    <text x="602" y="20" font-size="8.5" fill="#ffffff">Procesos de</text>
+    <text x="602" y="31" font-size="8.5" fill="#ffffff">Transformación Básicos</text>
+
+    
+    <rect x="720" y="6" width="76" height="22" fill="url(#pat-mod4)" stroke="#ffffff" stroke-width="0.8" />
+    <text x="758" y="40" font-size="8.5" font-weight="bold" fill="#ffffff" text-anchor="middle">MÓDULO 4</text>
+    <text x="802" y="20" font-size="8.5" fill="#ffffff">Sistemas de Procesos</text>
+    <text x="802" y="31" font-size="8.5" fill="#ffffff">de Transformación</text>
+
+    
+    <text x="1080" y="28" font-size="11" font-weight="bold" fill="#ffffff">Simbología:</text>
+
+    <rect x="1158" y="13" width="24" height="16" fill="#ffffff" /><text x="1170" y="24" font-size="8.5" font-weight="bold" fill="#0f172a" text-anchor="middle">SM</text>
+    <text x="1188" y="25" font-size="9.5" fill="#ffffff">Simultáneo o posterior</text>
+
+    <rect x="1310" y="13" width="24" height="16" fill="#ffffff" /><text x="1322" y="24" font-size="8.5" font-weight="bold" fill="#0f172a" text-anchor="middle">PR</text>
+    <text x="1340" y="25" font-size="9.5" fill="#ffffff">Pre-requisito</text>
+
+    <rect x="1420" y="10" width="24" height="24" fill="#ffffff" /><text x="1432" y="27" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">C</text>
+    <text x="1450" y="25" font-size="9.5" fill="#ffffff">Créditos</text>
+
+    <rect x="1505" y="10" width="24" height="24" fill="#cbd5e1" /><text x="1517" y="27" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">H</text>
+    <text x="1535" y="25" font-size="9.5" fill="#ffffff">Horas</text>
+
+    <text x="1715" y="28" font-size="11" font-weight="bold" fill="#ffffff" text-anchor="end">JUNIO 2015</text>
+  </g>
+</svg>
