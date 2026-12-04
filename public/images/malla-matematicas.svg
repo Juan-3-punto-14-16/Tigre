@@ -1,0 +1,878 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1820 1350" width="100%" height="100%" style="font-family: Arial, Helvetica, sans-serif; background-color: #ffffff;">
+  <defs>
+    <style>
+      .grid-line { stroke: #cbd5e1; stroke-width: 1; }
+      .sem-num { font-size: 28px; font-weight: bold; fill: #94a3b8; text-anchor: middle; }
+      .col-let { font-size: 16px; font-weight: bold; fill: #94a3b8; text-anchor: middle; }
+      .card-bg { fill: #ffffff; stroke: #334155; stroke-width: 1; }
+      .card-solid { fill: #ffffff; stroke: #0f172a; stroke-width: 1.5; }
+      .title-txt { font-size: 8.5px; font-weight: bold; fill: #0f172a; text-anchor: middle; }
+      .badge-dark { fill: #0f172a; }
+      .badge-gray { fill: #cbd5e1; }
+      .badge-txt-w { font-size: 8px; font-weight: bold; fill: #ffffff; text-anchor: middle; }
+      .badge-txt-d { font-size: 8px; font-weight: bold; fill: #0f172a; text-anchor: middle; }
+      .code-txt { font-size: 8px; font-weight: bold; fill: #ffffff; }
+      .legend-title { font-size: 12px; font-weight: bold; fill: #0f172a; }
+      .legend-txt { font-size: 10px; font-weight: bold; fill: #1e293b; }
+    </style>
+
+    
+    
+    <pattern id="pat-soporte" width="6" height="4" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="2" x2="6" y2="2" stroke="#64748b" stroke-width="1.5" />
+    </pattern>
+    
+    <pattern id="pat-algebra" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="6" stroke="#65a30d" stroke-width="2.5" />
+    </pattern>
+    
+    <pattern id="pat-geometria" width="6" height="6" patternUnits="userSpaceOnUse">
+      <path d="M 6 0 L 0 0 0 6" fill="none" stroke="#9d174d" stroke-width="1.5" />
+    </pattern>
+    
+    <pattern id="pat-calculo" width="4" height="6" patternUnits="userSpaceOnUse">
+      <line x1="2" y1="0" x2="2" y2="6" stroke="#334155" stroke-width="1.8" />
+    </pattern>
+    
+    <pattern id="pat-analisis" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#eab308" />
+    </pattern>
+    
+    <pattern id="pat-edo" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#0284c7" />
+    </pattern>
+    
+    <pattern id="pat-estadistica" width="6" height="6" patternUnits="userSpaceOnUse">
+      <rect width="6" height="6" fill="#78716c" />
+    </pattern>
+    
+    <pattern id="pat-numericos" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2.5" cy="2.5" r="1.5" fill="#0d9488" />
+    </pattern>
+  </defs>
+
+  
+  <g transform="translate(20, 15)">
+    <rect x="0" y="0" width="52" height="62" rx="6" fill="#1e3a8a" stroke="#d97706" stroke-width="2" />
+    <text x="26" y="36" fill="#fbbf24" font-size="11" font-weight="bold" text-anchor="middle">UDG</text>
+    <text x="64" y="25" font-size="18" font-family="Georgia, serif" fill="#0f172a">UNIVERSIDAD DE</text>
+    <text x="64" y="48" font-size="22" font-family="Georgia, serif" fill="#0f172a">GUADALAJARA</text>
+    <text x="64" y="60" font-size="8.5" fill="#475569">Red Universitaria e Institución Benemérita de Jalisco</text>
+
+    <g transform="translate(330, 8)">
+      <text x="90" y="32" font-size="36" font-weight="bold" fill="#1d63b8" text-anchor="middle">CUCEI</text>
+      <line x1="0" y1="38" x2="180" y2="38" stroke="#0f172a" stroke-width="1" />
+      <text x="90" y="48" font-size="7" font-weight="bold" fill="#0f172a" text-anchor="middle">CENTRO UNIVERSITARIO DE</text>
+      <text x="90" y="56" font-size="7" font-weight="bold" fill="#0f172a" text-anchor="middle">CIENCIAS EXACTAS E INGENIERÍAS</text>
+    </g>
+
+    <g transform="translate(950, 22)">
+      <text x="150" y="18" font-size="11" font-weight="bold" fill="#475569" text-anchor="end">LICENCIATURA EN</text>
+      <text x="150" y="34" font-size="16" font-weight="bold" fill="#1e293b" text-anchor="end">MATEMÁTICAS</text>
+    </g>
+
+    <rect x="1120" y="22" width="440" height="28" fill="#0f172a" />
+    <text x="1340" y="41" font-size="15" font-weight="bold" fill="#ffffff" text-anchor="middle">MAPA CURRICULAR DE LA CARRERA</text>
+
+    <rect x="1570" y="22" width="210" height="28" fill="#e2e8f0" />
+    <text x="1675" y="41" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">PLAN MODULAR</text>
+  </g>
+
+  
+  <g transform="translate(50, 100)">
+    
+    <text x="85" y="15" class="col-let">A</text>
+    <text x="260" y="15" class="col-let">B</text>
+    <text x="435" y="15" class="col-let">C</text>
+    <text x="610" y="15" class="col-let">D</text>
+    <text x="785" y="15" class="col-let">E</text>
+    <text x="960" y="15" class="col-let">F</text>
+    <text x="1135" y="15" class="col-let">G</text>
+    <text x="1310" y="15" class="col-let">H</text>
+
+    
+    <g transform="translate(0, 22)">
+      
+      <line x1="0" y1="0" x2="0" y2="1170" class="grid-line" />
+      <line x1="175" y1="0" x2="175" y2="1170" class="grid-line" />
+      <line x1="350" y1="0" x2="350" y2="1170" class="grid-line" />
+      <line x1="525" y1="0" x2="525" y2="1170" class="grid-line" />
+      <line x1="700" y1="0" x2="700" y2="1170" class="grid-line" />
+      <line x1="875" y1="0" x2="875" y2="1170" class="grid-line" />
+      <line x1="1050" y1="0" x2="1050" y2="1170" class="grid-line" />
+      <line x1="1225" y1="0" x2="1225" y2="1170" class="grid-line" />
+      <line x1="1400" y1="0" x2="1400" y2="1170" class="grid-line" />
+
+      
+      <line x1="0" y1="0" x2="1400" y2="0" class="grid-line" /><text x="-22" y="72" class="sem-num">1</text>
+      <line x1="0" y1="130" x2="1400" y2="130" class="grid-line" /><text x="-22" y="202" class="sem-num">2</text>
+      <line x1="0" y1="260" x2="1400" y2="260" class="grid-line" /><text x="-22" y="332" class="sem-num">3</text>
+      <line x1="0" y1="390" x2="1400" y2="390" class="grid-line" /><text x="-22" y="462" class="sem-num">4</text>
+      <line x1="0" y1="520" x2="1400" y2="520" class="grid-line" /><text x="-22" y="592" class="sem-num">5</text>
+      <line x1="0" y1="650" x2="1400" y2="650" class="grid-line" /><text x="-22" y="722" class="sem-num">6</text>
+      <line x1="0" y1="780" x2="1400" y2="780" class="grid-line" /><text x="-22" y="852" class="sem-num">7</text>
+      <line x1="0" y1="910" x2="1400" y2="910" class="grid-line" /><text x="-22" y="982" class="sem-num">8</text>
+      <line x1="0" y1="1040" x2="1400" y2="1040" class="grid-line" /><text x="-22" y="1112" class="sem-num">9</text>
+      <line x1="0" y1="1170" x2="1400" y2="1170" class="grid-line" />
+
+      
+      
+      <g transform="translate(12, 10)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">1-B</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-soporte)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="52" class="title-txt">FUNDAMENTOS</text><text x="65" y="64" class="title-txt">DE ÁLGEBRA</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">9c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">4H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5919</text>
+      </g>
+
+      
+      <g transform="translate(187, 10)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">1-A</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-soporte)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="48" class="title-txt">TALLER DE</text><text x="65" y="58" class="title-txt">FUNDAMENTOS</text><text x="65" y="68" class="title-txt">DE ÁLGEBRA</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">2c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">2H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5920</text>
+      </g>
+
+      
+      <g transform="translate(362, 10)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">1-D</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-soporte)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="52" class="title-txt">FUNDAMENTOS</text><text x="65" y="64" class="title-txt">DE GEOMETRÍA</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">9c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">4H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5921</text>
+      </g>
+
+      
+      <g transform="translate(537, 10)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">1-C</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-soporte)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="48" class="title-txt">TALLER DE</text><text x="65" y="58" class="title-txt">FUNDAMENTOS</text><text x="65" y="68" class="title-txt">DE GEOMETRÍA</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">2c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">2H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5922</text>
+      </g>
+
+      
+      <g transform="translate(712, 10)">
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-soporte)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="52" class="title-txt">CONJUNTOS Y</text><text x="65" y="64" class="title-txt">NÚMEROS</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">11c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">5H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5923</text>
+      </g>
+
+      
+      <g transform="translate(1062, 10)">
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-soporte)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="52" class="title-txt">CÓMPUTO PARA</text><text x="65" y="64" class="title-txt">CIENCIAS</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">5c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">4H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5924</text>
+      </g>
+
+      
+      <g transform="translate(1237, 10)">
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-soporte)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="44" class="title-txt">SEMINARIO DEL</text><text x="65" y="54" class="title-txt">MÓDULO DE</text><text x="65" y="64" class="title-txt">SOPORTE</text><text x="65" y="74" class="title-txt">MATEMÁTICO</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">9c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">4H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5940</text>
+      </g>
+
+      
+      
+      <g transform="translate(12, 140)">
+        <rect x="0" y="16" width="150" height="84" class="card-solid" />
+        <text x="65" y="52" class="title-txt">ESPECIALIZANTE</text><text x="65" y="64" class="title-txt">SELECTIVA I</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">7c</text>
+      </g>
+
+      
+      <g transform="translate(362, 140)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">2-D</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-geometria)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="44" class="title-txt">INTRODUCCIÓN</text><text x="65" y="54" class="title-txt">ANALÍTICA A</text><text x="65" y="64" class="title-txt">LAS</text><text x="65" y="74" class="title-txt">GEOMETRÍAS I</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">7c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">3H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5926</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">1-H</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(537, 140)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">2-C</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-geometria)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="42" class="title-txt">TALLER DE</text><text x="65" y="51" class="title-txt">INTRODUCCIÓN</text><text x="65" y="60" class="title-txt">ANALÍTICA A</text><text x="65" y="69" class="title-txt">LAS</text><text x="65" y="78" class="title-txt">GEOMETRÍAS I</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">2c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">2H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5927</text>
+      </g>
+
+      
+      <g transform="translate(712, 140)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">2-F</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-calculo)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="52" class="title-txt">TEORÍA DEL</text><text x="65" y="64" class="title-txt">CÁLCULO I</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">9c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">4H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5928</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">1-H</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(887, 140)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">2-E</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-calculo)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="48" class="title-txt">TALLER DE</text><text x="65" y="58" class="title-txt">TEORÍA DEL</text><text x="65" y="68" class="title-txt">CÁLCULO I</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">2c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">2H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5929</text>
+      </g>
+
+      
+      <g transform="translate(1062, 140)">
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-numericos)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="52" class="title-txt">PROGRAMACIÓN</text><text x="65" y="64" class="title-txt">PARA CIENCIAS</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">5c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">4H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5937</text>
+      </g>
+
+      
+      <g transform="translate(1237, 140)">
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-calculo)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="48" class="title-txt">SEMINARIO DEL</text><text x="65" y="58" class="title-txt">MÓDULO DE</text><text x="65" y="68" class="title-txt">CÁLCULO</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">2c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">1H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5950</text>
+      </g>
+
+      
+      
+      <g transform="translate(12, 270)">
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-algebra)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="48" class="title-txt">TEORÍA DE</text><text x="65" y="58" class="title-txt">ESPACIOS</text><text x="65" y="68" class="title-txt">VECTORIALES</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">11c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">5H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5925</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">1-H</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(362, 270)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">3-D</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-geometria)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="44" class="title-txt">INTRODUCCIÓN</text><text x="65" y="54" class="title-txt">ANALÍTICA A</text><text x="65" y="64" class="title-txt">LAS</text><text x="65" y="74" class="title-txt">GEOMETRÍAS II</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">7c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">3H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5947</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">2-D</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(537, 270)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">3-C</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-geometria)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="42" class="title-txt">TALLER DE</text><text x="65" y="51" class="title-txt">INTRODUCCIÓN</text><text x="65" y="60" class="title-txt">ANALÍTICA A</text><text x="65" y="69" class="title-txt">LAS</text><text x="65" y="78" class="title-txt">GEOMETRÍAS II</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">2c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">2H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5946</text>
+      </g>
+
+      
+      <g transform="translate(712, 270)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">3-F</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-calculo)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="52" class="title-txt">TEORÍA DEL</text><text x="65" y="64" class="title-txt">CÁLCULO II</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">9c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">4H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5930</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">2-D</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(887, 270)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">3-E</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-calculo)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="48" class="title-txt">TALLER DE</text><text x="65" y="58" class="title-txt">TEORÍA DEL</text><text x="65" y="68" class="title-txt">CÁLCULO II</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">2c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">2H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5931</text>
+      </g>
+
+      
+      
+      <g transform="translate(12, 400)">
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-algebra)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="52" class="title-txt">TEORÍA DE</text><text x="65" y="64" class="title-txt">GRUPOS</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">11c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">5H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5941</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">1-H</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(362, 400)">
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-numericos)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="48" class="title-txt">ÁLGEBRA</text><text x="65" y="58" class="title-txt">LINEAL</text><text x="65" y="68" class="title-txt">NUMÉRICA</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">9c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">4H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5969</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">2-G</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(537, 400)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">4-C</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-numericos)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="44" class="title-txt">TALLER DE</text><text x="65" y="54" class="title-txt">ÁLGEBRA</text><text x="65" y="64" class="title-txt">LINEAL</text><text x="65" y="74" class="title-txt">NUMÉRICA</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">1c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">1H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5970</text>
+      </g>
+
+      
+      <g transform="translate(712, 400)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">4-F</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-analisis)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="48" class="title-txt">ANÁLISIS</text><text x="65" y="58" class="title-txt">MATEMÁTICO I</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">9c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">4H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5951</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">1-H</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(887, 400)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">4-E</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-analisis)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="48" class="title-txt">TALLER DE</text><text x="65" y="58" class="title-txt">ANÁLISIS</text><text x="65" y="68" class="title-txt">MATEMÁTICO I</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">2c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">2H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5952</text>
+      </g>
+
+      
+      <g transform="translate(1062, 400)">
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-estadistica)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="52" class="title-txt">TEORÍA</text><text x="65" y="64" class="title-txt">ESTADÍSTICA</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">11c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">5H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5936</text>
+      </g>
+
+      
+      
+      <g transform="translate(12, 530)">
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-geometria)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="58" class="title-txt">TOPOLOGÍA</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">11c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">5H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5948</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">3-D</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(362, 530)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">5-D</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-edo)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="44" class="title-txt">TEORÍA DE</text><text x="65" y="54" class="title-txt">ECUACIONES</text><text x="65" y="64" class="title-txt">DIFERENCIALES</text><text x="65" y="74" class="title-txt">ORDINARIAS I</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">7c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">3H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5932</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">1-H</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(537, 530)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">5-B</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-edo)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="42" class="title-txt">TALLER DE</text><text x="65" y="51" class="title-txt">TEORÍA DE</text><text x="65" y="60" class="title-txt">ECUACIONES</text><text x="65" y="69" class="title-txt">DIFERENCIALES</text><text x="65" y="78" class="title-txt">ORDINARIAS I</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">2c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">2H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5933</text>
+      </g>
+
+      
+      <g transform="translate(712, 530)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">5-F</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-analisis)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="48" class="title-txt">ANÁLISIS</text><text x="65" y="58" class="title-txt">MATEMÁTICO II</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">9c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">4H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5955</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">4-E</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(887, 530)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">5-E</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-analisis)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="48" class="title-txt">TALLER DE</text><text x="65" y="58" class="title-txt">ANÁLISIS</text><text x="65" y="68" class="title-txt">MATEMÁTICO II</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">2c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">2H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5956</text>
+      </g>
+
+      
+      <g transform="translate(1062, 530)">
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-estadistica)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="52" class="title-txt">MÉTODOS</text><text x="65" y="64" class="title-txt">ESTADÍSTICOS</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">11c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">5H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5966</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">4-G</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      
+      <g transform="translate(12, 660)">
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-algebra)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="48" class="title-txt">TEORÍA DE</text><text x="65" y="58" class="title-txt">ANILLOS Y</text><text x="65" y="68" class="title-txt">CAMPOS</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">11c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">5H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5942</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">4-A</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(187, 660)">
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-analisis)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="48" class="title-txt">SEMINARIO DEL</text><text x="65" y="58" class="title-txt">MÓDULO DE</text><text x="65" y="68" class="title-txt">ANÁLISIS</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">2c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">1H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5960</text>
+      </g>
+
+      
+      <g transform="translate(362, 660)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">6-D</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-edo)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="44" class="title-txt">TEORÍA DE</text><text x="65" y="54" class="title-txt">ECUACIONES</text><text x="65" y="64" class="title-txt">DIFERENCIALES</text><text x="65" y="74" class="title-txt">ORDINARIAS II</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">7c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">3H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5934</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">5-C</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(537, 660)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">6-C</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-edo)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="42" class="title-txt">TALLER DE</text><text x="65" y="51" class="title-txt">TEORÍA DE</text><text x="65" y="60" class="title-txt">ECUACIONES</text><text x="65" y="69" class="title-txt">DIFERENCIALES</text><text x="65" y="78" class="title-txt">ORDINARIAS II</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">2c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">2H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5935</text>
+      </g>
+
+      
+      <g transform="translate(712, 660)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">6-F</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-analisis)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="52" class="title-txt">ANÁLISIS</text><text x="65" y="64" class="title-txt">COMPLEJO</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">9c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">4H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5953</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">4-E</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(887, 660)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">6-E</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-analisis)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="48" class="title-txt">TALLER DE</text><text x="65" y="58" class="title-txt">ANÁLISIS</text><text x="65" y="68" class="title-txt">COMPLEJO</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">2c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">2H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5954</text>
+      </g>
+
+      
+      <g transform="translate(1062, 660)">
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-estadistica)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="52" class="title-txt">INFERENCIA</text><text x="65" y="64" class="title-txt">ESTADÍSTICA</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">11c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">5H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5967</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">5-G</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(1237, 660)">
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-estadistica)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="48" class="title-txt">SEMINARIO DEL</text><text x="65" y="58" class="title-txt">MÓDULO DE</text><text x="65" y="68" class="title-txt">ESTADÍSTICA</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">2c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">1H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5968</text>
+      </g>
+
+      
+      
+      <g transform="translate(12, 790)">
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-algebra)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="48" class="title-txt">FUNDAMENTOS</text><text x="65" y="58" class="title-txt">DE ÁLGEBRA</text><text x="65" y="68" class="title-txt">MULTILINEAL</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">9c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">4H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5943</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">3-A</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(187, 790)">
+        <rect x="0" y="16" width="150" height="84" class="card-solid" />
+        <text x="65" y="52" class="title-txt">ESPECIALIZANTE</text><text x="65" y="64" class="title-txt">SELECTIVA II</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">7c</text>
+      </g>
+
+      
+      <g transform="translate(362, 790)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">7-D</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-edo)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="44" class="title-txt">TEORÍA DE</text><text x="65" y="54" class="title-txt">ECUACIONES</text><text x="65" y="64" class="title-txt">DIFERENCIALES</text><text x="65" y="74" class="title-txt">PARCIALES</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">7c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">3H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5961</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">6-C</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(537, 790)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">7-C</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-edo)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="42" class="title-txt">TALLER DE</text><text x="65" y="51" class="title-txt">ECUACIONES</text><text x="65" y="60" class="title-txt">DIFERENCIALES</text><text x="65" y="69" class="title-txt">PARCIALES</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">2c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">2H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5962</text>
+      </g>
+
+      
+      <g transform="translate(712, 790)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">7-F</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-numericos)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="52" class="title-txt">ANÁLISIS</text><text x="65" y="64" class="title-txt">NUMÉRICO</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">9c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">4H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5938</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">2-G</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(887, 790)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">7-E</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-numericos)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="48" class="title-txt">TALLER DE</text><text x="65" y="58" class="title-txt">ANÁLISIS</text><text x="65" y="68" class="title-txt">NUMÉRICO</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">1c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">1H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5939</text>
+      </g>
+
+      
+      <g transform="translate(1062, 790)">
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-numericos)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="44" class="title-txt">SEMINARIO DEL</text><text x="65" y="54" class="title-txt">MÓDULO DE</text><text x="65" y="64" class="title-txt">MÉTODOS</text><text x="65" y="74" class="title-txt">NUMÉRICOS</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">2c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">1H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5971</text>
+      </g>
+
+      
+      <g transform="translate(1237, 790)">
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-algebra)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="48" class="title-txt">SEMINARIO DEL</text><text x="65" y="58" class="title-txt">MÓDULO DE</text><text x="65" y="68" class="title-txt">ÁLGEBRA</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">2c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">1H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5944</text>
+      </g>
+
+      
+      
+      <g transform="translate(12, 920)">
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-geometria)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="52" class="title-txt">GEOMETRÍA</text><text x="65" y="64" class="title-txt">DIFERENCIAL</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">11c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">5H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5947</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">3-C</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(362, 920)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">8-D</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-edo)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="44" class="title-txt">SISTEMAS DE</text><text x="65" y="54" class="title-txt">ECUACIONES</text><text x="65" y="64" class="title-txt">DIFERENCIALES</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">7c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">3H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5963</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">6-C</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(537, 920)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">8-C</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-edo)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="44" class="title-txt">TALLER DE</text><text x="65" y="54" class="title-txt">SISTEMAS DE</text><text x="65" y="64" class="title-txt">ECUACIONES</text><text x="65" y="74" class="title-txt">DIFERENCIALES</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">2c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">2H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5964</text>
+      </g>
+
+      
+      <g transform="translate(712, 920)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">8-F</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-analisis)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="48" class="title-txt">ANÁLISIS</text><text x="65" y="58" class="title-txt">MATEMÁTICO III</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">9c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">4H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5957</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">5-E</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(887, 920)">
+        <rect x="0" y="0" width="24" height="14" class="badge-dark" /><text x="12" y="10" class="badge-txt-w">SM</text>
+        <rect x="24" y="0" width="60" height="14" class="badge-gray" /><text x="54" y="10" class="badge-txt-d">8-E</text>
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-analisis)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="48" class="title-txt">TALLER DE</text><text x="65" y="58" class="title-txt">ANÁLISIS</text><text x="65" y="68" class="title-txt">MATEMÁTICO III</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">2c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">2H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5958</text>
+      </g>
+
+      
+      <g transform="translate(1062, 920)">
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-geometria)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="44" class="title-txt">SEMINARIO DEL</text><text x="65" y="54" class="title-txt">MÓDULO DE</text><text x="65" y="64" class="title-txt">GEOMETRÍA Y</text><text x="65" y="74" class="title-txt">TOPOLOGÍA</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">2c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">1H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5949</text>
+      </g>
+
+      
+      <g transform="translate(1237, 920)">
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-edo)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="44" class="title-txt">SEMINARIO DEL</text><text x="65" y="54" class="title-txt">MÓDULO DE</text><text x="65" y="64" class="title-txt">ECUACIONES</text><text x="65" y="74" class="title-txt">DIFERENCIALES</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">2c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">1H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5965</text>
+      </g>
+
+      
+      
+      <g transform="translate(187, 1050)">
+        <rect x="0" y="16" width="150" height="84" class="card-solid" />
+        <text x="65" y="40" class="title-txt" style="font-size:7.5px;">PROYECTO</text><text x="65" y="49" class="title-txt" style="font-size:7.5px;">INTEGRADOR DE</text><text x="65" y="58" class="title-txt" style="font-size:7.5px;">ESTUDIO DE LAS</text><text x="65" y="67" class="title-txt" style="font-size:7.5px;">DISCIPLINAS</text><text x="65" y="76" class="title-txt" style="font-size:7.5px;">FUNDAMENTALES DE</text><text x="65" y="85" class="title-txt" style="font-size:7.5px;">LA MATEMÁTICA</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">11c</text>
+      </g>
+
+      
+      <g transform="translate(362, 1050)">
+        <rect x="0" y="16" width="150" height="84" class="card-solid" />
+        <text x="65" y="44" class="title-txt">PROYECTO</text><text x="65" y="54" class="title-txt">INTEGRADOR DE</text><text x="65" y="64" class="title-txt">MODELACIÓN</text><text x="65" y="74" class="title-txt">MATEMÁTICA</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">11c</text>
+      </g>
+
+      
+      <g transform="translate(712, 1050)">
+        <rect x="0" y="16" width="150" height="84" fill="url(#pat-analisis)" /><rect x="0" y="16" width="150" height="84" class="card-bg" fill-opacity="0.2" />
+        <rect x="14" y="28" width="102" height="58" fill="#ffffff" stroke="#94a3b8" stroke-width="0.6" />
+        <text x="65" y="52" class="title-txt">ANÁLISIS</text><text x="65" y="64" class="title-txt">FUNCIONAL</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">11c</text>
+        <rect x="124" y="64" width="24" height="24" class="badge-gray" /><text x="136" y="80" class="badge-txt-d">5H</text>
+        <rect x="0" y="100" width="55" height="14" class="badge-dark" /><text x="6" y="110" class="code-txt">I5959</text>
+        <rect x="65" y="100" width="60" height="14" class="badge-gray" /><text x="95" y="110" class="badge-txt-d">5-E</text>
+        <rect x="126" y="100" width="24" height="14" class="badge-dark" /><text x="138" y="110" class="badge-txt-w">PR</text>
+      </g>
+
+      
+      <g transform="translate(1237, 1050)">
+        <rect x="0" y="16" width="150" height="84" class="card-solid" />
+        <text x="65" y="52" class="title-txt">ESPECIALIZANTE</text><text x="65" y="64" class="title-txt">SELECTIVA III</text>
+        <rect x="124" y="24" width="24" height="24" class="badge-dark" /><text x="136" y="40" class="badge-txt-w">7c</text>
+      </g>
+    </g>
+  </g>
+
+  
+  <g transform="translate(1480, 122)">
+    <rect x="0" y="0" width="310" height="24" fill="#0f172a" />
+    <text x="10" y="16" font-size="13" font-weight="bold" fill="#ffffff">MÓDULOS:</text>
+
+    <g transform="translate(0, 34)">
+      <rect x="0" y="0" width="105" height="24" fill="url(#pat-soporte)" stroke="#475569" stroke-width="0.6" />
+      <text x="115" y="16" class="legend-txt">SOPORTE MATEMÁTICO /</text>
+
+      <rect x="0" y="34" width="105" height="24" fill="url(#pat-algebra)" stroke="#475569" stroke-width="0.6" />
+      <text x="115" y="50" class="legend-txt">ÁLGEBRA /</text>
+
+      <rect x="0" y="68" width="105" height="24" fill="url(#pat-geometria)" stroke="#475569" stroke-width="0.6" />
+      <text x="115" y="84" class="legend-txt">GEOMETRÍA Y TOPOLOGÍA /</text>
+
+      <rect x="0" y="102" width="105" height="24" fill="url(#pat-calculo)" stroke="#475569" stroke-width="0.6" />
+      <text x="115" y="118" class="legend-txt">CÁLCULO /</text>
+
+      <rect x="0" y="136" width="105" height="24" fill="url(#pat-analisis)" stroke="#475569" stroke-width="0.6" />
+      <text x="115" y="152" class="legend-txt">ANÁLISIS /</text>
+
+      <rect x="0" y="170" width="105" height="24" fill="url(#pat-edo)" stroke="#475569" stroke-width="0.6" />
+      <text x="115" y="182" class="legend-txt">ECUACIONES</text>
+      <text x="115" y="194" class="legend-txt">DIFERENCIALES /</text>
+
+      <rect x="0" y="206" width="105" height="24" fill="url(#pat-estadistica)" stroke="#475569" stroke-width="0.6" />
+      <text x="115" y="222" class="legend-txt">ESTADÍSTICA /</text>
+
+      <rect x="0" y="240" width="105" height="24" fill="url(#pat-numericos)" stroke="#475569" stroke-width="0.6" />
+      <text x="115" y="256" class="legend-txt">MÉTODOS NUMÉRICOS</text>
+    </g>
+
+    
+    <g transform="translate(0, 325)">
+      <text x="0" y="15" class="legend-title" text-decoration="underline">Simbología:</text>
+
+      <rect x="0" y="30" width="32" height="18" class="badge-dark" /><text x="16" y="43" class="badge-txt-w">SM</text>
+      <text x="65" y="43" class="legend-txt">SIMULTÁNEO</text>
+
+      <rect x="0" y="60" width="32" height="18" class="badge-dark" /><text x="16" y="73" class="badge-txt-w">PR</text>
+      <text x="65" y="73" class="legend-txt">PRE-REQUISITO</text>
+
+      <rect x="0" y="90" width="32" height="24" class="badge-dark" /><text x="16" y="107" font-size="14" font-weight="bold" fill="#ffffff" text-anchor="middle">C</text>
+      <text x="65" y="106" class="legend-txt">CRÉDITOS</text>
+
+      <rect x="0" y="125" width="32" height="24" class="badge-gray" /><text x="16" y="142" font-size="14" font-weight="bold" fill="#0f172a" text-anchor="middle">H</text>
+      <text x="65" y="141" class="legend-txt">HORAS</text>
+
+      <rect x="0" y="162" width="52" height="16" class="badge-dark" /><text x="26" y="173" class="badge-txt-w">IXXXX</text>
+      <text x="65" y="174" class="legend-txt">CLAVE DE LA MATERIA</text>
+    </g>
+
+    
+    <g transform="translate(0, 540)">
+      <text x="155" y="14" font-size="10" fill="#334155" text-anchor="middle">Responsable del Documento:</text>
+      <text x="155" y="28" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">Mtro. Ricardo Águila Gómez</text>
+      <text x="155" y="41" font-size="10" fill="#475569" text-anchor="middle">odmat@cucei.udg.mx</text>
+
+      <text x="155" y="68" font-size="10" fill="#1e293b" text-anchor="middle">ESCANEA EL SIGUIENTE QR PARA VISITAR LA</text>
+      <text x="155" y="81" font-size="10" fill="#1e293b" text-anchor="middle">PÁGINA DE LA COORDINACIÓN DE LA</text>
+      <text x="155" y="94" font-size="10" font-weight="bold" fill="#0f172a" text-anchor="middle">LICENCIATURA EN MATEMÁTICAS</text>
+
+      
+      <g transform="translate(45, 115)">
+        <rect x="0" y="0" width="220" height="220" fill="#ffffff" stroke="#0f172a" stroke-width="2" />
+        <rect x="15" y="15" width="45" height="45" fill="none" stroke="#0f172a" stroke-width="6" />
+        <rect x="27" y="27" width="21" height="21" fill="#0f172a" />
+        <rect x="160" y="15" width="45" height="45" fill="none" stroke="#0f172a" stroke-width="6" />
+        <rect x="172" y="27" width="21" height="21" fill="#0f172a" />
+        <rect x="15" y="160" width="45" height="45" fill="none" stroke="#0f172a" stroke-width="6" />
+        <rect x="27" y="172" width="21" height="21" fill="#0f172a" />
+        <circle cx="110" cy="110" r="24" fill="#ffffff" stroke="#0f172a" stroke-width="3" />
+        <text x="110" y="114" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">UDG</text>
+      </g>
+    </g>
+  </g>
+</svg>

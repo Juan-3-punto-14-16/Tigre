@@ -1,4 +1,4 @@
-import { Check, Cloud } from 'lucide-react';
+import { Check, Cloud, Eye, EyeOff } from 'lucide-react';
 import { useState, type FormEvent } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/useAuth';
@@ -8,6 +8,7 @@ export function LoginPage() {
   const navigate = useNavigate();
   const [studentCode, setStudentCode] = useState('2275337');
   const [password, setPassword] = useState('123456');
+  const [showPassword, setShowPassword] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -76,14 +77,44 @@ export function LoginPage() {
             >
               CONTRASEÑA
             </label>
-            <input
-              id="student-password"
-              type="password"
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              placeholder="******"
-              className="w-full px-4 py-3 rounded-lg bg-gray-200/90 text-gray-800 font-semibold text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] focus:bg-white transition"
-            />
+            <div className="relative">
+              <input
+                id="student-password"
+                type={showPassword ? 'text' : 'password'}
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                placeholder="******"
+                className="w-full px-4 py-3 pr-11 rounded-lg bg-gray-200/90 text-gray-800 font-semibold text-sm placeholder:text-gray-500 focus:outline-none focus:ring-2 focus:ring-[#F59E0B] focus:bg-white transition"
+              />
+              <button
+                type="button"
+                aria-label="Mantener presionado para ver la contraseña"
+                aria-pressed={showPassword}
+                title="Mantén presionado para ver la contraseña"
+                onPointerDown={(event) => {
+                  event.preventDefault();
+                  setShowPassword(true);
+                }}
+                onPointerUp={() => setShowPassword(false)}
+                onPointerLeave={() => setShowPassword(false)}
+                onPointerCancel={() => setShowPassword(false)}
+                onKeyDown={(event) => {
+                  if (event.key === ' ' || event.key === 'Enter') {
+                    event.preventDefault();
+                    setShowPassword(true);
+                  }
+                }}
+                onKeyUp={(event) => {
+                  if (event.key === ' ' || event.key === 'Enter') {
+                    setShowPassword(false);
+                  }
+                }}
+                onBlur={() => setShowPassword(false)}
+                className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-gray-800 active:text-[#F59E0B] transition cursor-pointer select-none"
+              >
+                {showPassword ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+              </button>
+            </div>
           </div>
 
           {/* Visual Cloudflare Verification Widget */}
